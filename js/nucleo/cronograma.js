@@ -33,6 +33,17 @@ export function validarCronograma(lista) {
   }).sort(ordem);
 }
 
+// Data da prova objetiva a partir do cronograma (v1.11.1). A leitura geral às
+// vezes não traz a data (edital de Italva: o cronograma ficava fora do trecho
+// enviado), e o app ficava com o padrão de 120 dias sem avisar. Eventos que
+// só citam a prova (local, gabarito, resultado, recurso, títulos, TAF) não valem.
+const EVENTO_PROVA = /\b(prova\s+(objetiva|escrita|de\s+conhecimentos)|aplica[cç][aã]o\s+d[ao]s?\s+provas?|realiza[cç][aã]o\s+d[ao]s?\s+provas?|data\s+da\s+prova|provas?\s+objetivas?)\b/i;
+const NAO_E_A_PROVA = /local|consulta|gabarito|resultado|recurso|t[ií]tulos|aptid[aã]o|taf|vista|cart[aã]o|confirma[cç][aã]o|convoca|divulga|publica|inscri/i;
+export function dataDaProva(cronograma) {
+  const c = validarCronograma(cronograma).filter(i => !i.manual && EVENTO_PROVA.test(i.evento) && !NAO_E_A_PROVA.test(i.evento));
+  return c.length ? c[0].inicio : '';
+}
+
 // Retificação: as datas novas da IA substituem as antigas; as do aluno ficam.
 export const atualizarCronograma = (atual, novas) =>
   validarCronograma([...validarCronograma(novas).map(i => ({ ...i, manual: false })), ...(atual || []).filter(i => i.manual)]);

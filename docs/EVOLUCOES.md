@@ -26,7 +26,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.8.1 | publicada | tag `v1.8.1` | Aviso claro e registro do bloqueio do App Check |
 | 1.9 | publicada | tag `v1.9` | Reportar 2.0: impacto, contexto, status, Meus reportes |
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
-| 1.11 | publicada, em uso | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
+| 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
+| 1.11.1 | na branch `feature/v1.11.1` | — | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
 
 ---
 
@@ -377,3 +378,21 @@ Reportes do aluno Anderson e do Victor em 15/11/2026. Escopo aprovado pelo Victo
 O "parou em Teoria" ficava espremido numa coluna ao lado do nome do tópico. O texto agora fica num bloco só.
 
 **Testes.** `tests/trechocargo.test.js` (8 testes). 167 passando. Testado em localhost, sem conta e com aluno e banco simulados: cargo não achado com a lista e escolha do cargo, Editar trilha (salvar, validação, Conta), Reportar (o que falta, recusa com print, falha total com fila e reenvio), Novidades e guia no celular. **Não testado:** envio real ao Firestore (precisa do login) e a leitura com a IA real (403 do App Check em localhost).
+
+## v1.11.1 — Leitura de PDF e data da prova
+
+Edital de Italva - RJ (Instituto Ação, 72 páginas), enviado pelo aluno Anderson em 15/11/2026: o cargo (Fiscal de Tributos) não foi encontrado e a data da prova veio errada.
+
+**Causa.**
+- O PDF virava 299 mil caracteres, e até a v1.10 só os últimos 150 mil iam para a IA. O cronograma (Anexo II), o Português e a Informática do nível superior e as matérias de Fiscal de Tributos ficavam todos antes desse corte. A v1.11 (trecho em volta do cargo) já resolve; conferido no arquivo.
+- Sem o cronograma, a IA não tinha data da prova, e o app ficava com o padrão (hoje + 120 dias) **sem avisar**.
+- A extração juntava os pedaços do PDF sempre com espaço: "Cont abilidade", "ASSI STENTE SOCIAL", "ENGE NHEIRO". Nome de cargo quebrado não é encontrado. E o cabeçalho com o endereço e o CNPJ da banca se repetia nas 72 páginas.
+
+**O que muda.**
+- `js/nucleo/textopdf.js` (com testes): junta os pedaços pela posição na página (sem espaço quando estão colados, quebra de linha quando muda a linha) e tira as linhas repetidas em 60% ou mais das páginas (cabeçalho e rodapé). No edital de Italva: 299 → 263 mil caracteres, nenhuma palavra quebrada, cronograma com um evento por linha.
+- Data da prova: a IA é instruída a copiar a data do evento "Prova Objetiva" e nunca estimar. Se a leitura geral não trouxer a data, o app procura a prova objetiva no cronograma lido (`dataDaProva` em `js/nucleo/cronograma.js`, ignorando local, gabarito, resultado, recurso, títulos e TAF). Se ainda assim não houver, o campo da data fica vazio e em vermelho, e o passo Ritmo só continua quando o aluno informa a data.
+- Regressão: o texto extraído do edital de Italva (documento público) fica em `tests/fixtures/edital-italva-2026.txt.gz`, e o teste confere que o trecho do Fiscal de Tributos traz o cronograma, as matérias comuns e as específicas.
+
+**Testes.** 172 passando. Testado em localhost com o PDF real (mesmo leitor do app) e com a IA simulada (data pelo cronograma; sem data, campo vazio e Continuar bloqueado).
+
+**Próximo passo sugerido.** Montar uma coleção de editais reais de bancas diferentes (FGV, Cebraspe, Vunesp, IBFC, Instituto Ação…) como testes de regressão. Avaliar a leitura do PDF direto pelo Gemini (aceita PDF, inclusive escaneado) como alternativa para PDFs sem texto.

@@ -57,7 +57,7 @@ function estadoInicial(){
 // Campos da trilha em edição (setup) ou aberta.
 function trilhaVazia(){
   return {
-    edModo:null, edStatus:'ocioso', edPasso:0, arquivos:[], recusados:[], filtroCargo:'', erroLeitura:null,
+    edModo:null, dataProvaFalta:false, edStatus:'ocioso', edPasso:0, arquivos:[], recusados:[], filtroCargo:'', erroLeitura:null,
     materias:[], abertas:{}, prova:{nome:'Minha trilha', cargo:'', bancaEdital:null, bancaADefinir:false, semEdital:false, pesoTipo:'pontos', fonte:'', data:''},
     novaMat:null, bancas:[], buscaBanca:'', bancaOutra:'', formatoQuestoes:'multipla5',
     horas:1.5, dias:[true,true,true,true,true,false,false], dataProva: somarDiasHoje(120), qtdQuestoes:10,
@@ -106,7 +106,7 @@ function telaAssist(){
   if(p===1){ corpo = passoEdital(); podeSeguir = S.edStatus==='pronto'; }
   if(p===2){ corpo = passoMaterias(); podeSeguir = S.materias.length>0; }
   if(p===3){ corpo = passoBanca(); podeSeguir = S.bancas.length>0; }
-  if(p===4){ corpo = passoRitmo(); podeSeguir = S.dias.some(Boolean); }
+  if(p===4){ corpo = passoRitmo(); podeSeguir = S.dias.some(Boolean) && !S.dataProvaFalta; }
   if(p===5){ corpo = passoPronto(); rotuloSeguir = S.ocupado ? 'Salvando…' : 'Começar hoje'; podeSeguir = !S.ocupado; }
   return `<div class="wiz">
     <div class="wiz-top"><span class="marca">SIPC</span><span class="dim" style="font-size:13px;display:flex;align-items:center;gap:12px">${chaveTeste()}${S.usuario ? `Olá, ${escHtml(S.usuario.nome)} · ` : ''}Configuração · cerca de 3 min${S.trilhas.length ? ` · <button class="mini" onclick="irTrilhas()">minhas trilhas</button>` : ''}</span></div>
@@ -307,7 +307,8 @@ function passoRitmo(){
     <div class="campo"><label class="f" for="rProva">Data da prova</label>
       ${S.prova.semEdital ? `<p class="dim" style="font-size:13px;margin:0 0 8px">Sem edital ainda: coloque uma data estimada.</p>`
         : S.prova.data ? `<p class="dim" style="font-size:13px;margin:0 0 8px">${S.dataProva === S.prova.data ? 'Data prevista no edital. Confira sempre o edital e as retificações oficiais.' : 'Data prevista no edital: ' + fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}) + '. Você está usando outra data.'}</p>`
-        : `<p class="dim" style="font-size:13px;margin:0 0 8px">O edital não trazia a data da prova: informe a data prevista.</p>`}<input type="date" id="rProva" value="${S.dataProva}" min="${somar(hojeISO(),1)}" onchange="definirDataProva(this.value)" style="max-width:220px"></div>
+        : S.dataProvaFalta ? `<p class="erro-f" role="alert" style="margin:0 0 8px">Não achei a data da prova no edital. Informe a data prevista para continuar (confira no cronograma do edital).</p>`
+        : `<p class="dim" style="font-size:13px;margin:0 0 8px">Data informada por você.</p>`}<input type="date" id="rProva" value="${S.dataProvaFalta ? '' : S.dataProva}" ${S.dataProvaFalta ? 'aria-invalid="true"' : ''} min="${somar(hojeISO(),1)}" onchange="definirDataProva(this.value)" style="max-width:220px"></div>
     <div class="previsao" aria-live="polite">
       <p>${fecha
         ? `Cada tópico leva uns 40 minutos (leitura e questões). Nesse ritmo você estuda <b>${r.topDia} ${r.topDia===1?'tópico':'tópicos'} por dia</b> e fecha o edital em <b class="num">${r.diasCorridos}</b> dias. Sobram <b class="num">${r.folga}</b> dias só para revisão e questões antes da prova.`
@@ -348,7 +349,7 @@ function passoPronto(){
 // Data vazia ou que já passou não vale: a trilha toda se calcula até a prova.
 function definirDataProva(v){
   if(!v || v <= hojeISO()){ avisar('A data da prova precisa ser depois de hoje. Mantive ' + fmtData(dataDe(S.dataProva),{day:'2-digit',month:'2-digit',year:'numeric'}) + '.'); render(true); return; }
-  S.dataProva = v; render(true);
+  S.dataProva = v; S.dataProvaFalta = false; render(true);
 }
 function definirQtdPadrao(n){ S.qtdQuestoes = n; render(true); }
 function irPasso(n){ S.passo=n; window.scrollTo(0,0); render(); }
@@ -426,7 +427,11 @@ async function lerEdital(){
     if(!valendo()) return;
     S.materias = limparMaterias(res.materias); S.prova = res.prova; S.abertas = {};
     S.bancas = S.prova.bancaEdital ? [S.prova.bancaEdital] : [];
+    // Sem a data na leitura geral, procura a "Prova objetiva" no cronograma lido do edital.
+    if(!S.prova.data && !S.prova.semEdital){ const d = SIPC.cronograma.dataDaProva(S.cronograma); if(d) S.prova.data = d; }
     if(S.prova.data && S.prova.data > hojeISO()) S.dataProva = S.prova.data;
+    // Não achou a data: o padrão (hoje + 120 dias) é só um chute, então o aluno precisa informar.
+    S.dataProvaFalta = !S.prova.semEdital && !(S.prova.data && S.prova.data > hojeISO());
     S.edPasso = total; S.edStatus='pronto';
     ev('edital-lido', S.materias.length + ' matérias · ' + totalTopicos() + ' tópicos · ' + (S.edInfo || (S.edModo==='texto' ? 'texto colado' : S.arquivos.map(a=>TIPOS[a.tipo].rot).join(' + '))));
   }catch(e){

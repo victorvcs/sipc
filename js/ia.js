@@ -45,7 +45,7 @@ export async function extrairEdital(texto, filtroCargo) {
       'Você recebe o texto de um edital ou programa de prova (concurso, vestibular, certificação ou disciplina). Extraia:\n' +
       '- "nome": nome curto da prova, como aparece no texto; se o texto não disser, "";\n' +
       '- "banca": banca ou instituição organizadora, se constar, senão "";\n' +
-      '- "dataProva": data da prova objetiva no formato AAAA-MM-DD, se constar, senão "";\n' +
+      '- "dataProva": data da prova objetiva no formato AAAA-MM-DD, copiada do cronograma ou do texto (evento "Prova Objetiva" ou "Aplicação das provas"); nunca estime nem use a data de outro evento; se não constar, "";\n' +
       '- "formatoQuestoes": "certoErrado" se os itens forem julgados como CERTO ou ERRADO (típico do Cebraspe), ' +
       '"multipla4" se forem 4 alternativas (A a D), "multipla5" se forem 5 (A a E). Na dúvida, "multipla5";\n' +
       '- "cronograma": ' + PEDIDO_CRONOGRAMA + '\n' +

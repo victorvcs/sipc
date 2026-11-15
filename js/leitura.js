@@ -6,6 +6,8 @@
 // arquivo. Até o limite manda tudo; acima dele, manda o final.
 export const LIMITE_CHARS = 150000;
 
+import { textoDoPdf } from './nucleo/textopdf.js';
+
 const carregados = {};
 function carregarScript(src) {
   return carregados[src] ??= new Promise((resolve, reject) => {
@@ -21,11 +23,14 @@ async function lerPdf(file) {
   await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
-  let texto = '';
+  // v1.11.1: junta os pedaços pela posição (sem quebrar palavras) e tira o
+  // cabeçalho e o rodapé repetidos em cada página (js/nucleo/textopdf.js).
+  const paginas = [];
   for (let p = 1; p <= pdf.numPages; p++) {
     const content = await (await pdf.getPage(p)).getTextContent();
-    texto += content.items.map(it => it.str).join(' ') + '\n';
+    paginas.push(content.items.map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width || 0, h: it.height || Math.abs(it.transform[3]) || 0, eol: !!it.hasEOL })));
   }
+  const texto = textoDoPdf(paginas);
   if (!texto.trim()) throw new Error('o PDF não tem texto selecionável (pode ser imagem escaneada); cole o texto do edital');
   return { tipo: 'pdf', paginas: pdf.numPages, texto: texto.slice(-LIMITE_CHARS), completo: texto };
 }

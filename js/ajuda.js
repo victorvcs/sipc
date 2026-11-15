@@ -3,6 +3,9 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.11.1', data:'15/11/2026', itens:[
+    ['Leitura de PDF melhor', 'O SIPC lê os PDFs de edital sem quebrar palavras no meio e sem repetir o cabeçalho de cada página, e acha a data da prova no cronograma do edital. Se não achar, pede para você informar, em vez de chutar uma data.'],
+  ]},
   {versao:'1.11', data:'15/11/2026', itens:[
     ['Editar a trilha', 'Mudou a rotina? Em Minhas trilhas ou em Conta, toque em Editar trilha para mudar a data da prova, as horas por dia, os dias da semana e as questões por tópico. O que você já estudou continua, e o plano se reorganiza a partir de hoje.'],
     ['Reportar mais simples', 'Agora é uma pergunta só: se algo te impede, atrapalha, só incomoda ou se é uma ideia. Se faltar alguma coisa, o SIPC mostra o quê. E se a internet falhar, o reporte fica guardado e vai sozinho depois.'],
