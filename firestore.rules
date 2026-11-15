@@ -115,15 +115,29 @@ service cloud.firestore {
     // v1.10: indicadores de desenvolvimento (horas, tokens e custo de construir o
     // SIPC). Só o admin lê e grava, e só este documento; nenhum aluno vê.
     // Só totais: o app confere o arquivo antes (js/nucleo/metricasdev.js).
+    // v1.12: além do admin, grava quem tem a chave de envio, guardada só no PC do
+    // Victor (%USERPROFILE%\.sipc\indicadores.json). Aqui fica só o SHA-256 dela,
+    // que não permite descobrir a chave. A chave não dá leitura de nada: ler
+    // continua só com o login do Victor. Para trocar a chave, gerar outra e
+    // colar o novo hash aqui.
+    function metricasValidas() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['geradoEm', 'inicio', 'fim', 'sessoes', 'diasAtivos', 'horasClaude', 'horasManuais',
+                               'horasPorCategoria', 'pedidos', 'tokens', 'tokensTotal', 'custoUsd', 'linhasMais',
+                               'linhasMenos', 'ferramentas', 'commits', 'indicadores', 'semanas', 'salvoEm',
+                               'horasParalelas', 'commitsMais', 'commitsMenos', 'cotacaoDolar', 'valorHora', 'chave'])
+        && texto(d.geradoEm, 40)
+        && d.semanas is map && d.semanas.size() <= 104
+        && d.salvoEm == request.time;
+    }
+    function chaveDeEnvio() {
+      return request.resource.data.get('chave', '') is string
+        && hashing.sha256(request.resource.data.get('chave', '')).toHexString().lower()
+           == '6053d48137150a85e516f0538441ffda1ecaf10317aec8037881399b33b75424';
+    }
     match /admin/{id} {
       allow read: if admin() && id == 'metricas-dev';
-      allow write: if admin() && id == 'metricas-dev'
-        && request.resource.data.keys().hasOnly(['geradoEm', 'inicio', 'fim', 'sessoes', 'diasAtivos', 'horasClaude', 'horasManuais',
-                                                  'horasPorCategoria', 'pedidos', 'tokens', 'tokensTotal', 'custoUsd', 'linhasMais',
-                                                  'linhasMenos', 'ferramentas', 'commits', 'indicadores', 'semanas', 'salvoEm'])
-        && texto(request.resource.data.geradoEm, 40)
-        && request.resource.data.semanas is map && request.resource.data.semanas.size() <= 104
-        && request.resource.data.salvoEm == request.time;
+      allow create, update: if id == 'metricas-dev' && metricasValidas() && (admin() || chaveDeEnvio());
     }
 
     // Tudo o mais fica bloqueado: uma coleção criada por engano não nasce aberta.

@@ -941,3 +941,24 @@ button.v-thumb img{display:block;width:120px;aspect-ratio:16/9;object-fit:cover;
 .adm-dev-calc input[type=number]{font:inherit;width:96px;color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;}
 .adm-dest{border-color:var(--accent);}
 .adm-dest .k-val{color:var(--accent);}
+
+/* v1.12: Admin › Desenvolvimento no formato da Área da D2 Loop */
+.dev-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0;}
+.dev-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);min-width:0;}
+.dev-rot{font-size:13px;color:var(--text-dim);}
+.dev-val{font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--text);}
+.dev-sub{font-size:12px;color:var(--text-dim);overflow-wrap:anywhere;}
+.dev-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dev-barras{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;}
+.dev-barras li{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto 36px;align-items:center;gap:10px;font-size:13px;}
+.dev-b-trilho{height:8px;border-radius:4px;background:var(--line);overflow:hidden;}
+.dev-b-trilho i{display:block;height:100%;background:var(--accent);border-radius:4px;}
+.dev-barras .dim{text-align:right;}
+.dev-tab{width:100%;border-collapse:collapse;font-size:13px;}
+.dev-tab th{text-align:left;font-weight:500;color:var(--text-dim);padding:6px 4px;border-bottom:1px solid var(--line);}
+.dev-tab td{padding:8px 4px;border-bottom:1px solid var(--line);}
+.dev-tab th:not(:first-child),.dev-tab td:not(:first-child){text-align:right;}
+.dev-nota{font-size:12px;margin:12px 0;}
+@media (max-width:1100px){ .dev-cards{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:760px){ .dev-grade{grid-template-columns:1fr;} .dev-barras li{grid-template-columns:1fr auto 36px;} .dev-b-trilho{grid-column:1 / -1;order:3;} }
+@media (max-width:420px){ .dev-cards{grid-template-columns:1fr;} .dev-val{font-size:22px;} }

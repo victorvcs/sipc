@@ -27,7 +27,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.9 | publicada | tag `v1.9` | Reportar 2.0: impacto, contexto, status, Meus reportes |
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
-| 1.11.1 | publicada, em uso | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.12 | na branch `feature/v1.12` | — | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
 
 ---
 
@@ -396,3 +397,19 @@ Edital de Italva - RJ (Instituto Ação, 72 páginas), enviado pelo aluno Anders
 **Testes.** 172 passando. Testado em localhost com o PDF real (mesmo leitor do app) e com a IA simulada (data pelo cronograma; sem data, campo vazio e Continuar bloqueado).
 
 **Próximo passo sugerido.** Montar uma coleção de editais reais de bancas diferentes (FGV, Cebraspe, Vunesp, IBFC, Instituto Ação…) como testes de regressão. Avaliar a leitura do PDF direto pelo Gemini (aceita PDF, inclusive escaneado) como alternativa para PDFs sem texto.
+
+## v1.12 — Admin › Desenvolvimento sempre preenchido
+
+**Pedido do Victor (15/11/2026).** A aba estava vazia. Ele quer os números do trabalho no Claude Code (horas de projeto, tokens, custo) no formato da Área da D2 Loop do Credenciado Mais, num painel só dele, com a segurança adequada.
+
+**Causa.** A v1.10 só preenchia a aba depois de o Victor escolher `metricas-sipc.json` no Admin, no Chrome ou Edge do PC; isso nunca tinha sido feito, e o celular não tinha como. Além disso, nenhum hook refazia o painel: o arquivo estava parado em 12/11 (o `config.json` do painel dizia o contrário).
+
+**O que muda.**
+- `ferramentas/enviar-indicadores.mjs`: lê `metricas-sipc.json`, confere com o mesmo `normalizar()` do app (só totais, nada de texto de conversa) e grava `admin/metricas-dev` pela API REST do Firestore. Só envia se o arquivo mudou (`--forcar` envia sempre).
+- Chave de envio: 32 bytes aleatórios em `%USERPROFILE%.sipcindicadores.json`, fora do Drive e do repositório. As Regras guardam só o SHA-256 dela (`chaveDeEnvio()`). A chave só cria ou atualiza aquele documento, com a lista fechada de campos; **não dá leitura de nada**. Ler continua exigindo o login do Victor (`admin()`). Se vazar, o pior caso é trocar os números da aba. Para trocar: apagar o arquivo, gerar outra chave e colar o novo hash nas Regras.
+- `~/.claude/hooks/atualizar-indicadores.ps1`: refaz o painel e envia, em segundo plano e no máximo a cada 15 minutos. Precisa ser chamado no fim de `salvar-historico.ps1` (mudança no hook global, aprovada pelo Victor).
+- Tela no formato do exemplo: cartões de horas de trabalho, tokens processados, custo equivalente em API e mão de obra (referência); horas por atividade; para orçar outros projetos; código; por semana; nota de como é medido. Valor da hora e cotação vêm do `config.json` do painel (ajustáveis só no navegador). A escolha do arquivo à mão continua, recolhida.
+
+**Regras do Firestore (publicar ANTES de rodar o envio).** Novas funções `metricasValidas()` e `chaveDeEnvio()`; `admin/metricas-dev` aceita `create, update` do admin ou de quem tem a chave. Campos novos: `horasParalelas`, `commitsMais`, `commitsMenos`, `cotacaoDolar`, `valorHora`, `chave`.
+
+**Testes.** `tests/metricasdev.test.js` (+2: formato da API e campos novos). 174 passando. Testado em localhost com admin simulado e os números reais do SIPC (computador e celular). **Não testado ainda:** as Regras novas no Firestore (sem emulador neste PC; o Console valida ao publicar) e o ataque: ler sem login, gravar com chave errada, gravar outro documento.

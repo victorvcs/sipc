@@ -386,55 +386,69 @@ function admDev(){
         ? `<button class="btn" onclick="devLer('escolher')" ${DEV.lendo?'disabled':''}>Escolher o arquivo de métricas</button>`
         : `<button class="btn sec" onclick="devLer('clique')" ${DEV.lendo?'disabled':''}>${DEV.lendo?'Lendo…':'Ler o arquivo agora'}</button><button class="btn link" onclick="devLer('escolher')">Trocar arquivo</button><button class="btn link" onclick="devEsquecer()">Esquecer arquivo</button>`)
       : `<label class="btn sec">Escolher arquivo<input type="file" accept=".json,application/json" hidden onchange="this.files[0]&&devLer('input',this.files[0])"></label>`}</div>`;
-  const ajuda = `<details class="bl-rastro"><summary>Como funciona e o que fica guardado</summary>
+  const ajuda = `<details class="bl-rastro"><summary>Segurança: como os números chegam e quem vê</summary>
       <ul class="dim" style="font-size:13px;margin:8px 0 0;padding-left:18px">
-        <li><b>De onde vem:</b> do Painel de desenvolvimento no seu computador, arquivo <code>G:\\Meu Drive\\Claude - AI\\painel-desenvolvimento\\dados\\metricas-sipc.json</code>, refeito a partir das suas conversas com o Claude Code.</li>
-        <li><b>Atualização:</b> na primeira vez você escolhe o arquivo. Depois, cada vez que abrir esta aba no Chrome ou Edge deste computador, o app relê o arquivo e, se ele for mais novo, salva os totais. Se o navegador pedir, um clique em "Ler o arquivo agora" libera (o Chrome oferece "Permitir em todas as visitas"). No celular aparecem os últimos números salvos.</li>
-        <li><b>O que é salvo:</b> só totais (horas, tokens, custo, linhas e commits), num documento do banco que só o seu login de admin lê e grava. Nenhum texto de conversa, título de sessão, senha ou chave.</li>
-        <li><b>Neste aparelho:</b> o navegador guarda só a permissão para ler aquele arquivo. "Esquecer arquivo" apaga essa permissão.</li>
-        <li><b>Horas:</b> tempo de trabalho junto com o Claude (pausas acima de 15 min não contam) mais as horas lançadas à mão no painel. O valor da hora e a cotação ficam só neste navegador.</li>
-        <li><b>Custo em API:</b> quanto os tokens custariam pagos por uso. Na assinatura não se paga por token; por isso só entra no total se você marcar.</li>
+        <li><b>Quem vê:</b> só você. O Admin aparece só para o seu login Google verificado, e o banco recusa a leitura deste documento para qualquer outra conta ou para quem não entrou.</li>
+        <li><b>Como chegam:</b> o seu computador refaz o Painel de desenvolvimento a partir das conversas com o Claude Code e envia só os totais (horas, tokens, custo, linhas, commits), no máximo a cada 15 minutos. Nenhum texto de conversa nem título de sessão sai do PC.</li>
+        <li><b>Chave de envio:</b> fica só no seu PC, em <code>%USERPROFILE%\.sipc\indicadores.json</code>, fora do Drive e do repositório. Ela só grava este documento, com campos fixos, e não lê nada. O banco guarda só uma impressão digital da chave (SHA-256), que não permite descobri-la. Se vazar, o pior caso é alguém trocar estes números; para trocar a chave, apague o arquivo e peça ao Claude uma chave nova.</li>
+        <li><b>Horas:</b> tempo de trabalho junto com o Claude (pausas acima de 15 min não contam) mais as horas lançadas à mão no painel.</li>
+        <li><b>Custo em API:</b> quanto os tokens custariam pagos por uso. Na assinatura não se paga por token.</li>
       </ul></details>`;
   if(DEV.carregando && !m) return `<div class="carregando">${ico('spark')}<p><b>Carregando os indicadores…</b></p></div>`;
   const erro = DEV.erro ? `<div class="erro"><b>Não consegui ler os indicadores.</b><br>${escHtml(DEV.erro)}</div>` : '';
-  if(!m) return `<div class="adm-cab"><div><h2>Desenvolvimento</h2><p class="dim adm-sub">Horas, tokens e custo de construir o SIPC. Ainda não há números salvos.</p></div></div>${erro}
-    <section class="bloco"><p>Para começar, escolha o arquivo <b>metricas-sipc.json</b> do seu Painel de desenvolvimento.</p>${botoes}${ajuda}</section>`;
+  const manual = `<details class="bl-rastro"><summary>Atualizar à mão (pelo arquivo)</summary><p class="dim" style="font-size:13px;margin:8px 0">Os números chegam sozinhos do seu computador. Se precisar antes, escolha <b>metricas-sipc.json</b> do Painel de desenvolvimento.</p>${botoes}</details>`;
+  if(!m) return `<div class="adm-cab"><div><h2>Desenvolvimento</h2><p class="dim adm-sub">Horas, tokens e custo de construir o SIPC.</p></div></div>${erro}
+    <section class="bloco"><p><b>Ainda não chegaram números.</b></p><p class="dim" style="font-size:14px">Eles são enviados sozinhos pelo seu computador, a cada 15 minutos de uso do Claude Code (ou com <code>node ferramentas/enviar-indicadores.mjs</code>). Só você vê esta aba: ler exige o seu login.</p>${manual}${ajuda}</section>`;
+  return admDevPainel(m, {md, valorHora: numero(m.valorHora) && devPref('valorHora', null) === null ? numero(m.valorHora) : valorHora, dolar: numero(m.cotacaoDolar) && devPref('dolar', null) === null ? numero(m.cotacaoDolar) : dolar, erro, manual, ajuda});
+}
 
-  const c = md.custo(m, {valorHora, dolar, comTokens});
-  const tile = (rot, val, sub, cls='') => `<div class="kpi ${cls}"><span class="k-rot">${rot}</span><span class="k-val">${val}</span><span class="k-delta">${sub}</span></div>`;
-  const cats = Object.entries(md.CATEGORIAS);
-  const semanas = Object.entries(m.semanas || {}).slice(-12).map(([k,s]) => {
-    const h = Object.values(s.horas||{}).reduce((a,v)=>a+numero(v),0);
-    return {rot: k.slice(8,10) + '/' + k.slice(5,7), valor: Math.round(h*10)/10, dica: `Semana de ${k.slice(8,10)}/${k.slice(5,7)}: ${devHoras(h)} · ${devBrl(h*valorHora)} · ${devMil(s.tokens)} tokens`};
-  });
-  const geradoEm = new Date(m.geradoEm), dt = d => fmtData(dataDe(d),{day:'2-digit',month:'2-digit',year:'numeric'});
-  return `<div class="adm-cab"><div><h2>Desenvolvimento</h2><p class="dim adm-sub">Horas, tokens e custo de construir o SIPC${m.inicio ? `, de ${dt(m.inicio)} a ${dt(m.fim||m.inicio)}` : ''}. Números de ${geradoEm.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',','')}${DEV.msg ? ' (' + escHtml(DEV.msg) + ')' : ''}.</p></div>${botoes}</div>
+// v1.12: no formato da Área da D2 Loop (Credenciado Mais), pedido do Victor em 15/11/2026.
+const devHM = h => { const t = Math.round(numero(h)*60); return Math.floor(t/60) + 'h' + String(t%60).padStart(2,'0'); };
+const devUsd = v => 'US$ ' + numero(v).toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2});
+function admDevPainel(m, {md, valorHora, dolar, erro, manual, ajuda}){
+  const horas = numero(m.horasClaude) + numero(m.horasManuais);
+  const dt = d => fmtData(dataDe(d),{day:'2-digit',month:'2-digit',year:'numeric'});
+  const quando = new Date(m.geradoEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const cats = Object.entries(md.CATEGORIAS).map(([k,n]) => ({n, h:numero(m.horasPorCategoria[k])})).sort((a,b)=>b.h-a.h);
+  const maxH = Math.max(...cats.map(c=>c.h), 0.0001), somaH = cats.reduce((a,c)=>a+c.h,0) || 1;
+  const card = (rot, val, sub) => `<div class="dev-card"><span class="dev-rot">${rot}</span><b class="dev-val">${val}</b><span class="dev-sub">${sub}</span></div>`;
+  const linha = (rot, val) => `<li><span>${rot}</span><b class="num">${val}</b></li>`;
+  const semanas = Object.entries(m.semanas||{}).sort(([a],[b])=>a<b?1:-1).slice(0,12);
+  const ind = m.indicadores || {};
+  return `<div class="adm-cab"><div><h2>Desenvolvimento</h2>
+      <p class="dim adm-sub">SIPC${m.inicio ? ` · de ${dt(m.inicio)} a ${dt(m.fim||m.inicio)}` : ''} · ${numero(m.diasAtivos)} dias com trabalho · ${numero(m.sessoes)} conversas · atualizado em ${quando}${DEV.msg ? ' (' + escHtml(DEV.msg) + ')' : ''}</p></div></div>
     ${erro}
-    <div class="adm-dev-calc" role="group" aria-label="Calculadora">
+    <div class="dev-cards">
+      ${card('Horas de trabalho', devHM(horas), numero(m.horasParalelas) > horas + 0.01 ? `${devHM(m.horasParalelas)} somando conversas em paralelo` : `${devHM(m.horasClaude)} com o Claude · ${devHM(m.horasManuais)} à mão`)}
+      ${card('Tokens processados', devMil(m.tokensTotal), `${devMil(m.tokens.saida)} gerados · ${devMil(m.tokens.cacheLido)} lidos do cache`)}
+      ${card('Custo equivalente em API', devUsd(m.custoUsd), `≈ ${(numero(m.custoUsd)*dolar).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} (US$ 1 = R$ ${dolar.toLocaleString('pt-BR')})`)}
+      ${card('Mão de obra (referência)', (horas*valorHora).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), `a ${valorHora.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/h`)}
+    </div>
+    <div class="dev-grade">
+      <section class="bloco"><h3>Horas por atividade</h3>
+        <ul class="dev-barras">${cats.map(c=>`<li><span class="dev-b-rot">${escHtml(c.n)}</span><span class="dev-b-trilho"><i style="width:${Math.max(1, c.h/maxH*100)}%"></i></span><b class="num">${devHM(c.h)}</b><span class="dim num">${Math.round(c.h/somaH*100)}%</span></li>`).join('')}</ul></section>
+      <section class="bloco"><h3>Para orçar outros projetos</h3><ul class="ev-lista">
+        ${linha('Planejamento por hora de desenvolvimento', numero(ind.planejamentoPorHoraDev).toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' h')}
+        ${linha('Horas por dia de trabalho', devHM(ind.horasPorDia))}
+        ${linha('Custo de API por hora', devUsd(ind.custoUsdPorHora))}
+        ${linha('Tokens por hora', devMil(ind.tokensPorHora))}
+        ${linha('Linhas por hora de desenvolvimento', Math.round(numero(ind.linhasPorHoraDev)).toLocaleString('pt-BR'))}
+        ${linha('Conversas em paralelo (média)', numero(ind.paralelismo || 1).toLocaleString('pt-BR',{maximumFractionDigits:2}) + '×')}
+      </ul></section>
+      <section class="bloco"><h3>Código</h3><ul class="ev-lista">
+        ${linha('Linhas escritas pelo Claude', `+${numero(m.linhasMais).toLocaleString('pt-BR')} / −${numero(m.linhasMenos).toLocaleString('pt-BR')}`)}
+        ${linha('Commits', `${numero(m.commits)}${numero(m.commitsMais)||numero(m.commitsMenos) ? ` (+${numero(m.commitsMais).toLocaleString('pt-BR')} / −${numero(m.commitsMenos).toLocaleString('pt-BR')} linhas)` : ''}`)}
+        ${linha('Ferramentas usadas', numero(m.ferramentas).toLocaleString('pt-BR') + ' chamadas')}
+        ${linha('Horas lançadas à mão', devHM(m.horasManuais))}
+      </ul></section>
+      <section class="bloco"><h3>Por semana</h3>
+        ${semanas.length ? `<table class="dev-tab"><thead><tr><th>Semana de</th><th>Horas</th><th>Tokens</th><th>API</th></tr></thead><tbody>${semanas.map(([k,s])=>`<tr><td>${k.slice(8,10)}/${k.slice(5,7)}/${k.slice(0,4)}</td><td class="num">${devHM(Object.values(s.horas||{}).reduce((a,v)=>a+numero(v),0))}</td><td class="num">${devMil(s.tokens)}</td><td class="num">${devUsd(s.custo_usd)}</td></tr>`).join('')}</tbody></table>` : '<p class="dim">Sem semanas registradas.</p>'}</section>
+    </div>
+    <p class="dim dev-nota">Como é medido: tempo entre as mensagens de cada conversa do Claude Code (pausa maior que 15 minutos não conta; conversas ao mesmo tempo contam uma vez). Custo = tokens × preço oficial da API; no plano mensal o gasto real é a assinatura. Conversas no claude.ai e no celular ficam de fora. Os números chegam sozinhos do seu computador; ler exige o seu login.</p>
+    <details class="bl-rastro"><summary>Ajustar valores (só neste navegador)</summary><div class="adm-dev-calc" role="group" aria-label="Valores de referência">
       <label class="bl-campo">Valor da hora (R$) <input type="number" min="0" step="10" value="${valorHora}" onchange="devAjuste('valorHora', Number(this.value)||0)"></label>
       <label class="bl-campo">Cotação do dólar (R$) <input type="number" min="0" step="0.05" value="${dolar}" onchange="devAjuste('dolar', Number(this.value)||0)"></label>
-      <label class="bl-campo"><input type="checkbox" ${comTokens?'checked':''} onchange="devAjuste('comTokens', this.checked)"> Somar os tokens no custo</label>
-    </div>
-    <section class="kpis adm-kpis" aria-label="Indicadores de desenvolvimento">
-      ${tile('Custo do projeto', devBrl(c.total), comTokens ? 'horas × valor da hora + tokens' : `horas × ${devBrl(valorHora)}/h`, 'adm-dest')}
-      ${tile('Horas', devHoras(c.horas), `${devHoras(m.horasClaude)} com o Claude · ${devHoras(m.horasManuais)} à mão`)}
-      ${tile('Sessões', numero(m.sessoes), `${numero(m.diasAtivos)} dias com trabalho · ${devHoras(m.indicadores.horasPorDia)} por dia`)}
-      ${tile('Tokens', devMil(m.tokensTotal), `${devMil(m.tokens.saida)} de saída · ${devMil(m.tokens.cacheLido)} lidos do cache`)}
-      ${tile('Tokens em API', devBrl(c.tokensReais), `US$ ${numero(m.custoUsd).toLocaleString('pt-BR',{maximumFractionDigits:0})} se fosse pago por uso`)}
-      ${tile('Código', `${devMil(m.linhasMais)} <small>linhas</small>`, `${numero(m.commits)} commits · ${numero(m.ferramentas).toLocaleString('pt-BR')} ferramentas`)}
-    </section>
-    <div class="adm-grade">
-      <section class="bloco"><h3>Horas por atividade</h3><p class="dim adm-sub">Inclui as horas lançadas à mão.</p>
-        ${barrasLinhas(cats.map(([k,n])=>({rot:n, valor:numero(m.horasPorCategoria[k]), texto:devHoras(m.horasPorCategoria[k]), dica:`${n}: ${devHoras(m.horasPorCategoria[k])} · ${numero(m.pedidos[k])} pedidos`})))}</section>
-      <section class="bloco"><h3>Custo por atividade</h3><p class="dim adm-sub">Horas × ${devBrl(valorHora)}.</p>
-        ${barrasLinhas(cats.map(([k,n])=>({rot:n, valor:numero(m.horasPorCategoria[k])*valorHora, texto:devBrl(numero(m.horasPorCategoria[k])*valorHora)})))}</section>
-      <section class="bloco"><h3>Horas por semana</h3><p class="dim adm-sub">Últimas 12 semanas (a data é a segunda-feira).</p>${semanas.length ? barrasDias(semanas, 'horas por semana') : '<p class="dim">Sem semanas registradas.</p>'}</section>
-      <section class="bloco"><h3>Para orçar o próximo</h3><ul class="ev-lista">
-        <li><span>Custo dos tokens por hora</span><b class="num">${devBrl(m.indicadores.custoUsdPorHora*dolar)}</b></li>
-        <li><span>Planejamento por hora de desenvolvimento</span><b class="num">${numero(m.indicadores.planejamentoPorHoraDev).toLocaleString('pt-BR',{maximumFractionDigits:2})} h</b></li>
-        <li><span>Linhas por hora de desenvolvimento</span><b class="num">${Math.round(numero(m.indicadores.linhasPorHoraDev)).toLocaleString('pt-BR')}</b></li>
-        <li><span>Horas por dia de trabalho</span><b class="num">${devHoras(m.indicadores.horasPorDia)}</b></li>
-      </ul></section>
-    </div>
+    </div></details>
+    ${manual}
     ${ajuda}`;
 }

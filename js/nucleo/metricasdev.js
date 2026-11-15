@@ -48,11 +48,15 @@ export function normalizar(entrada) {
     linhasMais: num(d.linhas_mais), linhasMenos: num(d.linhas_menos),
     ferramentas: num(d.n_ferramentas),
     commits: num(d.commits, 1e6),
+    commitsMais: num(d.commits_mais), commitsMenos: num(d.commits_menos),
+    horasParalelas: num(d.horas_somando_paralelos, 1e6),
     indicadores: {
       custoUsdPorHora: num(ind.custo_usd_por_hora, 1e6),
       linhasPorHoraDev: num(ind.linhas_por_hora_dev, 1e7),
       planejamentoPorHoraDev: num(ind.planejamento_por_hora_dev, 1e4),
       horasPorDia: num(ind.horas_por_dia, 24),
+      tokensPorHora: num(ind.tokens_por_hora),
+      paralelismo: num(ind.paralelismo, 100),
     },
     semanas,
   };
