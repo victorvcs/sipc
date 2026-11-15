@@ -3,6 +3,12 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.11', data:'15/11/2026', itens:[
+    ['Editar a trilha', 'Mudou a rotina? Em Minhas trilhas ou em Conta, toque em Editar trilha para mudar a data da prova, as horas por dia, os dias da semana e as questões por tópico. O que você já estudou continua, e o plano se reorganiza a partir de hoje.'],
+    ['Reportar mais simples', 'Agora é uma pergunta só: se algo te impede, atrapalha, só incomoda ou se é uma ideia. Se faltar alguma coisa, o SIPC mostra o quê. E se a internet falhar, o reporte fica guardado e vai sozinho depois.'],
+    ['Cargo no edital', 'Em editais grandes, com muitos cargos, o SIPC procura o seu cargo no arquivo inteiro. Se não achar, mostra os cargos que existem no edital para você escolher.'],
+    ['Datas previstas no edital', 'As datas da aba Datas e do Painel mostram de onde vieram: previstas no edital ou adicionadas por você. A data que vale é sempre a do edital e das retificações oficiais.'],
+  ]},
   {versao:'1.9', data:'12/11/2026', itens:[
     ['Reportar mais completo', 'No Reportar, diga quanto o problema atrapalha. Vão junto a versão do app e as suas últimas ações, para entendermos o que aconteceu sem precisar perguntar. Antes de enviar, toque em "ver o que vai" para conferir. No print, seu nome e seu e-mail aparecem cobertos.'],
     ['Acompanhe seus reportes', 'Em Conta › Meus reportes, veja tudo o que você mandou, em que pé está e a resposta da equipe. Quando algo for resolvido, o SIPC avisa na próxima vez que você entrar. Você também pode apagar um reporte seu.'],
@@ -59,7 +65,7 @@ const NOVIDADES = [
 ];
 
 const AJUDA = [
-  ['Como começar', ['Crie sua conta ou entre com o Google.', 'Mande o edital e informe o seu cargo. A IA separa matérias, pesos e assuntos.', 'Confira as matérias, a banca e diga quantas horas por dia você tem.', 'Pronto: a aba Hoje mostra o que estudar em cada dia.']],
+  ['Como começar', ['Crie sua conta ou entre com o Google.', 'Mande o edital e informe o seu cargo como está escrito no edital. A IA separa matérias, pesos e assuntos. Se não achar o cargo, mostra os que existem para você escolher.', 'Confira as matérias, a banca e diga quantas horas por dia você tem.', 'Pronto: a aba Hoje mostra o que estudar em cada dia.']],
   ['Encontrar cada seção', ['No computador, o menu fica na lateral, em três grupos: Estudar, Acompanhar e Geral.', 'No celular, Hoje, Trilha, Revisões e Painel ficam na barra de baixo. Discursiva, Datas e o resto ficam em Mais.', 'Para trocar de trilha ou criar uma nova, toque no nome da prova.']],
   ['Domínio por matéria', ['No Painel, cada quadrado é um tópico.', 'A estudar: você ainda não concluiu o tópico. Estudado: concluiu. Firme: concluiu e acertou 70% ou mais das questões. Consolidado: passou por todas as revisões.', 'Toque em Estudar para abrir o próximo tópico da matéria.']],
   ['Plano de hoje', ['Abra cada item da lista e siga até o fim.', 'Faltou um dia? O plano se reorganiza a partir de hoje, sem acumular.', 'Saiu no meio? Use "Continuar de onde parou".']],
@@ -70,20 +76,29 @@ const AJUDA = [
   ['Sua evolução na redação', ['Cada correção de redação e de estrutura fica guardada na sua conta, em qualquer aparelho.', 'Desde a primeira redação, a aba Discursiva mostra a nota por critério, o critério para focar e o que corrigir na próxima.', 'A partir da segunda, aparecem também a média das últimas 5 e a diferença para a anterior.', 'Em "Correções guardadas", toque em Ver para reabrir o relatório completo.', 'A foto e o desenho não são guardados: só as notas, o feedback, o seu texto e o que a IA leu na imagem.']],
   ['Escrever e desenhar à mão', ['Na redação e no raciocínio lógico, toque em "Escrever na tela". A folha é corrigida como a foto do papel: não precisa enviar antes.', 'Nas questões, abra o Rascunho e toque em Desenhar. Esse desenho não vai para a IA.', 'Use caneta, borracha, Desfazer e Limpar. No iPad, a Apple Pencil engrossa o traço com a pressão e a palma apoiada é ignorada.', 'Para rolar a página, arraste fora da folha.', 'O desenho fica só neste aparelho e os mais antigos saem quando o espaço acaba. Em outro aparelho ele não aparece.']],
   ['Raciocínio lógico', ['Na aba Discursiva, escolha Raciocínio lógico e informe o assunto.', 'Resolva digitando, à mão na tela ou no papel, com a foto.', 'A IA mostra se acertou, em qual passo errou e o que treinar. Confira a resolução: a IA também pode errar.']],
-  ['Cronograma do concurso', ['Na aba Datas ficam as datas lidas do edital. Confira sempre no edital original.', 'Toque em Google ou Outlook para levar a data à sua agenda. Para outra agenda (iPhone, celular), toque em "Baixar todas para qualquer agenda" e abra o arquivo. A agenda avisa mesmo com o SIPC fechado.', 'Dois dias antes de cada data do edital, o SIPC lembra você de conferir se saiu retificação.', 'Saiu retificação? Em "Saiu retificação?", mande o arquivo novo ou cole só o cronograma. Se o edital e o cronograma são arquivos separados, mande até 5 de uma vez.', 'Para incluir um compromisso seu, use "Adicionar uma data". Ele não é apagado nas retificações, e só as datas que você adicionou podem ser removidas.']],
+  ['Datas previstas no edital', ['Na aba Datas ficam as datas previstas no edital, identificadas pelo SIPC. A leitura pode errar e o edital pode mudar: a data que vale é sempre a do edital e das retificações oficiais.', 'Toque em Google ou Outlook para levar a data à sua agenda. Para outra agenda (iPhone, celular), toque em "Baixar todas para qualquer agenda" e abra o arquivo. A agenda avisa mesmo com o SIPC fechado.', 'Dois dias antes de cada data do edital, o SIPC lembra você de conferir se saiu retificação.', 'Saiu retificação? Em "Saiu retificação?", mande o arquivo novo ou cole só o cronograma. Se o edital e o cronograma são arquivos separados, mande até 5 de uma vez.', 'Para incluir um compromisso seu, use "Adicionar uma data". Ele não é apagado nas retificações, e só as datas que você adicionou podem ser removidas.']],
+  ['Editar a trilha', ['Em Minhas trilhas, toque em Editar trilha no cartão da trilha. Também dá pelo menu Conta › Sua trilha.', 'Mude a data da prova, as horas por dia, os dias da semana, as questões por tópico ou o nome.', 'O progresso continua: o plano se reorganiza a partir de hoje com o novo ritmo.', 'Trocar o edital ou o cargo ainda não dá: crie uma trilha nova.']],
   ['Lembretes', ['Em Conta, escolha o horário e ative a notificação do navegador.', 'O aviso chega enquanto o SIPC estiver aberto em alguma aba.']],
-  ['Reportar um problema ou ideia', ['Toque em Reportar, no canto inferior direito.', 'Escolha se algo deu errado ou se é uma ideia. Se deu errado, diga quanto atrapalha.', 'Conte o que aconteceu. O print da tela e as suas últimas ações vão junto e ajudam a resolver mais rápido.', 'Acompanhe em Conta › Meus reportes. Avisamos quando for resolvido.']],
+  ['Reportar um problema ou ideia', ['Toque em Reportar, no canto inferior direito.', 'Passo 1: escolha uma opção. Me impede de estudar, Atrapalha, Só incomoda ou Tenho uma ideia.', 'Passo 2: conte o que aconteceu e toque em Enviar. Se faltar algo, o SIPC mostra em vermelho.', 'Sem internet ou com erro no envio? O reporte fica guardado neste aparelho e vai sozinho na próxima vez que você abrir o SIPC.', 'Conte o que aconteceu. O print da tela e as suas últimas ações vão junto e ajudam a resolver mais rápido.', 'Acompanhe em Conta › Meus reportes. Avisamos quando for resolvido.']],
 ];
 
 const CHAVE_VISTA = 'sipc::novidade-vista';
 // O que a versão atual permite fazer: alimenta o alerta e o topo da aba Novidades.
 const DESTAQUES = [
+  {titulo:'Editar a trilha', texto:'Mude a data da prova, as horas, os dias e as questões por tópico sem perder o que já estudou.', guia:'editar'},
+  {titulo:'Reportar em dois passos', texto:'Uma pergunta só, e o SIPC mostra o que falta. Se o envio falhar, o reporte fica guardado e vai depois.', guia:'reportar'},
   {titulo:'Levar as datas para qualquer agenda', texto:'Cada data vai para o Google ou o Outlook, ou baixe o arquivo para a agenda do celular. Dois dias antes, o SIPC lembra de conferir a retificação.', img:'img/novidades/datas.jpg', alt:'Aba Datas com os botões Google e Outlook em cada data e o aviso para conferir a retificação', guia:'datas'},
   {titulo:'Ver o detalhe já na primeira redação', texto:'A aba Discursiva mostra a nota por critério e o que corrigir desde a primeira correção.', img:'img/novidades/evolucao.jpg', alt:'Quadro Sua evolução com as notas por critério e a lista do que corrigir', guia:'evolucao'},
 ];
 // Abre a tela de cada passo. Trocar de tipo de treino não apaga o que o aluno escreveu.
 const guiaDC = (tipo, passo, mao) => () => { S.aba = 'discursiva'; if(DC().tipo !== tipo) dcTipo(tipo); const d = DC(); if(passo) d.passo = passo; if(mao != null) d.mao = mao; render(true); };
 const GUIAS = {
+  editar:{titulo:'Editar a trilha', resumo:'Como mudar o ritmo, a data da prova e as questões.', passos:[
+    {abrir:() => irTrilhas(), alvo:'.tc-acoes .btn.sec', titulo:'Editar trilha', texto:'Cada trilha tem o botão <b>Editar trilha</b>. Mude a data da prova, as horas por dia, os dias e as questões por tópico. O progresso continua.'},
+  ]},
+  reportar:{titulo:'Reportar', resumo:'Como mandar um problema ou uma ideia.', passos:[
+    {alvo:'.reportar', titulo:'Reportar', texto:'Toque aqui, escolha uma opção (me impede, atrapalha, só incomoda ou ideia), conte o que aconteceu e envie.'},
+  ]},
   dominio:{titulo:'Domínio por matéria', resumo:'Como ler os quadrados e escolher o que estudar.', passos:[
     {abrir:() => { S.aba = 'painel'; render(true); }, alvo:'.dom-legenda', titulo:'Os quatro níveis', texto:'<b>A estudar</b>, <b>Estudado</b>, <b>Firme</b> (70% ou mais de acerto) e <b>Consolidado</b> (passou por todas as revisões).'},
     {alvo:'.dom-qs', titulo:'Cada quadrado é um tópico', texto:'As matérias vêm do maior para o menor peso. Passe o mouse num quadrado para ver o nome do tópico.'},
@@ -126,7 +141,7 @@ function abaNovidades(){
   return `<div class="ajuda">
     <section class="bloco"><h2 style="font-size:20px;margin-bottom:4px">O que você pode fazer agora</h2>
       <p class="dim" style="font-size:14px;margin:0 0 14px">Novidades da versão ${escHtml(NOVIDADES[0].versao)}.</p>
-      <div class="nov-destaques">${DESTAQUES.map(d=>`<article class="nov-destaque"><img src="${d.img}" alt="${escHtml(d.alt)}" loading="lazy"><div><h3>${escHtml(d.titulo)}</h3><p>${escHtml(d.texto)}</p><button class="btn sec" onclick="iniciarGuia('${d.guia}')">Me guiar</button></div></article>`).join('')}</div>
+      <div class="nov-destaques">${DESTAQUES.map(d=>`<article class="nov-destaque">${d.img ? `<img src="${d.img}" alt="${escHtml(d.alt)}" loading="lazy">` : ''}<div><h3>${escHtml(d.titulo)}</h3><p>${escHtml(d.texto)}</p><button class="btn sec" onclick="iniciarGuia('${d.guia}')">Me guiar</button></div></article>`).join('')}</div>
     </section>
     <section class="bloco"><h2 style="font-size:20px;margin-bottom:12px">Todas as versões</h2>
       ${NOVIDADES.map(n=>`<div class="nov"><div class="nov-cab"><b>Versão ${escHtml(n.versao)}</b><span class="dim">${escHtml(n.data)}</span></div>

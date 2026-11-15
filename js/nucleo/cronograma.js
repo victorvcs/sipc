@@ -89,7 +89,7 @@ export function linkAgenda(item, prova = '') {
   return 'https://calendar.google.com/calendar/render?' + p.toString();
 }
 
-const DETALHE_EDITAL = 'Data do cronograma do edital, guardada pelo SIPC. Confira sempre no edital.';
+const DETALHE_EDITAL = 'Data prevista no edital, identificada pelo SIPC. A data que vale é a do edital e das retificações oficiais: confira sempre.';
 const DETALHE_ALUNO = 'Data que você adicionou no SIPC.';
 const detalhe = i => i.manual ? DETALHE_ALUNO : DETALHE_EDITAL;
 const titulo =(item, prova) => prova ? `${item.evento} · ${prova}` : item.evento;

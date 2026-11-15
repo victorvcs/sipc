@@ -65,7 +65,7 @@ async function lerDatas(){
 function linhaData(i, k, passada){
   return `<li class="data-item ${passada?'passada':''}">
     <div class="data-dia num">${dataBR(i.inicio).slice(0,5)}</div>
-    <div class="data-txt"><b>${escHtml(i.evento)}</b><span class="dim">${periodoTxt(i)}${passada?'':' · '+faltaTxt(i)}${i.manual?' · você adicionou':''}</span></div>
+    <div class="data-txt"><b>${escHtml(i.evento)}</b><span class="dim">${periodoTxt(i)}${passada?'':' · '+faltaTxt(i)}${i.manual?' · você adicionou':' · prevista no edital'}</span></div>
     <div class="data-acoes">${passada?'':`<a class="btn sec" href="${escHtml(SIPC.cronograma.linkAgenda(i, S.prova.nome))}" target="_blank" rel="noopener" aria-label="Pôr ${escHtml(i.evento)} no Google Agenda">Google</a>
       <a class="btn sec" href="${escHtml(SIPC.cronograma.linkOutlook(i, S.prova.nome))}" target="_blank" rel="noopener" aria-label="Pôr ${escHtml(i.evento)} no Outlook">Outlook</a>`}
       ${i.manual?`<button class="arq-x" onclick="removerData(${k})" aria-label="Remover ${escHtml(i.evento)}">${ico('x')}</button>`:''}</div>
@@ -87,11 +87,11 @@ function abaDatas(){
   const lista = todas.filter(x=>futura(x.i)), passadas = todas.filter(x=>!futura(x.i));
   return `<div class="datas">
     <section class="bloco">
-      <h2 style="font-size:20px;margin-bottom:6px">Cronograma do concurso</h2>
-      <p class="dim" style="font-size:14px;margin:0 0 14px">As datas que você não pode perder. A leitura pode errar: confira sempre no edital. Ponha as datas na sua agenda para ser avisado mesmo com o SIPC fechado.</p>
+      <h2 style="font-size:20px;margin-bottom:6px">Datas previstas no edital</h2>
+      <p class="dim" style="font-size:14px;margin:0 0 14px">Datas identificadas no edital pelo SIPC. A leitura pode errar e o edital pode mudar por retificação: a data que vale é sempre a do edital e das publicações oficiais da banca. Ponha as datas na sua agenda para ser avisado mesmo com o SIPC fechado.</p>
       ${conferirRetificacaoNota()}
       ${lista.length ? `<ul class="data-lista">${lista.map(x=>linhaData(x.i,x.k,false)).join('')}</ul>
-      <button class="btn link" onclick="baixarIcs()">${ico('calendar')} Baixar todas para qualquer agenda (.ics)</button>` : `<p class="vazio">${todas.length?'Todas as datas já passaram.':'Nenhuma data ainda. Envie o edital abaixo: eu procuro as datas no arquivo inteiro.'}</p>`}
+      <button class="btn link" onclick="baixarIcs()">${ico('calendar')} Baixar todas para qualquer agenda (.ics)</button>` : `<p class="vazio">${todas.length?'Todas as datas já passaram.':'Nenhuma data ainda. Envie o edital abaixo: eu procuro as datas previstas no arquivo inteiro.'}</p>`}
       ${passadas.length ? `<details class="data-passadas"><summary>Datas que já passaram (${passadas.length})</summary><ul class="data-lista">${passadas.map(x=>linhaData(x.i,x.k,true)).join('')}</ul></details>` : ''}
     </section>
     <section class="bloco">
@@ -119,9 +119,9 @@ function abaDatas(){
 const datasPerto = () => SIPC.cronograma.datasUrgentes(S.cronograma, hojeISO());
 function cartaoDatas(){
   const prox = SIPC.cronograma.proximasDatas(S.cronograma, hojeISO()).slice(0,3);
-  return `<section class="bloco p-datas"><h3>Próximas datas do concurso</h3>
-    ${prox.length ? `<ul class="ev-lista">${prox.map(i=>`<li><span>${escHtml(i.evento)}</span><b class="num">${dataBR(i.inicio).slice(0,5)} · ${escHtml(faltaTxt(i))}</b></li>`).join('')}</ul>` : '<p class="dim" style="font-size:14px;margin:0">Ainda não temos as datas deste concurso.</p>'}
-    <button class="btn link" onclick="irAba('datas')">${prox.length?'Ver o cronograma completo':'Enviar o edital ou o cronograma'}</button></section>`;
+  return `<section class="bloco p-datas"><h3>Próximas datas previstas no edital</h3>
+    ${prox.length ? `<ul class="ev-lista">${prox.map(i=>`<li><span>${escHtml(i.evento)}</span><b class="num">${dataBR(i.inicio).slice(0,5)} · ${escHtml(faltaTxt(i))}</b></li>`).join('')}</ul>` : '<p class="dim" style="font-size:14px;margin:0">Ainda não temos as datas previstas no edital deste concurso.</p>'}
+    ${prox.length ? '<p class="dim" style="font-size:12px;margin:8px 0 0">Confira sempre no edital e nas retificações oficiais.</p>' : ''}<button class="btn link" onclick="irAba('datas')">${prox.length?'Ver o cronograma completo':'Enviar o edital ou o cronograma'}</button></section>`;
 }
 // Dois dias antes de uma data do edital: conferir se saiu retificação.
 const datasRetificacao = () => SIPC.cronograma.conferirRetificacao(S.cronograma, hojeISO());
@@ -132,6 +132,6 @@ function conferirRetificacaoNota(){
 function avisoDatas(){
   const u = datasPerto(); if(!u.length) return '';
   const r = datasRetificacao();
-  if(r.length) return `<div class="nota">${ico('info')}<div><b>Datas do concurso chegando:</b> ${u.slice(0,3).map(i=>escHtml(i.evento)+' ('+escHtml(faltaTxt(i))+')').join(' · ')}. Confira se saiu retificação do edital antes de ${escHtml(r[0].evento)}. <button class="btn link" onclick="irAba('datas')">Ver cronograma</button></div></div>`;
-  return `<div class="nota">${ico('info')}<div><b>Datas do concurso chegando:</b> ${u.slice(0,3).map(i=>escHtml(i.evento)+' ('+escHtml(faltaTxt(i))+')').join(' · ')}. <button class="btn link" onclick="irAba('datas')">Ver cronograma</button></div></div>`;
+  if(r.length) return `<div class="nota">${ico('info')}<div><b>Datas previstas no edital chegando:</b> ${u.slice(0,3).map(i=>escHtml(i.evento)+' ('+escHtml(faltaTxt(i))+')').join(' · ')}. Confira se saiu retificação do edital antes de ${escHtml(r[0].evento)}. <button class="btn link" onclick="irAba('datas')">Ver cronograma</button></div></div>`;
+  return `<div class="nota">${ico('info')}<div><b>Datas previstas no edital chegando:</b> ${u.slice(0,3).map(i=>escHtml(i.evento)+' ('+escHtml(faltaTxt(i))+')').join(' · ')}. <button class="btn link" onclick="irAba('datas')">Ver cronograma</button></div></div>`;
 }

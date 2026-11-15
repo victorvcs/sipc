@@ -156,8 +156,9 @@ function passoEdital(){
     const fontes = S.edModo==='texto' ? 'do texto colado' : S.arquivos.length>1 ? `de ${S.arquivos.length} arquivos` : 'do arquivo';
     estado = `<div class="leitura" aria-live="polite"><ol>${passos.map((t,i)=>`<li class="${i<S.edPasso?'on':''}">${ico('check')}<span>${escHtml(t)}</span></li>`).join('')}</ol>
       ${S.edStatus==='lendo' && S.edPasso>=passos.length-1 ? '<p class="dim" style="font-size:13px;margin:8px 0 0">A IA ainda está lendo. Edital grande pode levar até um minuto.</p>' : ''}
-      ${S.edStatus==='pronto' ? `<div class="achado"><b>Achei ${S.materias.length} matérias e ${totalTopicos()} tópicos ${fontes}.</b><br>${escHtml(S.prova.nome)}${S.prova.cargo?' · '+escHtml(S.prova.cargo):''}${S.prova.bancaEdital?' · banca '+escHtml(S.prova.bancaEdital):' · banca a definir'}${S.prova.semEdital?' · edital ainda não publicado':S.prova.data?' · prova em '+fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}):''}${S.cronograma.length?' · '+S.cronograma.length+' datas no cronograma':''}.<br><span style="font-size:13px">A leitura pode errar: confira no próximo passo.</span></div>` : ''}
+      ${S.edStatus==='pronto' ? `<div class="achado"><b>Achei ${S.materias.length} matérias e ${totalTopicos()} tópicos ${fontes}.</b><br>${escHtml(S.prova.nome)}${S.prova.cargo?' · '+escHtml(S.prova.cargo):''}${S.prova.bancaEdital?' · banca '+escHtml(S.prova.bancaEdital):' · banca a definir'}${S.prova.semEdital?' · edital ainda não publicado':S.prova.data?' · prova prevista no edital para '+fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}):''}${S.cronograma.length?' · '+S.cronograma.length+' datas no cronograma':''}.<br><span style="font-size:13px">A leitura pode errar: confira no próximo passo.</span></div>` : ''}
       ${S.edStatus==='erro' ? `<div class="erro"><b>${S.erroLeitura ? escHtml(S.erroLeitura) : 'Não encontrei a lista de matérias.'}</b>${S.erroIA || S.erroCargo ? '' : '<br>Pode ser um PDF escaneado (imagem), uma planilha sem a coluna das matérias ou só o aviso de abertura do concurso. Tente o edital completo, outro arquivo, ou cole o trecho do conteúdo programático.'}</div>
+        ${S.erroCargo && (S.cargosEdital||[]).length ? `<div class="cargos-edital"><p class="f" style="margin:12px 0 6px">Cargos que aparecem no edital:</p><div class="qtd">${S.cargosEdital.map((c,i)=>`<button class="chip" onclick="escolherCargoEdital(${i})">${escHtml(c)}</button>`).join('')}</div></div>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${S.erroIA || S.erroCargo ? `<button class="btn" onclick="tentarLeituraDeNovo()">${S.erroCargo?'Corrigir o cargo':'Tentar de novo'}</button>` : ''}<button class="btn sec" onclick="escolherEdital('arquivo')">Anexar outro arquivo</button><button class="btn sec" onclick="escolherEdital('texto')">Colar o texto</button></div>` : ''}
     </div>`;
   }
@@ -304,7 +305,9 @@ function passoRitmo(){
       <p class="dim" style="font-size:13px;margin:0 0 8px">Quantas questões gerar depois de cada tópico. Dá para mudar na hora, a cada estudo.</p>
       ${escolhaQtd(S.qtdQuestoes, 'definirQtdPadrao')}</div>
     <div class="campo"><label class="f" for="rProva">Data da prova</label>
-      ${S.prova.semEdital ? `<p class="dim" style="font-size:13px;margin:0 0 8px">Sem edital ainda: coloque uma data estimada.</p>` : ''}<input type="date" id="rProva" value="${S.dataProva}" min="${somar(hojeISO(),1)}" onchange="definirDataProva(this.value)" style="max-width:220px"></div>
+      ${S.prova.semEdital ? `<p class="dim" style="font-size:13px;margin:0 0 8px">Sem edital ainda: coloque uma data estimada.</p>`
+        : S.prova.data ? `<p class="dim" style="font-size:13px;margin:0 0 8px">${S.dataProva === S.prova.data ? 'Data prevista no edital. Confira sempre o edital e as retificações oficiais.' : 'Data prevista no edital: ' + fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}) + '. Você está usando outra data.'}</p>`
+        : `<p class="dim" style="font-size:13px;margin:0 0 8px">O edital não trazia a data da prova: informe a data prevista.</p>`}<input type="date" id="rProva" value="${S.dataProva}" min="${somar(hojeISO(),1)}" onchange="definirDataProva(this.value)" style="max-width:220px"></div>
     <div class="previsao" aria-live="polite">
       <p>${fecha
         ? `Cada tópico leva uns 40 minutos (leitura e questões). Nesse ritmo você estuda <b>${r.topDia} ${r.topDia===1?'tópico':'tópicos'} por dia</b> e fecha o edital em <b class="num">${r.diasCorridos}</b> dias. Sobram <b class="num">${r.folga}</b> dias só para revisão e questões antes da prova.`
@@ -363,6 +366,17 @@ function bancaDaLista(txt){
 // Erro de IA (ocupada, sem rede, verificação) não é culpa do arquivo: a dica de
 // "PDF escaneado" só aparece quando a leitura em si falhou.
 const ehErroDeIA = m => /ocupad|503|429|overload|recusou|verifica|conex|network|fetch|limite do modo|incomplet|não respondeu/i.test(String(m));
+// Resumo da leitura para o log do Admin: origem, tamanho e se o texto foi cortado.
+function infoLeitura(origem, chars, tr){
+  const mil = n => Math.round(n/1000) + ' mil caracteres';
+  return origem + ' · ' + mil(chars) + (tr.cortado ? (tr.achou ? ' · trecho do cargo (' + tr.ocorrencias + ' menções)' : ' · cargo não achado no texto: começo + fim') : '');
+}
+// Escolheu um cargo da lista que a IA viu no edital: lê de novo com ele.
+function escolherCargoEdital(i){
+  const c = (S.cargosEdital||[])[i]; if(!c) return;
+  S.filtroCargo = c; ev('edital-cargo-escolhido', c.slice(0,80));
+  if(S.edModo==='texto'){ tentarLeituraDeNovo(); setTimeout(lerEdital, 0); } else lerEdital();
+}
 async function lerEdital(){
   let texto = '';
   if(S.edModo==='texto'){
@@ -377,7 +391,7 @@ async function lerEdital(){
   // meio (leva até um minuto), o resultado atrasado é descartado.
   const gen = S.genEdital = (S.genEdital||0) + 1;
   const valendo = () => gen === S.genEdital && S.tela === 'assist' && !S.trilhaAtual;
-  S.edStatus='lendo'; S.edPasso=0; S.erroLeitura=null; S.erroIA=false; render();
+  S.edStatus='lendo'; S.edPasso=0; S.erroLeitura=null; S.erroIA=false; S.edInfo=''; S.cargosEdital=[]; render();
   const total = passosLeitura().length;
   // Os passos andam enquanto a leitura real acontece; o último só fecha quando ela termina.
   const t = setInterval(()=>{ if(valendo() && S.edStatus==='lendo' && S.edPasso < total-1){ S.edPasso++; render(true); } }, 900);
@@ -385,7 +399,8 @@ async function lerEdital(){
     let res;
     if(S.edModo==='texto'){
       limiteVisitante();
-      res = deEdital(await SIPC.ia.extrairEdital(texto.slice(-150000), S.filtroCargo), 'texto');
+      const tr = SIPC.trechoDoCargo(texto, S.filtroCargo); S.edInfo = infoLeitura('texto colado', texto.length, tr);
+      res = deEdital(await SIPC.ia.extrairEdital(tr.texto, S.filtroCargo), 'texto');
       await lerDatasDeNovo(texto);
     } else {
       const lidos = [];
@@ -401,8 +416,10 @@ async function lerEdital(){
         if(!p.prova.nome || p.prova.nome==='Minha trilha') res.prova.nome = plan.a.nome.replace(/\.[^.]+$/,'');
       } else {
         limiteVisitante();
-        const junto = lidos.map(x=>x.r.texto).join('\n\n').slice(-150000);
-        res = deEdital(await SIPC.ia.extrairEdital(junto, S.filtroCargo), 'ia');
+        const inteiro = lidos.map(x=>x.r.completo||x.r.texto).join('\n\n');
+        const tr = SIPC.trechoDoCargo(inteiro, S.filtroCargo);
+        S.edInfo = infoLeitura(S.arquivos.map(a=>TIPOS[a.tipo].rot).join(' + ') + lidos.map(x=>x.r.paginas ? ' · ' + x.r.paginas + ' págs.' : '').join(''), inteiro.length, tr);
+        res = deEdital(await SIPC.ia.extrairEdital(tr.texto, S.filtroCargo), 'ia');
         await lerDatasDeNovo(lidos.map(x=>x.r.completo||x.r.texto).join('\n\n'));
       }
     }
@@ -411,11 +428,14 @@ async function lerEdital(){
     S.bancas = S.prova.bancaEdital ? [S.prova.bancaEdital] : [];
     if(S.prova.data && S.prova.data > hojeISO()) S.dataProva = S.prova.data;
     S.edPasso = total; S.edStatus='pronto';
-    ev('edital-lido', S.materias.length + ' matérias · ' + totalTopicos() + ' tópicos · ' + (S.edModo==='texto' ? 'texto colado' : S.arquivos.map(a=>TIPOS[a.tipo].rot).join(' + ')));
+    ev('edital-lido', S.materias.length + ' matérias · ' + totalTopicos() + ' tópicos · ' + (S.edInfo || (S.edModo==='texto' ? 'texto colado' : S.arquivos.map(a=>TIPOS[a.tipo].rot).join(' + '))));
   }catch(e){
     if(!valendo()) return;
     S.edStatus='erro'; S.erroLeitura = mensagemIA(e); S.erroCargo = !!e.definitivo; S.erroIA = !S.erroCargo && ehErroDeIA(S.erroLeitura);
-    ev('edital-erro', S.erroLeitura);
+    S.cargosEdital = e.cargoNaoEncontrado ? (e.cargos || []) : [];
+    // O cargo digitado não é dado pessoal e é o que falta para reproduzir o erro no Admin.
+    if(e.cargoNaoEncontrado) ev('edital-cargo', 'cargo "' + String(S.filtroCargo).trim().slice(0,80) + '"' + (S.edInfo ? ' · ' + S.edInfo : '') + (S.cargosEdital.length ? ' · a IA listou ' + S.cargosEdital.length + ' cargos' : ''));
+    else ev('edital-erro', S.erroLeitura + (S.edInfo ? ' · ' + S.edInfo : ''));
   }finally{ clearInterval(t); if(valendo()) render(); }
 }
 // Volta ao passo de envio guardando os arquivos e o texto já colados.
@@ -463,7 +483,8 @@ function mensagemIA(e){
   // e recarregar não resolve, porque cada carga refaz a verificação. Fica
   // registrado à parte, para o Admin contar quantos alunos passam por isso.
   const bloqueio = SIPC.ia.erroAppCheck(e);
-  if(!e || !e.jaRegistrado) ev(bloqueio ? 'ia-bloqueada' : 'ia-erro', SIPC.ia.resumoErro(e));
+  // Cargo não encontrado não é falha da IA: tem evento próprio (edital-cargo).
+  if(!e || (!e.jaRegistrado && !e.cargoNaoEncontrado)) ev(bloqueio ? 'ia-bloqueada' : 'ia-erro', SIPC.ia.resumoErro(e));
   if(bloqueio && SIPC.debugToken) return 'A IA recusou o acesso em localhost: cadastre o token de depuração do App Check no console do Firebase (' + SIPC.debugToken + ').';
   if(bloqueio) return 'Seu navegador não passou na verificação de segurança da IA, e ela não vai responder nesta página. Isso costuma acontecer com VPN, bloqueador de anúncios, aba anônima ou navegador aberto dentro de outro app (Instagram, WhatsApp). Abra o SIPC no Chrome, no Edge ou no Safari, sem VPN. Se continuar, toque em Reportar: o problema é do SIPC, não seu.';
   if(/\b401\b/.test(m)) return 'A IA recusou o acesso deste navegador. Abra o SIPC de novo e tente outra vez.';
@@ -1455,7 +1476,14 @@ function abaConta(){
     </section>`
     : `<section class="bloco"><h3>Você está sem conta</h3><p class="dim" style="font-size:14px;margin:0 0 12px">Crie uma conta para salvar sua trilha e continuar no celular ou no computador.</p>
         <button class="btn" onclick="irEntrada()">Entrar ou criar conta</button></section>`;
+  const hT = Math.floor(S.horas), mT = Math.round((S.horas-hT)*60);
+  const blocoTrilha = S.trilhaAtual ? `<section class="bloco">
+      <h3>Sua trilha</h3>
+      <p class="dim" style="font-size:14px;margin:0 0 12px"><b>${escHtml(S.prova.nome)}</b><br>${hT}h${mT?pad(mT):''} por dia · ${S.dias.filter(Boolean).length} dias por semana · ${S.qtdQuestoes} questões por tópico · prova em ${fmtData(dataDe(S.dataProva),{day:'2-digit',month:'2-digit',year:'numeric'})}</p>
+      <button class="btn sec" onclick="abrirEditarTrilha()">Editar trilha</button>
+    </section>` : '';
   return `<div class="conta-grid" data-sem-print>
+    ${blocoTrilha}
     ${perfil}
     ${c ? `<section class="bloco lembretes">
       <h3>Lembrete de estudo</h3>
@@ -1614,8 +1642,9 @@ function telaTrilhas(){
         ${atual ? '<span class="tag est">Aberta agora</span>' : ''}</div>
       <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}" aria-label="Progresso"><i style="width:${Math.max(r.pct,1)}%"></i></div>
       <div class="tc-dados"><span><b class="num">${r.carregado?r.pct+'%':'…'}</b> concluído</span><span><b class="num">${r.dias}</b> dias até a prova</span><span>Criada em ${t.criadaEm ? fmtData(new Date(t.criadaEm),{day:'2-digit',month:'2-digit',year:'numeric'}) : '—'}</span></div>
-      ${r.parcial ? `<p class="tc-parou">${ico('info')} <b>${escHtml((r.parcial.estudo && r.parcial.estudo.topico) || 'Questões do dia')}</b> · ${escHtml(r.parcial.rot)}</p>` : ''}
-      <div class="fim-estudo" style="margin-top:12px"><button class="btn" onclick="abrirTrilhaIdx(${i})">${r.parcial ? 'Continuar de onde parou' : atual ? 'Voltar para esta trilha' : 'Abrir trilha'}</button>
+      ${r.parcial ? `<p class="tc-parou">${ico('info')}<span><b>${escHtml((r.parcial.estudo && r.parcial.estudo.topico) || 'Questões do dia')}</b> · ${escHtml(r.parcial.rot)}</span></p>` : ''}
+      <div class="fim-estudo tc-acoes" style="margin-top:12px"><button class="btn" onclick="abrirTrilhaIdx(${i})">${r.parcial ? 'Continuar de onde parou' : atual ? 'Voltar para esta trilha' : 'Abrir trilha'}</button>
+        <button class="btn sec" onclick="abrirEditarTrilha(${i})">Editar trilha</button>
         <button class="btn link ruim-txt" onclick="excluirTrilha(${i})">Excluir</button></div>
     </article>`; }).join('');
   return `<div class="app">
@@ -1627,6 +1656,78 @@ function telaTrilhas(){
 }
 function abrirTrilhaIdx(i){ const t = S.trilhas[i]; if(!t) return; if(t.id===S.trilhaAtual) return voltarTrilhaAberta(); abrirTrilha(t.id); }
 function voltarTrilhaAberta(){ S.tela = 'app'; S.vista = null; window.scrollTo(0,0); render(); }
+
+/* Editar trilha (v1.11): nome, data da prova, horas, dias e questões por
+   tópico depois de criada (reporte do Anderson e do Rodolfo). O progresso não
+   muda: o plano do dia já se recalcula a partir de hoje com o ritmo novo.
+   Trocar o edital fica de fora (mudaria os tópicos e poderia perder progresso). */
+let ED = null;
+// A trilha aberta pode não estar na lista (ainda não carregada): monta pelos dados da tela.
+const trilhaAbertaDados = () => S.trilhaAtual ? (S.trilhas.find(x=>x.id===S.trilhaAtual) || {id:S.trilhaAtual, ...dadosDaTrilha()}) : null;
+const NOMES_DIA = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+function abrirEditarTrilha(i){
+  const t = typeof i === 'number' ? S.trilhas[i] : trilhaAbertaDados(); if(!t) return;
+  const r = t.ritmo || {};
+  ED = {id:t.id, nome:(t.prova && t.prova.nome) || '', horas:r.horas || 1.5, dias:(r.dias || [true,true,true,true,true,false,false]).slice(),
+        dataProva:r.dataProva || '', qtd:r.qtdQuestoes || 10, dataEdital:(t.prova && t.prova.data) || '', semEdital:!!(t.prova && t.prova.semEdital),
+        totalTop:(t.materias||[]).reduce((a,m)=>a+m.topicos.length,0), erro:null, salvando:false};
+  renderEditar();
+  const d = document.getElementById('edDlg'); if(d && !d.open) d.showModal();
+}
+function fecharEditar(){ const d = document.getElementById('edDlg'); if(d && d.open) d.close(); ED = null; }
+function edCampo(k, v){ if(!ED) return; ED[k] = v; ED.erro = null; renderEditar(); }
+function renderEditar(){
+  const el = document.getElementById('edCorpo'); if(!el) return;
+  if(!ED){ el.innerHTML = ''; return; }
+  const valida = ED.dataProva && ED.dataProva > hojeISO() && ED.dias.some(Boolean);
+  const r = valida ? SIPC.trilha.ritmo({totalTopicos:ED.totalTop, horas:ED.horas, dias:ED.dias, dataProva:ED.dataProva, hojeISO:hojeISO()}) : null;
+  const h = Math.floor(ED.horas), m = Math.round((ED.horas-h)*60);
+  const fmt = d => fmtData(dataDe(d),{day:'2-digit',month:'2-digit',year:'numeric'});
+  const origem = ED.dataEdital
+    ? (ED.dataProva === ED.dataEdital ? `Data prevista no edital. Confira sempre o edital e as retificações oficiais.` : `Data prevista no edital: ${fmt(ED.dataEdital)}. Você está usando outra data.`)
+    : ED.semEdital ? 'Data estimada por você (ainda sem edital).' : 'O edital não trazia a data da prova: esta foi informada por você.';
+  el.innerHTML = `<h2>Editar trilha</h2>
+    <p class="lead">Mude o ritmo quando a sua rotina mudar. O que você já estudou continua: o plano se reorganiza a partir de hoje.</p>
+    <div class="campo"><label class="f" for="edNome">Nome da trilha</label>
+      <input type="text" id="edNome" maxlength="120" value="${escHtml(ED.nome)}" oninput="ED.nome=this.value"></div>
+    <div class="campo"><label class="f" for="edProva">Data da prova</label>
+      <input type="date" id="edProva" value="${ED.dataProva}" min="${somar(hojeISO(),1)}" onchange="edCampo('dataProva',this.value)" style="max-width:220px">
+      <p class="dim" style="font-size:13px;margin:6px 0 0">${origem}${ED.dataEdital && ED.dataProva !== ED.dataEdital && ED.dataEdital > hojeISO() ? ` <button class="btn link" style="padding:0;font-size:inherit" onclick="edCampo('dataProva','${ED.dataEdital}')">Usar a do edital</button>` : ''}</p></div>
+    <div class="campo"><label class="f" for="edHoras">Horas por dia</label>
+      <div class="horas"><input type="range" id="edHoras" min="0.5" max="6" step="0.25" value="${ED.horas}" oninput="ED.horas=+this.value;renderEditar()"><span class="num">${h}h${m?pad(m):''}</span></div></div>
+    <div class="campo"><span class="f">Dias da semana</span>
+      <div class="dias">${NOMES_DIA.map((d,i)=>`<button class="dia ${ED.dias[i]?'on':''}" aria-pressed="${ED.dias[i]}" onclick="ED.dias[${i}]=!ED.dias[${i}];edCampo('dias',ED.dias)">${d}</button>`).join('')}</div>
+      ${ED.dias.some(Boolean) ? '' : '<p class="erro-f" role="alert">Marque pelo menos um dia de estudo.</p>'}</div>
+    <div class="campo"><span class="f">Questões por tópico</span>
+      <p class="dim" style="font-size:13px;margin:0 0 8px">Quantas questões gerar depois de cada tópico. Vale para os próximos estudos.</p>
+      ${escolhaQtd(ED.qtd, 'edQtd')}</div>
+    ${r ? `<div class="previsao" aria-live="polite"><p>${r.folga >= 0
+        ? `Nesse ritmo: <b>${r.topDia} ${r.topDia===1?'tópico':'tópicos'} por dia</b>, edital fechado em <b class="num">${r.diasCorridos}</b> dias e <b class="num">${r.folga}</b> dias só de revisão antes da prova.`
+        : `Nesse ritmo o edital fecha em <b class="num">${r.diasCorridos}</b> dias, mas a prova é em <b class="num">${r.ateProva}</b>. Aumente as horas ou os dias.`}</p></div>` : ''}
+    ${ED.erro ? `<p class="erro-f" role="alert">${escHtml(ED.erro)}</p>` : ''}
+    <div class="rep-acoes">
+      <button class="btn sec" onclick="fecharEditar()">Cancelar</button>
+      <button class="btn" onclick="salvarEditarTrilha()" ${ED.salvando?'disabled':''}>${ED.salvando?'Salvando…':'Salvar mudanças'}</button>
+    </div>`;
+}
+function edQtd(n){ edCampo('qtd', n); }
+async function salvarEditarTrilha(){
+  if(!ED || ED.salvando) return;
+  const nome = nomeLimpo(ED.nome).slice(0,120);
+  ED.erro = !nome ? 'Dê um nome para a trilha.' : !ED.dias.some(Boolean) ? 'Marque pelo menos um dia de estudo.'
+    : (!ED.dataProva || ED.dataProva <= hojeISO()) ? 'A data da prova precisa ser depois de hoje.' : null;
+  if(ED.erro) return renderEditar();
+  const t = S.trilhas.find(x=>x.id===ED.id) || (ED.id===S.trilhaAtual ? trilhaAbertaDados() : null); if(!t) return fecharEditar();
+  const ritmoNovo = {horas:ED.horas, dias:ED.dias.slice(), dataProva:ED.dataProva, qtdQuestoes:ED.qtd};
+  const provaNova = {...(t.prova||{}), nome};
+  ED.salvando = true; renderEditar();
+  try{ await SIPC.store.salvarTrilha(uid(), ED.id, {ritmo:ritmoNovo, prova:provaNova}); }
+  catch(e){ ED.salvando = false; ED.erro = 'Não consegui salvar: ' + SIPC.traduzir(e) + '. Nada foi alterado.'; return renderEditar(); }
+  t.ritmo = ritmoNovo; t.prova = provaNova;
+  if(S.trilhaAtual === ED.id){ S.horas = ritmoNovo.horas; S.dias = ritmoNovo.dias.slice(); S.dataProva = ritmoNovo.dataProva; S.qtdQuestoes = ritmoNovo.qtdQuestoes; S.prova.nome = nome; }
+  ev('trilha-editada', nome + ' · ' + ED.horas + 'h · ' + ED.dias.filter(Boolean).length + ' dias · ' + ED.qtd + ' questões');
+  fecharEditar(); avisar('Trilha atualizada. O plano de hoje já segue o novo ritmo.'); render(true);
+}
 
 function avisar(txt){
   let t = document.getElementById('lembrete');
@@ -1723,8 +1824,11 @@ function printCompacto(canvas){
   return url.length <= PRINT_MAX ? url : null;
 }
 // Contexto que vai junto: versão, últimas ações e erros (já sem dado pessoal).
+// A versão vem do rodapé (a mesma que o aluno vê), não de Novidades: versão só
+// do Admin, como a 1.10, não entra em Novidades.
+const versaoApp = () => { const v = document.querySelector('footer .versao'); const m = v && v.textContent.match(/Versão\s+([\d.]+)/); return m ? m[1] : ''; };
 const contextoReporte = () => SIPC.reporte.contexto({
-  versao: (typeof NOVIDADES !== 'undefined' && NOVIDADES[0]) ? NOVIDADES[0].versao : '',
+  versao: versaoApp(),
   rastro: (typeof RASTRO !== 'undefined') ? RASTRO.acoes : [],
   erros: (typeof RASTRO !== 'undefined') ? RASTRO.erros : []
 });
@@ -1739,7 +1843,10 @@ function aoFecharDialogo(dlg){ if(!dlg.open) REP = null; }
 
 async function enviarReporte(){
   const txt = document.getElementById('repTexto').value.trim();
-  if(!REP.tipo || !txt || REP.enviando || (REP.tipo==='bug' && !REP.impacto)) return;
+  if(!REP || REP.enviando) return;
+  // O botão fica sempre ativo (v1.11): em vez de travar sem explicar, aponta o que falta.
+  REP.falta = !REP.tipo ? 'tipo' : !txt ? 'texto' : null;
+  if(REP.falta){ REP.texto = txt; REP.erro = null; renderReporte(); return; }
   if(!SIPC.reporte.podeEnviar(lerLimiteRep(), hojeISO()).ok){
     REP.texto = txt; REP.erro = 'Você já mandou 10 reportes hoje, obrigado! Mande o resto amanhã ou por e-mail para victorvcs@gmail.com.'; renderReporte(); return;
   }
@@ -1750,10 +1857,59 @@ async function enviarReporte(){
   const item = {uid:S.usuario.uid, email:S.usuario.email, nome:corta(S.usuario.nome,120), tipo:REP.tipo, impacto, texto:corta(txt,4000), tela:corta(REP.tela,120), disp:REP.disp,
                 trilha: S.prova && S.trilhaAtual ? corta(S.prova.nome,200) : '', print: REP.incluirPrint ? REP.print : null, ...c, area:corta(c.area,60),
                 auto:{valor:c.valor, esforco:c.esforco, area:corta(c.area,60)}, ...contextoReporte(), status:'novo'};
-  REP.enviando = true; REP.texto = txt; REP.erro = null; renderReporte();
-  try{ await SIPC.store.enviarFeedback(item); contarLimiteRep(); REP.enviado = item; ev('reporte', (item.tipo==='bug'?'bug':'ideia') + ': ' + item.texto.slice(0,80)); }
-  catch(e){ REP.erro = 'Não consegui enviar agora (' + SIPC.traduzir(e) + '). Tente de novo em instantes.'; }
+  REP.enviando = true; REP.texto = txt; REP.erro = null; REP.guardado = false; renderReporte();
+  const meu = REP;
+  const r = await enviarComDiagnostico(item);
+  if(REP !== meu) return;
+  if(r.ok){ contarLimiteRep(); REP.enviado = item; ev('reporte', (item.tipo==='bug'?'bug':'ideia') + ': ' + item.texto.slice(0,80) + (r.semPrint ? ' (sem o print)' : '')); }
+  else {
+    // O reporte nunca se perde: fica neste aparelho e vai sozinho na próxima entrada.
+    REP.guardado = guardarReportePendente(item);
+    REP.erro = 'Não consegui enviar agora (' + r.erro + ').' + (REP.guardado ? ' Guardei o seu reporte neste aparelho e ele vai sozinho na próxima vez que você abrir o SIPC.' : '');
+  }
   REP.enviando = false; renderReporte();
+}
+// Se o banco recusar com o print, tenta uma vez sem ele. O evento conta o que
+// aconteceu, para o Admin saber se o problema é o print ou as Regras.
+async function enviarComDiagnostico(item){
+  try{ await SIPC.store.enviarFeedback(item); return {ok:true}; }
+  catch(e){
+    const erro = SIPC.traduzir(e), negado = /permission|permiss/i.test(String(e && (e.code || e.message)));
+    if(negado && item.print){
+      try{ await SIPC.store.enviarFeedback({...item, print:null}); ev('reporte-falhou', 'recusado com o print (' + Math.round(item.print.length/1000) + ' mil caracteres); sem o print, foi'); return {ok:true, semPrint:true}; }
+      catch(e2){ ev('reporte-falhou', 'recusado com e sem o print: ' + SIPC.traduzir(e2) + ' · versão ' + item.versao); return {ok:false, erro:SIPC.traduzir(e2)}; }
+    }
+    ev('reporte-falhou', erro + ' · versão ' + item.versao);
+    return {ok:false, erro};
+  }
+}
+// Fila de reportes que não foram (sem o print, para caber no aparelho).
+const chavePendentesRep = () => 'sipc::reportes-pendentes::' + (S.usuario ? S.usuario.uid : '');
+function lerPendentesRep(){ try{ const v = JSON.parse(localStorage.getItem(chavePendentesRep()) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function guardarReportePendente(item){
+  try{ const l = lerPendentesRep(); l.push({...item, print:null}); localStorage.setItem(chavePendentesRep(), JSON.stringify(l.slice(-10))); return true; }catch(e){ return false; }
+}
+let reenviandoRep = false;
+async function reenviarReportesPendentes(){
+  if(!S.usuario || S.modoTeste || reenviandoRep) return;
+  const l = lerPendentesRep(); if(!l.length) return;
+  reenviandoRep = true;
+  const resta = [];
+  for(const it of l){
+    if(it.uid !== S.usuario.uid) continue;
+    try{ await SIPC.store.enviarFeedback(it); ev('reporte', (it.tipo==='bug'?'bug':'ideia') + ' (reenviado): ' + String(it.texto).slice(0,80)); }
+    catch(e){ resta.push(it); }
+  }
+  try{ resta.length ? localStorage.setItem(chavePendentesRep(), JSON.stringify(resta)) : localStorage.removeItem(chavePendentesRep()); }catch(e){}
+  reenviandoRep = false;
+  if(resta.length < l.length) avisar((l.length - resta.length === 1 ? 'Seu reporte guardado foi enviado' : 'Seus reportes guardados foram enviados') + '. Obrigado!');
+}
+// E-mail com o que o aluno escreveu, para quando o envio falha. Só abre o app
+// de e-mail dele: quem envia é ele.
+function mailtoReporte(){
+  const r = REP || {};
+  const corpo = (r.texto || '') + '\n\n—\nTela: ' + (r.tela||'') + ' · ' + (r.disp||'') + ' · versão ' + versaoApp() + ' · ' + (r.quando||'');
+  return 'mailto:victorvcs@gmail.com?subject=' + encodeURIComponent('SIPC: reporte que não foi pelo app') + '&body=' + encodeURIComponent(corpo);
 }
 /* Meus reportes (v1.9): o aluno vê o que mandou, o status e a resposta, e pode
    apagar (direito do titular). Ao entrar, recebe um aviso para cada reporte
@@ -1791,6 +1947,7 @@ function blocoMeusReportes(){
   return `<section class="bloco" id="meusReportes"><h3>Meus reportes</h3><p class="dim" style="font-size:14px;margin:0 0 12px">O que você mandou pelo Reportar e em que pé está. Se apagar, o texto e o print saem do SIPC.</p>${corpo}</section>`;
 }
 async function verificarAvisosReportes(uid){
+  setTimeout(reenviarReportesPendentes, 3000); // reportes que não foram na visita anterior
   try{
     const rs = await SIPC.store.listarMeusReportes(uid);
     if(!S.usuario || S.usuario.uid !== uid) return;
@@ -1807,6 +1964,13 @@ async function verificarAvisosReportes(uid){
   }catch(e){}
 }
 const horaRep = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); };
+function escolherTipoRep(k){
+  if(!REP) return;
+  const ta = document.getElementById('repTexto'); if(ta) REP.texto = ta.value;
+  if(k==='ideia'){ REP.tipo = 'melhoria'; REP.impacto = null; } else { REP.tipo = 'bug'; REP.impacto = k; }
+  if(REP.falta==='tipo') REP.falta = null;
+  renderReporte();
+}
 const podeEnviarRep = txt => !!(REP && REP.tipo && String(txt||'').trim() && !REP.enviando && (REP.tipo!=='bug' || REP.impacto));
 function renderReporte(){
   const el = document.getElementById('repCorpo');
@@ -1840,16 +2004,21 @@ function renderReporte(){
   const textoAtual = (document.getElementById('repTexto')||{}).value ?? REP.texto;
   const IMP = SIPC.reporte.IMPACTOS, ctx = contextoReporte();
   const rotEv = e => (typeof rotuloEvento === 'function' ? rotuloEvento(e) : e.tipo + (e.d ? ': ' + e.d : ''));
+  // v1.11: uma pergunta só, que já diz se é bug (e quanto atrapalha) ou ideia.
+  // Antes eram duas, e o Enviar ficava cinza sem dizer o que faltava (reporte do Anderson).
+  const OPCOES = [
+    ...Object.entries(IMP).map(([k,v]) => ({k, tipo:'bug', rot:v.rot, sub:{bloqueia:'Não consigo continuar', atrapalha:'Consigo seguir, com dificuldade', incomoda:'Algo errado, mas pequeno'}[k] || '', ico:k==='bloqueia'?'alert':'info', cls:'bug ' + k})),
+    {k:'ideia', tipo:'melhoria', rot:'Tenho uma ideia', sub:'Sugestão para melhorar o SIPC', ico:'spark', cls:'ideia'}];
+  const escolhida = REP.tipo==='melhoria' ? 'ideia' : REP.tipo==='bug' ? REP.impacto : null;
+  const faltaTipo = REP.falta==='tipo', faltaTexto = REP.falta==='texto';
   el.innerHTML = `<h2>Reportar</h2>
-    <p class="lead">Viu algo errado ou teve uma ideia? Conte aqui. O print desta tela vai junto para entender o contexto.</p>
-    <div class="rep-tipos" role="radiogroup" aria-label="Tipo">
-      <button class="opcao bug ${bug?'on':''}" role="radio" aria-checked="${bug}" onclick="REP.tipo='bug';renderReporte()">${ico('alert')}<b>Algo deu errado</b><span>Bug: entra com prioridade</span></button>
-      <button class="opcao ${mel?'on':''}" role="radio" aria-checked="${mel}" onclick="REP.tipo='melhoria';renderReporte()">${ico('spark')}<b>Tenho uma ideia</b><span>Melhoria: vai para a lista de ideias</span></button>
-    </div>
-    ${bug ? `<p class="f" id="repImpRot">Quanto isso atrapalha?</p>
-    <div class="rep-impacto" role="radiogroup" aria-labelledby="repImpRot">${Object.entries(IMP).map(([k,v])=>`<button class="chip ${REP.impacto===k?'on':''}" role="radio" aria-checked="${REP.impacto===k}" onclick="REP.impacto='${k}';renderReporte()">${escHtml(v.rot)}</button>`).join('')}</div>` : ''}
-    <label class="f" for="repTexto">${rotulo}</label>
-    <textarea id="repTexto" rows="4" maxlength="4000" placeholder="${ph}" ${REP.tipo?'':'disabled'} oninput="REP.texto=this.value;document.getElementById('repEnviar').disabled=!podeEnviarRep(this.value)">${escHtml(textoAtual)}</textarea>
+    <p class="lead">Viu algo errado ou teve uma ideia? São dois passos. O print desta tela vai junto para entender o contexto.</p>
+    <p class="f rep-passo" id="repTipoRot"><span class="num">1</span> O que é? <span class="dim">Escolha uma opção</span></p>
+    <div class="rep-opcoes ${faltaTipo?'falta':''}" role="radiogroup" aria-labelledby="repTipoRot" aria-required="true">${OPCOES.map(o=>`<button class="opcao ${o.cls} ${escolhida===o.k?'on':''}" role="radio" aria-checked="${escolhida===o.k}" onclick="escolherTipoRep('${o.k}')">${ico(o.ico)}<b>${escHtml(o.rot)}</b><span>${escHtml(o.sub)}</span></button>`).join('')}</div>
+    ${faltaTipo ? '<p class="erro-f" role="alert">Escolha uma das opções acima para enviar.</p>' : ''}
+    <label class="f rep-passo" for="repTexto"><span class="num">2</span> ${rotulo}</label>
+    <textarea id="repTexto" rows="4" maxlength="4000" placeholder="${ph}" class="${faltaTexto?'falta':''}" aria-invalid="${faltaTexto}" oninput="REP.texto=this.value;if(REP.falta==='texto'&&this.value.trim()){REP.falta=null;renderReporte()}">${escHtml(textoAtual)}</textarea>
+    ${faltaTexto ? '<p class="erro-f" role="alert">Conte em poucas palavras o que aconteceu.</p>' : ''}
     <div class="rep-print">
       ${REP.capturando ? '<div class="sem">Capturando a tela…</div>' : REP.print ? `<img src="${REP.print}" alt="Print da tela ${escHtml(REP.tela)}">` : '<div class="sem">Não foi possível capturar a tela</div>'}
       <div>
@@ -1865,12 +2034,15 @@ function renderReporte(){
       <b>Erros técnicos (${ctx.erros.length})</b>
       ${ctx.erros.length ? `<ol>${ctx.erros.slice().reverse().map(e=>`<li><span class="dim num">${horaRep(e.t)}</span> ${escHtml(e.msg)}</li>`).join('')}</ol>` : '<p class="dim">Nenhum erro nesta visita.</p>'}
     </div>` : ''}
-    ${REP.erro ? `<p class="erro-f" role="alert">${escHtml(REP.erro)}</p>` : ''}
+    ${REP.erro ? `<div class="erro-f rep-erro" role="alert"><p style="margin:0">${escHtml(REP.erro)}</p>
+      <p style="margin:6px 0 0"><a class="btn link" style="padding:0;font-size:inherit" href="${mailtoReporte()}">Mandar por e-mail agora</a></p></div>` : ''}
     <div class="rep-acoes">
-      <button class="btn sec" onclick="fecharReporte()">Cancelar</button>
-      <button class="btn" id="repEnviar" ${podeEnviarRep(textoAtual) ? '' : 'disabled'} onclick="enviarReporte()">${REP.enviando?'Enviando…':'Enviar'}</button>
+      <button class="btn sec" onclick="fecharReporte()">${REP.guardado ? 'Fechar' : 'Cancelar'}</button>
+      <button class="btn" id="repEnviar" ${REP.enviando ? 'disabled' : ''} onclick="enviarReporte()">${REP.enviando?'Enviando…':'Enviar'}</button>
     </div>`;
-  const ta = document.getElementById('repTexto'); if(REP.tipo && ta && !REP.capturando && !REP.enviando) ta.focus();
+  const ta = document.getElementById('repTexto');
+  if(faltaTexto && ta) ta.focus();
+  else if(REP.tipo && ta && !REP.capturando && !REP.enviando && !REP.erro) ta.focus();
 }
 
 // Área do administrador: js/admin.js. Registro de uso: js/atividade.js.

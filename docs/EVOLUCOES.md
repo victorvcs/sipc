@@ -25,7 +25,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.8 | publicada | tag `v1.8` | Datas em qualquer agenda, retificação, vários arquivos, evolução na 1ª redação, correções |
 | 1.8.1 | publicada | tag `v1.8.1` | Aviso claro e registro do bloqueio do App Check |
 | 1.9 | publicada | tag `v1.9` | Reportar 2.0: impacto, contexto, status, Meus reportes |
-| 1.10 | publicada, em uso | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
+| 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
+| 1.11 | na branch `feature/v1.11` | — | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 
 ---
 
@@ -326,3 +327,53 @@ Reporte do Victor em 08/11/2026: conteúdo e questões não carregavam, um probl
 **Regras do Firestore (publicar ANTES do app).** Novo `match /admin/{id}`: só o admin lê e grava, só o documento `metricas-dev`, com a lista fechada de campos, no máximo 104 semanas e `salvoEm` = hora do servidor.
 
 **Testes.** `tests/metricasdev.test.js` (5 testes). Testado em localhost com admin simulado (sem login real): aba vazia, aba com dados, calculadora e tela estreita. **Não testado:** a escolha real do arquivo e a gravação no Firestore (precisam do login do Victor e das regras publicadas).
+
+## v1.11 — Editar trilha, Reportar sem perda, cargo no edital e datas do edital
+
+Reportes do aluno Anderson e do Victor em 15/11/2026. Escopo aprovado pelo Victor no mesmo dia.
+
+### Editar trilha (backlog 3, parte do ritmo)
+
+**O que faz.** Botão **Editar trilha** no cartão de Minhas trilhas e em Conta › Sua trilha. Muda nome, data da prova, horas por dia, dias da semana e questões por tópico, com a previsão do ritmo na hora.
+
+**Racional.** Depois de criada, a trilha não deixava mudar nada: só Continuar e Excluir. O Anderson não achou onde mudar as questões e os dias.
+
+**Regras de negócio.**
+- O progresso não muda; o plano do dia se recalcula a partir de hoje (`S.horas`, `S.dias`, `S.dataProva`, `S.qtdQuestoes`).
+- Data da prova depois de hoje e pelo menos um dia marcado, como no assistente.
+- A tela diz de onde veio a data: prevista no edital, outra data do aluno (com "Usar a do edital") ou estimada.
+- Trocar o edital ou o cargo fica de fora: mudaria os tópicos e poderia perder progresso. Continua no backlog 3.
+- Grava com `store.salvarTrilha` (merge em `users/{uid}/trilhas/{id}`), já permitido pelas Regras. Evento `trilha-editada`.
+
+### Reportar em uma pergunta e sem perda
+
+**Causa.** (1) O Enviar ficava cinza, sem explicar, até o aluno escolher o tipo e, no bug, o impacto. (2) Em 15/11 o envio voltou "Missing or insufficient permissions" no site (print do Victor). O app manda os campos que o `firestore.rules` do repositório aceita; as hipóteses são as Regras publicadas no Console diferentes do arquivo ou a checagem do print (até 640 mil caracteres, com expressão regular). (3) O reporte mostrava "versão 1.9" no site 1.10, porque a versão vinha de Novidades.
+
+**O que muda.**
+- Uma pergunta só, "O que é?", com 4 opções: Me impede de estudar, Atrapalha, Só incomoda (bug, com o impacto) e Tenho uma ideia (melhoria). Passos numerados.
+- O Enviar fica sempre ativo; ao tocar, o que falta aparece em vermelho.
+- Se o banco recusar com o print, o app tenta uma vez sem ele. O evento `reporte-falhou` registra o que aconteceu ("recusado com o print; sem o print, foi" ou "recusado com e sem o print"). Assim o Admin mostra a causa sem precisar do Console.
+- Se não for de jeito nenhum, o reporte (sem o print) fica em `localStorage` (`sipc::reportes-pendentes::<uid>`, até 10) e é reenviado sozinho na próxima entrada. O aluno também pode mandar por e-mail (abre o app de e-mail dele, com o texto pronto).
+- A versão do reporte vem do rodapé.
+
+### Cargo no edital (edital grande)
+
+**Causa.** A leitura mandava à IA só os **últimos 150 mil caracteres** do arquivo. Em edital com dezenas de cargos, o conteúdo do cargo do aluno podia ficar antes do corte e a IA respondia "cargo não encontrado". O log não guardava o cargo digitado nem o tamanho do arquivo, então o caso do Anderson não pôde ser confirmado.
+
+**O que muda** (`js/nucleo/trechocargo.js`, com testes).
+- Texto que cabe vai inteiro. Se passa do limite, o app procura o cargo no arquivo inteiro (sem acento, sem maiúsculas, qualquer espaço ou quebra de linha entre as palavras) e manda janelas em volta de cada menção (3 mil caracteres antes, 45 mil depois). O que sobrar do limite vai para o fim do texto (matérias comuns).
+- Não achou o cargo: vai o começo (quadro de cargos) e o fim.
+- Se a IA não achar o cargo, devolve até 30 cargos que existem no texto, e a tela mostra os botões para o aluno escolher; a leitura refaz com o nome escolhido.
+- "Cargo não encontrado" deixa de contar como erro da IA. Evento próprio `edital-cargo`, com o cargo digitado, a origem, o tamanho e o corte. O quadro "Falhas da IA" ganhou a linha "Cargo não encontrado no edital" (conta também os eventos antigos) e os nomes dos alunos em "Outros erros".
+
+### Datas previstas no edital
+
+**Pedido.** Sugestão do Anderson, pela questão jurídica: tudo que é data deve remeter ao edital.
+
+**O que muda.** Aba Datas: "Datas previstas no edital", com o aviso de que a data que vale é a do edital e das retificações oficiais; cada data diz "prevista no edital" ou "você adicionou". Painel: "Próximas datas previstas no edital", com a nota para conferir. Avisos em Hoje: "Datas previstas no edital chegando". Data da prova no assistente e no Editar trilha: diz se é a prevista no edital. Descrição dos eventos de agenda (Google, Outlook, .ics) atualizada.
+
+### Cartão da trilha
+
+O "parou em Teoria" ficava espremido numa coluna ao lado do nome do tópico. O texto agora fica num bloco só.
+
+**Testes.** `tests/trechocargo.test.js` (8 testes). 167 passando. Testado em localhost, sem conta e com aluno e banco simulados: cargo não achado com a lista e escolha do cargo, Editar trilha (salvar, validação, Conta), Reportar (o que falta, recusa com print, falha total com fila e reenvio), Novidades e guia no celular. **Não testado:** envio real ao Firestore (precisa do login) e a leitura com a IA real (403 do App Check em localhost).

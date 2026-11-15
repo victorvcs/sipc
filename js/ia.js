@@ -56,7 +56,8 @@ export async function extrairEdital(texto, filtroCargo) {
       'Não invente nada que não está no texto. Se uma matéria tiver mais de 40 itens, agrupe os vizinhos até ficar com no máximo 40.\n' +
       'O edital pode ter vários cargos/áreas. Considere SOMENTE: "' + filtro + '" (e as matérias comuns a todos); ignore as matérias exclusivas de outros cargos. ' +
       'Aceite nomes equivalentes, abreviações e variações de escrita do cargo. Se o texto for de um único cargo, curso ou prova compatível, considere encontrado. ' +
-      'Se esse cargo realmente não existir no texto, responda só {"cargoEncontrado":false,"materias":[]}.\n' +
+      'Se esse cargo realmente não existir no texto, responda só {"cargoEncontrado":false,"cargosNoTexto":[""],"materias":[]}, com até 30 nomes de cargos que aparecem no texto, escritos como no edital (sem inventar). ' +
+      'Partes do texto podem ter sido omitidas e estão marcadas com […].\n' +
       'Responda SOMENTE com JSON: {"nome":"","banca":"","dataProva":"","formatoQuestoes":"multipla5","cronograma":[{"evento":"","inicio":"","fim":""}],"materias":[{"nome":"","peso":1,"topicos":[""]}]}\n\nTEXTO:\n' + texto,
   });
   return edital;

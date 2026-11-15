@@ -19,13 +19,14 @@
 <main id="app"></main>
 <footer class="rodape">© 2026 <a href="https://d2loop.com.br" target="_blank" rel="noopener">D2 Loop</a> · Todos os direitos reservados · <a href="https://d2loop.com.br" target="_blank" rel="noopener">d2loop.com.br</a> · <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a>
   <!-- Atualizar a versão e a data a cada publicação. -->
-  <span class="versao">Versão 1.10 · Última atualização: 12/11/2026</span></footer>
+  <span class="versao">Versão 1.11 · Última atualização: 15/11/2026</span></footer>
 
 <div class="foco" id="focoPill" data-sem-print hidden></div>
 <button class="reportar" data-sem-print onclick="abrirReporte()" aria-haspopup="dialog">
   <svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg> Reportar
 </button>
 <dialog class="rep" id="repDlg" aria-label="Reportar bug ou melhoria" onclose="aoFecharDialogo(this)"><div class="rep-in" id="repCorpo"></div></dialog>
+<dialog class="rep" id="edDlg" aria-label="Editar trilha" onclose="if(!this.open) ED = null"><div class="rep-in" id="edCorpo"></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>

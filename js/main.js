@@ -8,6 +8,7 @@ import { lerArquivo } from './leitura.js';
 import * as videos from './videos.js';
 import { planilhaParaEdital } from './nucleo/planilha.js';
 import { cargoValido } from './nucleo/validar.js';
+import { trechoDoCargo } from './nucleo/trechocargo.js';
 import * as foco from './nucleo/foco.js';
 import * as cronograma from './nucleo/cronograma.js';
 import * as evolucao from './nucleo/evolucao.js';
@@ -76,7 +77,7 @@ window.SIPC = {
   esqueciSenha: email => fb.sendPasswordResetEmail(auth, email),
   atualizarNome: nome => fb.updateProfile(auth.currentUser, { displayName: nome }),
   sair: () => fb.signOut(auth),
-  store, ia, videos, lerArquivo, planilhaParaEdital, cargoValido, foco, cronograma, evolucao, dominio, discursiva, desenho,
+  store, ia, videos, lerArquivo, planilhaParaEdital, cargoValido, trechoDoCargo, foco, cronograma, evolucao, dominio, discursiva, desenho,
   revisao: { agendar, avaliar, reabrir, vencidas, somarDias, ETAPAS },
   trilha: { ritmo, filaDeTopicos, planoDoDia, chaveTopico, MIN_TOPICO },
   prioridade: { classificar, quadrante, ordenar },
