@@ -132,8 +132,8 @@ service cloud.firestore {
     }
     function chaveDeEnvio() {
       return request.resource.data.get('chave', '') is string
-        && hashing.sha256(request.resource.data.get('chave', '')).toHexString().lower()
-           == '6053d48137150a85e516f0538441ffda1ecaf10317aec8037881399b33b75424';
+        && hashing.sha256(request.resource.data.get('chave', ''))
+           == b'\x60\x53\xd4\x81\x37\x15\x0a\x85\xe5\x16\xf0\x53\x84\x41\xff\xda\x1e\xca\xf1\x03\x17\xae\xc8\x03\x78\x81\x39\x9b\x33\xb7\x54\x24';
     }
     match /admin/{id} {
       allow read: if admin() && id == 'metricas-dev';
