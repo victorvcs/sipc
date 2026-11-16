@@ -28,7 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.12 | na branch `feature/v1.12` | — | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
+| 1.12 | publicada, em uso | tag `v1.12` | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
 
 ---
 
@@ -413,3 +413,9 @@ Edital de Italva - RJ (Instituto Ação, 72 páginas), enviado pelo aluno Anders
 **Regras do Firestore (publicar ANTES de rodar o envio).** Novas funções `metricasValidas()` e `chaveDeEnvio()`; `admin/metricas-dev` aceita `create, update` do admin ou de quem tem a chave. Campos novos: `horasParalelas`, `commitsMais`, `commitsMenos`, `cotacaoDolar`, `valorHora`, `chave`.
 
 **Testes.** `tests/metricasdev.test.js` (+2: formato da API e campos novos). 174 passando. Testado em localhost com admin simulado e os números reais do SIPC (computador e celular). **Não testado ainda:** as Regras novas no Firestore (sem emulador neste PC; o Console valida ao publicar) e o ataque: ler sem login, gravar com chave errada, gravar outro documento.
+
+**Publicação das Regras (15/11/2026, 21:38).** O histórico do Console mostrou que a última publicação de Regras era de **24/10/2026**: as regras da v1.9 (Reportar 2.0), da v1.10 e da v1.12 nunca tinham ido para o banco. Era essa a causa do "Missing or insufficient permissions" no Reportar e da aba Desenvolvimento vazia. O Claude publicou o `firestore.rules` atual pelo Console no Chrome do Victor, a pedido dele; o Console aceitou a sintaxe. A checagem da chave passou a comparar o SHA-256 como bytes (`b'`…'`).
+
+**Teste de ataque contra as Regras publicadas (15/11/2026), pela API REST sem login:** ler o painel, os reportes e os usuários → 403; gravar outro documento ou dados de aluno com a chave certa → 403; gravar o painel com um campo a mais → 403; com a chave errada → 403; com a chave certa e os campos certos → 200. Primeiro envio real feito (4,04 h, 194,6 mi tokens).
+
+**Lição.** Toda versão que muda o `firestore.rules` precisa de conferência no histórico do Console depois de publicar (data e hora da última versão), não só da palavra de quem colou.
