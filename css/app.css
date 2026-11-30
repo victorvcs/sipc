@@ -1150,3 +1150,13 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .trilhas-aba .trilha-card{margin-bottom:12px;}
 .tr-sec{font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 8px;}
 .tc-acoes .btn .ico{width:18px;height:18px;}
+
+/* v1.16: material de apoio (assistente e Editar trilha) */
+.apoio{margin-top:14px;padding:14px 16px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--surface);}
+.apoio h3{margin:0 0 6px;font-size:17px;}
+.apoio h3 .dim{font-weight:400;font-size:14px;}
+.apoio-transp{margin:6px 0 0;font-size:13px;}
+.apoio-transp summary{cursor:pointer;color:var(--accent);font-weight:600;}
+.apoio-transp ul{margin:6px 0 0;padding-left:18px;color:var(--text-dim);}
+.apoio-perfil{background:var(--seal-soft);border-radius:12px;padding:10px 12px;font-size:14px;}
+.apoio-perfil p{margin:6px 0 0;}

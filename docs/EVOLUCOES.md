@@ -28,7 +28,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.15 | publicada, em uso | tag `v1.15` | "Trilhas" são os concursos; os próximos dias foram para o fim do Hoje |
+| 1.16 | pronta na branch `feature/v1.16` | — | Material de apoio: perfil da banca a partir de provas anteriores e exercícios |
+| 1.15 | publicada | tag `v1.15` | "Trilhas" são os concursos; os próximos dias foram para o fim do Hoje |
 | 1.14 | publicada | tag `v1.14` | Trocar o edital ou o cargo sem perder o progresso; retificação com data nova da prova |
 | 1.13.1 | publicada | tag `v1.13.1` | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
 | 1.13 | publicada | tag `v1.13` | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
@@ -494,3 +495,18 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 - Quem tinha a aba antiga guardada cai no Hoje.
 
 **Testes.** 229 passando. Testado em localhost (sem conta, duas trilhas simuladas): aba Trilhas com a aberta e a outra, progresso das duas, atalhos; próximos dias no Hoje; barra do celular (Hoje, Trilhas, Revisões, Painel), sem rolagem lateral.
+
+## v1.16 — Material de apoio: perfil da banca (backlog 15)
+
+**O que faz.** Depois da leitura do edital, a etapa opcional "Material de apoio" aceita até 5 arquivos (PDF, Word ou TXT): provas anteriores, exercícios, apostila. A IA descreve como a banca pergunta (enunciados, comandos típicos, pegadinhas, temas, formato) e essa descrição, o "perfil da banca", entra nas instruções das questões daquela trilha. Também em Editar trilha › Material de apoio (trocar e apagar).
+
+**Racional.** Pedido do Victor (29/11/2026): em concursos com pouca coisa na internet (exemplo dele: seminário de teologia), o material do aluno é a melhor referência do estilo.
+
+**Regras de negócio** (`js/nucleo/apoio.js`).
+- Os arquivos são lidos no aparelho; vai para a IA só um recorte (até 60 mil caracteres), com os trechos que parecem questão primeiro. A IA não usa busca na internet.
+- Fica guardado só o perfil (texto curto) no documento da trilha (`perfilBanca`), que é do aluno: não aparece para outros e não entra no cache comum. Arquivos e texto inteiro nunca são guardados.
+- Frase com 60 caracteres ou mais copiada do material é retirada do perfil (`semCopia`). As questões continuam inéditas: o perfil descreve o estilo; a instrução proíbe copiar frases.
+- Sem questões nem exercícios no material, não há perfil (mensagem ao aluno).
+- Texto de transparência na própria etapa ("O que acontece com os seus arquivos") e na política de privacidade.
+
+**Testes.** `tests/apoio.test.js` (5 testes): 234 passando. Testado em localhost com IA simulada: etapa no assistente (perfil montado e gravado na trilha), questões recebendo o perfil, Editar trilha (ver, apagar). Corrigido no teste: a escolha de arquivos se perdia porque a tela era redesenhada antes de ler o campo. **Não testado:** a IA real descrevendo um material de verdade.

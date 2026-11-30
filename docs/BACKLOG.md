@@ -88,7 +88,7 @@ Pedido do Victor em 31/10/2026, na Central de ajuda: hoje cada assunto é só um
 
 **Prints sempre atuais.** Quando o sistema mudar, os prints precisam ser atualizados automaticamente. O caminho a avaliar é um script com dados de exemplo que refaz as imagens antes de cada publicação.
 
-## 15. Provas anteriores e material de apoio para as questões
+## 15. Provas anteriores e material de apoio para as questões (feito na v1.16)
 
 Pedido do Victor em 29/11/2026. Depois de anexar o edital, uma etapa **opcional** pergunta: "Quer adicionar provas anteriores, exercícios ou conteúdos para entendermos como a banca trabalha?". O aluno pode mandar vários arquivos, e eles servem de base para gerar as questões. Se já existirem questões reais da banca, elas são a base. Se não existirem, valem o material anexado e uma busca na internet.
 

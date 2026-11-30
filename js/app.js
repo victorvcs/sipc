@@ -59,7 +59,7 @@ function trilhaVazia(){
   return {
     edModo:null, dataProvaFalta:false, edStatus:'ocioso', edPasso:0, arquivos:[], recusados:[], filtroCargo:'', erroLeitura:null,
     materias:[], abertas:{}, prova:{nome:'Minha trilha', cargo:'', bancaEdital:null, bancaADefinir:false, semEdital:false, pesoTipo:'pontos', fonte:'', data:''},
-    novaMat:null, bancas:[], buscaBanca:'', bancaOutra:'', formatoQuestoes:'multipla5',
+    novaMat:null, bancas:[], buscaBanca:'', bancaOutra:'', formatoQuestoes:'multipla5', perfilBanca:null, apoio:null,
     horas:1.5, dias:[true,true,true,true,true,false,false], dataProva: somarDiasHoje(120), qtdQuestoes:10,
     cronograma:[],
     E: estadoVazio()
@@ -156,7 +156,7 @@ function passoEdital(){
     const fontes = S.edModo==='texto' ? 'do texto colado' : S.arquivos.length>1 ? `de ${S.arquivos.length} arquivos` : 'do arquivo';
     estado = `<div class="leitura" aria-live="polite"><ol>${passos.map((t,i)=>`<li class="${i<S.edPasso?'on':''}">${ico('check')}<span>${escHtml(t)}</span></li>`).join('')}</ol>
       ${S.edStatus==='lendo' && S.edPasso>=passos.length-1 ? '<p class="dim" style="font-size:13px;margin:8px 0 0">A IA ainda está lendo. Edital grande pode levar até um minuto.</p>' : ''}
-      ${S.edStatus==='pronto' ? `<div class="achado"><b>Achei ${S.materias.length} matérias e ${totalTopicos()} tópicos ${fontes}.</b><br>${escHtml(S.prova.nome)}${S.prova.cargo?' · '+escHtml(S.prova.cargo):''}${S.prova.bancaEdital?' · banca '+escHtml(S.prova.bancaEdital):' · banca a definir'}${S.prova.semEdital?' · edital ainda não publicado':S.prova.data?' · prova prevista no edital para '+fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}):''}${S.cronograma.length?' · '+S.cronograma.length+' datas no cronograma':''}.<br><span style="font-size:13px">A leitura pode errar: confira no próximo passo.</span></div>${window.resumoPanorama ? resumoPanorama() : ''}` : ''}
+      ${S.edStatus==='pronto' ? `<div class="achado"><b>Achei ${S.materias.length} matérias e ${totalTopicos()} tópicos ${fontes}.</b><br>${escHtml(S.prova.nome)}${S.prova.cargo?' · '+escHtml(S.prova.cargo):''}${S.prova.bancaEdital?' · banca '+escHtml(S.prova.bancaEdital):' · banca a definir'}${S.prova.semEdital?' · edital ainda não publicado':S.prova.data?' · prova prevista no edital para '+fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}):''}${S.cronograma.length?' · '+S.cronograma.length+' datas no cronograma':''}.<br><span style="font-size:13px">A leitura pode errar: confira no próximo passo.</span></div>${window.resumoPanorama ? resumoPanorama() : ''}${window.blocoApoio ? blocoApoio() : ''}` : ''}
       ${S.edStatus==='erro' ? `<div class="erro"><b>${S.erroLeitura ? escHtml(S.erroLeitura) : 'Não encontrei a lista de matérias.'}</b>${S.erroIA || S.erroCargo ? '' : '<br>Pode ser um PDF escaneado (imagem), uma planilha sem a coluna das matérias ou só o aviso de abertura do concurso. Tente o edital completo, outro arquivo, ou cole o trecho do conteúdo programático.'}</div>
         ${S.erroCargo && (S.cargosEdital||[]).length ? `<div class="cargos-edital"><p class="f" style="margin:12px 0 6px">Cargos que aparecem no edital:</p><div class="qtd">${S.cargosEdital.map((c,i)=>`<button class="chip" onclick="escolherCargoEdital(${i})">${escHtml(c)}</button>`).join('')}</div></div>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${S.erroIA || S.erroCargo ? `<button class="btn" onclick="tentarLeituraDeNovo()">${S.erroCargo?'Corrigir o cargo':'Tentar de novo'}</button>` : ''}<button class="btn sec" onclick="escolherEdital('arquivo')">Anexar outro arquivo</button><button class="btn sec" onclick="escolherEdital('texto')">Colar o texto</button></div>` : ''}
@@ -517,6 +517,7 @@ function dadosDaTrilha(){
     prova: {...S.prova, formatoQuestoes: S.formatoQuestoes},
     materias: S.materias.map(m=>({nome:m.nome, peso:m.peso, faixa:m.faixa||'', topicos:m.topicos})),
     bancas: S.bancas, cronograma: S.cronograma, ritmo: {horas:S.horas, dias:S.dias, dataProva:S.dataProva, qtdQuestoes:S.qtdQuestoes},
+    perfilBanca: S.perfilBanca || null,
     criadaDia: hojeISO() // criadaEm é UTC; à noite no Brasil já seria "amanhã"
   }));
 }
@@ -843,7 +844,7 @@ async function gerarQuestoesTopico(forcar){
     if(!C) throw Object.assign(new Error((conteudoDe(E) && conteudoDe(E).erro) || 'sem conteúdo para basear as questões'), {jaRegistrado:true});
     const banca = bancaPara(hashTxt(E.chave));
     limiteVisitante();
-    const lista = await SIPC.ia.gerarQuestoes({banca, formato: formatoAtual(), materia:E.mat, topico:E.topico, conteudo:C, qtd: E.n || S.qtdQuestoes});
+    const lista = await SIPC.ia.gerarQuestoes({banca, formato: formatoAtual(), materia:E.mat, topico:E.topico, conteudo:C, qtd: E.n || S.qtdQuestoes, perfil: S.perfilBanca || null});
     if(E.genQ !== g || E.concluido) return;
     // geradoEm identifica esta leva: o rascunho de uma leva antiga não aparece na nova.
     E.questoes = lista.map(q=>({...q, banca})); E.resp = {}; E.corrigido = false; E.geradoEm = Date.now(); E.qPedidas = E.n || S.qtdQuestoes;
@@ -1139,7 +1140,7 @@ async function gerarQuestoesDoDia(){
       const C = await SIPC.ia.obterConteudo({banca:S.bancas[0]||'', materia:mat, topico, uid:uid(), prova:S.prova.nome});
       const banca = bancaPara(k);
       limiteVisitante();
-      const qs = await SIPC.ia.gerarQuestoes({banca, formato:formatoAtual(), materia:mat, topico, conteudo:C, qtd:porTopico});
+      const qs = await SIPC.ia.gerarQuestoes({banca, formato:formatoAtual(), materia:mat, topico, conteudo:C, qtd:porTopico, perfil: S.perfilBanca || null});
       lista = lista.concat(qs.map(q=>({...q, banca, topico, mat, chave:c})));
     }
     Q.lista = lista.slice(0, S.qtdQuestoes); Q.pedidas = S.qtdQuestoes;
@@ -1623,6 +1624,7 @@ function aplicarTrilha(t){
   const r = t.ritmo || {};
   S.horas = r.horas || 1.5; S.dias = r.dias || S.dias; S.dataProva = r.dataProva || S.dataProva; S.qtdQuestoes = r.qtdQuestoes || 10;
   S.formatoQuestoes = S.prova.formatoQuestoes || 'multipla5';
+  S.perfilBanca = t.perfilBanca || null; // v1.16: estilo da banca tirado do material de apoio
   S.trilhaCriadaEm = t.criadaDia || t.criadaEm || null; // criadaDia é a data local; trilhas antigas só têm criadaEm (UTC)
   S.edStatus = 'pronto';
 }
@@ -1763,6 +1765,7 @@ function renderEditar(){
     ${r ? `<div class="previsao" aria-live="polite"><p>${r.folga >= 0
         ? `Nesse ritmo: <b>${r.topDia} ${r.topDia===1?'tópico':'tópicos'} por dia</b>, edital fechado em <b class="num">${r.diasCorridos}</b> dias e <b class="num">${r.folga}</b> dias só de revisão antes da prova.`
         : `Nesse ritmo o edital fecha em <b class="num">${r.diasCorridos}</b> dias, mas a prova é em <b class="num">${r.ateProva}</b>. Aumente as horas ou os dias.`}</p></div>` : ''}
+    ${window.blocoApoioEditar ? blocoApoioEditar() : ''}
     ${window.blocoTroca ? blocoTroca() : ''}
     ${ED.erro ? `<p class="erro-f" role="alert">${escHtml(ED.erro)}</p>` : ''}
     <div class="rep-acoes">
