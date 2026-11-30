@@ -102,16 +102,34 @@ test('data da fonte: cabeçalho do site, data no texto ou ano', () => {
 });
 
 test('site do órgão no edital: o mais citado, sem o da banca', async () => {
-  const { sitesNoEdital, faltando } = await import('../js/nucleo/panorama.js');
+  const { sitesNoEdital, faltando, linksRelevantes } = await import('../js/nucleo/panorama.js');
   const t = 'Inscrições em https://conhecimento.fgv.br/concursos/x. Publicações em www.italva.rj.gov.br e no Diário (www.italva.rj.gov.br/diario). Recursos: conhecimento.fgv.br. Lei em www.alerj.rj.gov.br.';
   assert.deepEqual(sitesNoEdital(t), ['https://italva.rj.gov.br', 'https://alerj.rj.gov.br']);
   assert.deepEqual(sitesNoEdital('sem site'), []);
   assert.ok(faltando([{ campo: 'salario' }]).includes('previdencia'));
   assert.ok(!faltando([{ campo: 'salario' }]).includes('salario'));
+  assert.ok(!faltando([]).includes('gratificacao')); // vários itens: o site sempre pode completar
+  assert.equal(linksRelevantes([{ href: '/rh/adicional-de-qualificacao', texto: '' }], 'https://www.tjrj.jus.br/').length, 1);
 });
 
 test('id do panorama por órgão e cargo, estável', () => {
   assert.equal(idPanorama('Tribunal de Justiça do RJ', 'Analista Judiciário'), idPanorama('tribunal de justiça do rj', 'analista judiciario'));
   assert.ok(idPanorama('x', 'y').length <= 140);
   assert.equal(normalizar(' Á  b '), 'a b');
+});
+
+test('linha do PDF que faz parte do trecho, mesmo com pedaço a mais', async () => {
+  const { linhaDoTrecho } = await import('../js/nucleo/panorama.js');
+  const t = 'A remuneracao inicial do cargo de Analista Administrativo e de R$ 6.200,00';
+  assert.ok(linhaDoTrecho('2.3 A remuneracao inicial do cargo de Analista Administrativo', t));
+  assert.ok(linhaDoTrecho('e de R$ 6.200,00, acrescida de auxilio-alimentacao de R$ 900,00.', t)); // a linha tem parte do trecho
+  assert.ok(!linhaDoTrecho('2.4 O regime juridico dos cargos e o estatutario municipal.', t));
+  assert.ok(!linhaDoTrecho('2.', t));
+});
+
+test('histórico do concurso: campo com vários itens e links de convocação', async () => {
+  const { faltando, linksRelevantes, CAMPOS } = await import('../js/nucleo/panorama.js');
+  assert.equal(CAMPOS.historico, 'Histórico do concurso');
+  assert.ok(!faltando([]).includes('historico'));
+  assert.equal(linksRelevantes([{ href: '/concursos/2019/convocacoes', texto: 'Convocações do concurso de 2019' }], 'https://www.orgao.gov.br/').length, 1);
 });

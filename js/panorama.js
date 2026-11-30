@@ -113,7 +113,7 @@ export async function doOrgao({ orgao, cargo, site, itensDoEdital, uid, aoAvanca
     .filter(f => (total += f.texto.length) <= MAX_TEXTO_TOTAL);
   if (!fontes.length) return { site: raiz, itens: [], carreira: [], fontes: [], varridas: lidas.length };
   aoAvancar && aoAvancar('Conferindo cada dado na fonte');
-  const p = await ia.extrairPanorama({ fontes, cargo, campos: [...faltando(itensDoEdital), 'beneficio'] });
+  const p = await ia.extrairPanorama({ fontes, cargo, campos: [...faltando(itensDoEdital), 'beneficio', 'gratificacao', 'historico'] });
   const usadas = new Set([...p.itens, ...p.carreira].map(x => x.fonte));
   const resultado = {
     site: raiz, itens: p.itens, carreira: p.carreira, varridas: lidas.length,

@@ -79,9 +79,12 @@ export async function extrairCronograma(texto) {
 
 /* ---------- panorama do concurso (v1.13) ---------- */
 
-const CAMPOS_PANORAMA = 'salario (salário ou vencimento inicial), beneficio (auxílios, um por item), vagas, carga (carga horária), taxa (taxa de inscrição), ' +
+const CAMPOS_PANORAMA = 'salario (salário ou vencimento inicial), ' +
+  'gratificacao (adicional ou gratificação por formação que soma ao salário: graduação a mais, pós-graduação, especialização, mestrado, doutorado; um item por titulação, com o percentual ou valor), ' +
+  'beneficio (auxílios, um por item), vagas, carga (carga horária), taxa (taxa de inscrição), ' +
   'requisito (escolaridade e formação exigidas, por extenso: ex. "Bacharelado em Direito", e registro em conselho se houver), regime (estatutário, CLT…), ' +
-  'previdencia, teletrabalho, lotacao (onde pode trabalhar), atribuicoes (o que faz, em uma frase), prova (etapas e formato), probatorio (estágio probatório)';
+  'previdencia, teletrabalho, lotacao (onde pode trabalhar), atribuicoes (o que faz, em uma frase), prova (etapas e formato), probatorio (estágio probatório), ' +
+  'historico (concursos anteriores para o mesmo cargo: ano, vagas previstas, quantos foram nomeados ou convocados, cadastro de reserva, se chamou excedentes; um item por fato publicado, ex. "Concurso de 2019: 87 nomeados para 30 vagas")';
 
 // fontes: [{ id, rotulo, texto }]. Devolve só o que tiver trecho conferido (validarPanorama).
 export async function extrairPanorama({ fontes, cargo, campos }) {

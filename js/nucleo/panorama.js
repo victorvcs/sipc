@@ -6,10 +6,13 @@
 
 // Campos do panorama, na ordem da tela.
 export const CAMPOS = {
-  salario: 'Salário inicial', beneficio: 'Benefício', vagas: 'Vagas', carga: 'Carga horária', taxa: 'Inscrição',
+  salario: 'Salário inicial', gratificacao: 'Gratificação por formação', beneficio: 'Benefício', vagas: 'Vagas', carga: 'Carga horária', taxa: 'Inscrição',
   requisito: 'Requisito', regime: 'Regime de trabalho', previdencia: 'Previdência', teletrabalho: 'Teletrabalho',
   lotacao: 'Onde pode trabalhar', atribuicoes: 'O que faz no dia a dia', prova: 'Como é a prova', probatorio: 'Estágio probatório',
+  historico: 'Histórico do concurso',
 };
+// Campos com vários itens: o site do órgão sempre pode completar.
+const VARIOS = ['beneficio', 'gratificacao', 'historico'];
 
 export const normalizar = s => String(s || '')
   .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -33,6 +36,16 @@ export function paginaDoTrecho(trecho, paginas) {
   // Trecho quebrado entre duas páginas.
   for (let j = 0; j < (paginas || []).length - 1; j++) if (trechoNoTexto(trecho, paginas[j] + ' ' + paginas[j + 1])) return j + 1;
   return null;
+}
+
+// Uma linha do PDF faz parte do trecho? A linha pode ter um pedaço a mais
+// ("2.3 A remuneração…"): vale se 60% das palavras dela estão no trecho.
+export function linhaDoTrecho(linha, trecho) {
+  const palavras = s => normalizar(s).split(/[^a-z0-9$]+/).filter(p => p.length >= 2);
+  const daLinha = palavras(linha);
+  if (daLinha.length < 2) return false;
+  const doTrecho = new Set(palavras(trecho));
+  return daLinha.filter(p => doTrecho.has(p)).length / daLinha.length >= 0.6;
 }
 
 // Selo de origem: edital, site oficial recente ou publicação antiga (estimativa).
@@ -89,6 +102,8 @@ const BOAS = [
   [/tabela.{0,20}(venciment|remunera|salari|subsidio)/, 6], [/plano.{0,15}(cargo|carreira)/, 6], [/estrutura.{0,5}remunerat/, 6],
   [/(venciment|remunera|subsidio)/, 4], [/cargos? efetivos?/, 4], [/carreira|progressao|promocao funcional/, 3], [/estatuto|regime juridico/, 3],
   [/teletrabalho|home ?office|trabalho remoto/, 4], [/previdenc|rpps|aposentad/, 3], [/beneficio|auxilio/, 3],
+  [/adicional de qualificacao|gratificac|titulacao|especializac|pos.?graduac/, 4],
+  [/nomeac|convocac|homologac|concursos? anterior|concursos? realizados|cadastro de reserva|excedente|resultado final/, 4],
   [/servidor|recursos humanos|gestao de pessoas|\brh\b|quadro de pessoal|\bpessoal\b/, 2], [/concurso/, 2],
   [/transparenc/, 2], [/legislac|\blei\b|\bleis\b|resoluc|portaria/, 1],
 ];
@@ -122,7 +137,7 @@ export function lerSitemap(xml) {
 }
 
 // Trechos de uma página longa que interessam ao panorama, para caber na IA.
-const PALAVRAS = /venciment|remunera|subsidio|salari|r\$|nivel|classe|padrao|referencia|progress|promoc|carreira|auxilio|beneficio|teletrabalho|remoto|previdenc|rpps|jornada|horas semanais|atribuic|lotac|requisito|estagio probatorio/;
+const PALAVRAS = /venciment|remunera|subsidio|salari|r\$|nivel|classe|padrao|referencia|progress|promoc|carreira|auxilio|beneficio|teletrabalho|remoto|previdenc|rpps|jornada|horas semanais|atribuic|lotac|requisito|estagio probatorio|gratificac|adicional de qualificacao|titulacao|especializac|mestrado|doutorado|nomead|nomeac|convocad|convocac|homolog|cadastro de reserva|excedente/;
 export function trechosUteis(texto, cargo, maxChars = 12000) {
   const cargoN = normalizar(cargo).split(' ').filter(p => p.length > 3);
   const blocos = String(texto || '').split(/\n{2,}|(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/).map(b => b.trim()).filter(b => b.length > 20);
@@ -157,6 +172,7 @@ export function sitesNoEdital(texto) {
 }
 
 // Campos que o edital não trouxe: a varredura do site do órgão procura só eles e a carreira.
-export const faltando = itens => Object.keys(CAMPOS).filter(c => c !== 'beneficio' && !(itens || []).some(i => i.campo === c));
+// Benefício e gratificação têm vários itens: o site do órgão sempre pode completar.
+export const faltando = itens => Object.keys(CAMPOS).filter(c => !VARIOS.includes(c) && !(itens || []).some(i => i.campo === c));
 
 export const idPanorama = (orgao, cargo) => ('p__' + normalizar(orgao + '__' + cargo).replace(/[^a-z0-9_]+/g, '-')).slice(0, 140);

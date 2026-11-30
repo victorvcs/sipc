@@ -156,7 +156,7 @@ function passoEdital(){
     const fontes = S.edModo==='texto' ? 'do texto colado' : S.arquivos.length>1 ? `de ${S.arquivos.length} arquivos` : 'do arquivo';
     estado = `<div class="leitura" aria-live="polite"><ol>${passos.map((t,i)=>`<li class="${i<S.edPasso?'on':''}">${ico('check')}<span>${escHtml(t)}</span></li>`).join('')}</ol>
       ${S.edStatus==='lendo' && S.edPasso>=passos.length-1 ? '<p class="dim" style="font-size:13px;margin:8px 0 0">A IA ainda está lendo. Edital grande pode levar até um minuto.</p>' : ''}
-      ${S.edStatus==='pronto' ? `<div class="achado"><b>Achei ${S.materias.length} matérias e ${totalTopicos()} tópicos ${fontes}.</b><br>${escHtml(S.prova.nome)}${S.prova.cargo?' · '+escHtml(S.prova.cargo):''}${S.prova.bancaEdital?' · banca '+escHtml(S.prova.bancaEdital):' · banca a definir'}${S.prova.semEdital?' · edital ainda não publicado':S.prova.data?' · prova prevista no edital para '+fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}):''}${S.cronograma.length?' · '+S.cronograma.length+' datas no cronograma':''}.<br><span style="font-size:13px">A leitura pode errar: confira no próximo passo.</span></div>` : ''}
+      ${S.edStatus==='pronto' ? `<div class="achado"><b>Achei ${S.materias.length} matérias e ${totalTopicos()} tópicos ${fontes}.</b><br>${escHtml(S.prova.nome)}${S.prova.cargo?' · '+escHtml(S.prova.cargo):''}${S.prova.bancaEdital?' · banca '+escHtml(S.prova.bancaEdital):' · banca a definir'}${S.prova.semEdital?' · edital ainda não publicado':S.prova.data?' · prova prevista no edital para '+fmtData(dataDe(S.prova.data),{day:'2-digit',month:'2-digit',year:'numeric'}):''}${S.cronograma.length?' · '+S.cronograma.length+' datas no cronograma':''}.<br><span style="font-size:13px">A leitura pode errar: confira no próximo passo.</span></div>${window.resumoPanorama ? resumoPanorama() : ''}` : ''}
       ${S.edStatus==='erro' ? `<div class="erro"><b>${S.erroLeitura ? escHtml(S.erroLeitura) : 'Não encontrei a lista de matérias.'}</b>${S.erroIA || S.erroCargo ? '' : '<br>Pode ser um PDF escaneado (imagem), uma planilha sem a coluna das matérias ou só o aviso de abertura do concurso. Tente o edital completo, outro arquivo, ou cole o trecho do conteúdo programático.'}</div>
         ${S.erroCargo && (S.cargosEdital||[]).length ? `<div class="cargos-edital"><p class="f" style="margin:12px 0 6px">Cargos que aparecem no edital:</p><div class="qtd">${S.cargosEdital.map((c,i)=>`<button class="chip" onclick="escolherCargoEdital(${i})">${escHtml(c)}</button>`).join('')}</div></div>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${S.erroIA || S.erroCargo ? `<button class="btn" onclick="tentarLeituraDeNovo()">${S.erroCargo?'Corrigir o cargo':'Tentar de novo'}</button>` : ''}<button class="btn sec" onclick="escolherEdital('arquivo')">Anexar outro arquivo</button><button class="btn sec" onclick="escolherEdital('texto')">Colar o texto</button></div>` : ''}
@@ -403,6 +403,7 @@ async function lerEdital(){
       const tr = SIPC.trechoDoCargo(texto, S.filtroCargo); S.edInfo = infoLeitura('texto colado', texto.length, tr);
       res = deEdital(await SIPC.ia.extrairEdital(tr.texto, S.filtroCargo), 'texto');
       await lerDatasDeNovo(texto);
+      if(window.iniciarPanorama && valendo()) iniciarPanorama({texto, paginas:null, cargo:S.filtroCargo, pdf:null});
     } else {
       const lidos = [];
       for(const a of S.arquivos){
@@ -422,6 +423,10 @@ async function lerEdital(){
         S.edInfo = infoLeitura(S.arquivos.map(a=>TIPOS[a.tipo].rot).join(' + ') + lidos.map(x=>x.r.paginas ? ' · ' + x.r.paginas + ' págs.' : '').join(''), inteiro.length, tr);
         res = deEdital(await SIPC.ia.extrairEdital(tr.texto, S.filtroCargo), 'ia');
         await lerDatasDeNovo(lidos.map(x=>x.r.completo||x.r.texto).join('\n\n'));
+        // v1.13: panorama do concurso, em segundo plano (não atrasa o próximo passo).
+        // O PDF principal fica no aparelho para o "Conferir no edital".
+        const pdfLido = lidos.find(x=>x.r.tipo==='pdf');
+        if(window.iniciarPanorama && valendo()) iniciarPanorama({texto: pdfLido ? (pdfLido.r.completo||'') : inteiro, paginas: pdfLido ? pdfLido.r.paginasTexto : null, cargo:S.filtroCargo, pdf: pdfLido ? pdfLido.a.file : null});
       }
     }
     if(!valendo()) return;
@@ -520,6 +525,7 @@ async function comecar(){
   S.ocupado = true; render(true);
   try{
     const id = await SIPC.store.criarTrilha(uid(), dadosDaTrilha());
+    if(window.guardarPanoramaNaTrilha) guardarPanoramaNaTrilha(id);
     ev('trilha-criada', S.prova.nome + ' · ' + S.materias.length + ' matérias · banca ' + bancasTxt());
     S.trilhas = await SIPC.store.listarTrilhas(uid());
     await abrirTrilha(id);
@@ -565,7 +571,7 @@ const ROTULO = {rev:['Revisão','rev'], est:['Estudar','est'], q:['Questões','q
 // Grupos do menu. No celular, os itens de MENU_INFERIOR ficam na barra e o resto em Mais.
 const MENU = [
   ['Estudar', [['hoje','Hoje','hoje'],['trilha','Trilha','trilha'],['revisoes','Revisões','revisao'],['discursiva','Discursiva','caneta']]],
-  ['Acompanhar', [['painel','Painel','painel'],['datas','Datas','datas']]],
+  ['Acompanhar', [['painel','Painel','painel'],['concurso','Concurso','concurso'],['datas','Datas','datas']]],
   ['Geral', [['novidades','Novidades','spark'],['ajuda','Ajuda','ajuda'],['conta','Conta','conta']]],
 ];
 const MENU_INFERIOR = ['hoje','trilha','revisoes','painel'];
@@ -618,6 +624,7 @@ function telaApp(){
   else if(S.aba==='revisoes') corpo = abaRevisoes();
   else if(S.aba==='discursiva') corpo = abaDiscursiva();
   else if(S.aba==='datas') corpo = abaDatas();
+  else if(S.aba==='concurso' && window.abaConcurso) corpo = abaConcurso();
   else if(S.aba==='novidades') corpo = abaNovidades();
   else if(S.aba==='ajuda') corpo = abaAjuda();
   else if(S.aba==='conta') corpo = abaConta();
@@ -1583,7 +1590,7 @@ async function abrirTrilha(id){
   const t = S.trilhas.find(x=>x.id===id); if(!t || !vale()) return;
   S.tela = 'carregando'; S.etapa = 'Abrindo a trilha ' + (t.prova && t.prova.nome || ''); render();
   aplicarTrilha(t);
-  S.trilhaAtual = id; S.estadoOk = false;
+  S.trilhaAtual = id; S.estadoOk = false; S.panorama = null; // o panorama da trilha carrega ao abrir a aba Concurso
   let e;
   try{ e = await SIPC.store.carregarEstado(uid(), id); }
   catch(err){
@@ -1612,7 +1619,7 @@ function novaTrilha(){
   SIPC.store.salvarAgora();
   S.genEdital = (S.genEdital||0) + 1; // descarta uma leitura de edital em andamento
   Object.assign(S, trilhaVazia());
-  S.trilhaAtual = null; S.trilhaCriadaEm = null; S.tela = 'assist'; S.passo = 1; S.vista = null; S.estudo = null;
+  S.trilhaAtual = null; S.trilhaCriadaEm = null; S.panorama = null; S.tela = 'assist'; S.passo = 1; S.vista = null; S.estudo = null;
   window.scrollTo(0,0); render();
 }
 async function excluirTrilha(i){
@@ -2318,6 +2325,7 @@ function render(semAnimar){
   app.innerHTML = html;
   document.body.dataset.tela = S.tela;
   document.body.classList.toggle('em-estudo', S.tela === 'app' && S.vista === 'estudo');
+  document.body.classList.toggle('em-concurso', S.tela === 'app' && !S.vista && S.aba === 'concurso');
   document.body.classList.toggle('com-menu', !!app.querySelector('.lateral'));
   if(S.tela === 'carregando' && !S._carregandoDesde) S._carregandoDesde = Date.now(); // o vigia conta desde a entrada na tela
   document.querySelector('.reportar').hidden = S.tela === 'carregando' && !S._avisouLento;

@@ -6,7 +6,7 @@
 // arquivo. Até o limite manda tudo; acima dele, manda o final.
 export const LIMITE_CHARS = 150000;
 
-import { textoDoPdf } from './nucleo/textopdf.js';
+import { textoDoPdf, textoDaPagina } from './nucleo/textopdf.js';
 
 const carregados = {};
 function carregarScript(src) {
@@ -32,7 +32,8 @@ async function lerPdf(file) {
   }
   const texto = textoDoPdf(paginas);
   if (!texto.trim()) throw new Error('o PDF não tem texto selecionável (pode ser imagem escaneada); cole o texto do edital');
-  return { tipo: 'pdf', paginas: pdf.numPages, texto: texto.slice(-LIMITE_CHARS), completo: texto };
+  // v1.13: o texto de cada página, para o panorama abrir o PDF na página do trecho.
+  return { tipo: 'pdf', paginas: pdf.numPages, texto: texto.slice(-LIMITE_CHARS), completo: texto, paginasTexto: paginas.map(textoDaPagina) };
 }
 
 async function lerWord(file) {
