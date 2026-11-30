@@ -1001,7 +1001,7 @@ function vistaEstudo(){
     <div class="sub">${escHtml(E.mat)}${C?` · uns ${(+C.tempo||15)+10} min (${+C.tempo||15} de leitura + 10 de questões)`:''} · conteúdo gerado pela IA${S.bancas[0]?' para a banca '+escHtml(S.bancas[0]):''}</div>
     ${partes}
     ${E.retomado ? `<div class="retomada">${ico('info')} Continuando de onde você parou: <b>${NOME_PARTE[E.parte]}</b>.</div>` : ''}
-    <button class="btn link parar" onclick="sair()">Parar aqui e continuar depois</button>`;
+    <div class="cab-acoes">${C && window.botaoOuvir ? botaoOuvir() : ''}<button class="btn link parar" onclick="sair()">Parar aqui e continuar depois</button></div>`;
 
   if(!C && E.parte!=='questoes'){
     return `<div class="leitor">${cab}
@@ -2325,6 +2325,7 @@ function render(semAnimar){
   if(window.aoRenderizar) aoRenderizar();
   if(window.focoAoRenderizar) focoAoRenderizar();
   if(window.desenhoAoRenderizar) desenhoAoRenderizar();
+  if(window.ouvirAoRenderizar) ouvirAoRenderizar();
 }
 function sairDoErro(){ if(S.estudo) delete CONTEUDO[chaveConteudo(S.estudo)]; S.vista = null; S.estudo = null; S.quiz = null; if(S.tela==='app') S.aba = 'hoje'; render(); }
 addEventListener('unhandledrejection', e => { console.error(e.reason); avisar('Algo não saiu como esperado: ' + ((e.reason && e.reason.message) || e.reason) + '. Se repetir, use o Reportar.'); });

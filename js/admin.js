@@ -165,7 +165,7 @@ async function limparVideosVencidos(){
 
 const ROT_EVENTO = {login:'entrou', 'trilha-criada':'criou a trilha', 'trilha-editada':'editou a trilha', 'trilha-aberta':'abriu a trilha', 'topico-aberto':'abriu o tópico', 'topico-concluido':'concluiu o tópico',
   revisao:'revisou', 'questoes-dia':'fez as questões do dia', 'edital-lido':'leu o edital', 'edital-erro':'teve erro ao ler o edital', 'edital-cargo':'não teve o cargo encontrado no edital', 'edital-cargo-escolhido':'escolheu o cargo da lista do edital', 'reporte-falhou':'não conseguiu enviar um reporte', reporte:'mandou um reporte',
-  'modo-teste':'ligou o modo teste', tour:'viu o tour', sair:'saiu da conta', 'foco-sessao':'registrou foco', 'discursiva-corrigida':'corrigiu discursiva', 'logico-corrigido':'corrigiu raciocínio lógico', tela:'abriu', 'ia-erro':'teve erro da IA', 'ia-bloqueada':'teve a IA bloqueada pela verificação de segurança (App Check)'};
+  'modo-teste':'ligou o modo teste', tour:'viu o tour', sair:'saiu da conta', 'foco-sessao':'registrou foco', 'discursiva-corrigida':'corrigiu discursiva', 'logico-corrigido':'corrigiu raciocínio lógico', tela:'abriu', 'ia-erro':'teve erro da IA', 'ia-bloqueada':'teve a IA bloqueada pela verificação de segurança (App Check)', ouvir:'ouviu o conteúdo', 'ouvir-fim':'ouviu até o fim'};
 const rotuloEvento = e => (ROT_EVENTO[e.tipo] || e.tipo) + (e.d ? ': ' + e.d : '');
 
 /* ---------- alunos ---------- */

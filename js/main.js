@@ -19,6 +19,7 @@ import { agendar, avaliar, reabrir, vencidas, somarDias, ETAPAS } from './nucleo
 import { ritmo, filaDeTopicos, planoDoDia, chaveTopico, MIN_TOPICO } from './nucleo/trilha.js';
 import { classificar, quadrante, ordenar } from './nucleo/prioridade.js';
 import * as reporte from './nucleo/reporte.js';
+import * as fala from './nucleo/fala.js';
 import * as metricasDev from './metricasdev.js';
 
 const { auth } = fb;
@@ -81,7 +82,7 @@ window.SIPC = {
   revisao: { agendar, avaliar, reabrir, vencidas, somarDias, ETAPAS },
   trilha: { ritmo, filaDeTopicos, planoDoDia, chaveTopico, MIN_TOPICO },
   prioridade: { classificar, quadrante, ordenar },
-  reporte, metricasDev,
+  reporte, metricasDev, fala,
 };
 
 addEventListener('sipc-erro-salvar', e => window.aoErroSalvar && window.aoErroSalvar(e.detail));
