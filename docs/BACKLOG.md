@@ -61,6 +61,24 @@ Pedido do Victor em 31/10/2026, ao anexar um edital: depois da leitura, mostrar 
 
 **Ampliado em 29/11/2026.** Um panorama visual para o aluno decidir se vale a pena fazer aquele concurso: uma linha do tempo da carreira no cargo (entra ganhando X, mais benefícios; níveis e progressão; fim de carreira e aposentadoria), carga horária, regime jurídico, regime de previdência, se tem home office e em que áreas pode trabalhar.
 
+**Rascunho 2 (29/11/2026, `prototipo/panorama-rascunho.html`), pedidos do Victor:**
+- Sem a informação no edital, buscar dados públicos: site oficial do órgão, editais anteriores, publicações oficiais. Cada dado leva um selo de origem: **Edital** (azul), **Site oficial do órgão + data** (verde, "confira no órgão") ou **Publicação antiga + ano** (âmbar, "estimativa").
+- A carreira do início ao fim (níveis, quando muda, salário em cada um), com destaque visual e a fonte.
+- Requisito detalhado por cargo (bacharelado em quê, registro no conselho).
+- A referência continua visível (item 2.3, Anexo I). "Conferir no edital" abre o PDF que o aluno anexou em tela cheia, na página certa, com o trecho destacado; fechar volta ao panorama. Motivo: o aluno confere na fonte, e o SIPC não induz ao erro.
+
+**Decisões técnicas pendentes:**
+- **Busca na internet:** nos modelos Gemini 3.x a busca do Google **não existe no plano gratuito** (página oficial de preços, 29/11/2026). No pago: 5 mil buscas grátis por mês, depois US$ 14 por mil. O Gemini 2.5 Flash e Flash-Lite teriam até 500 por dia no gratuito, número que veio de um resumo e ainda precisa ser conferido. Em qualquer caso: uma busca por concurso e cargo, guardada para todos os alunos, e a tela mostra as sugestões de busca do Google, como os termos exigem.
+- **Testado no projeto `sipc-estudos` em 29/11/2026, pelo site publicado:** Gemini 2.5 Flash e Flash-Lite deram 404 ("no longer available to new users"). Gemini 3.5 Flash-Lite com a busca deu 429 (cota) e, sem a busca, respondeu normalmente. **Conclusão: a busca na internet só funciona no plano pago.** Sem o pago, a carreira completa vem da lei de cargos ou da tabela salarial anexada pelo aluno, ou de um cadastro feito pelo Victor por concurso.
+- **Botão "Montar meu plano de estudo"** fixo embaixo, no computador e no celular (pedido do Victor), para o aluno não se perder numa página longa.
+- **Decidido pelo Victor (29/11/2026): começar grátis, varrendo as fontes públicas sem API paga.** Desenho proposto:
+  - **Proxy próprio e gratuito** (Cloudflare Workers, plano grátis), porque o navegador não pode ler outros sites (CORS). Ele só busca em domínios públicos (`.gov.br`, `.jus.br`, `.leg.br`, `.mp.br`, `.def.br` e o site citado no edital), respeita o robots.txt, tem limite de páginas e guarda o resultado.
+  - **Varredura:** o site do órgão tirado do edital (páginas de concursos, servidor, transparência, legislação, links com "vencimento", "plano de cargos", "tabela", "teletrabalho") e os PDFs encontrados. Para prefeituras, o diário oficial pelo Querido Diário (base pública e gratuita). O texto vai para a IA gratuita, sem busca, que devolve cada dado com o trecho, o link e a data. Trecho que não for encontrado no texto baixado fica de fora.
+  - **Sem raspar o Google:** os termos de uso proíbem, e ele bloqueia robôs. Entra com a busca paga, depois.
+  - **Selo:** "Dados públicos do site do órgão", sempre com o link e a data, para o aluno conferir.
+  - **Precisa do Victor:** criar a conta grátis no Cloudflare e fazer o login na hora de publicar o proxy.
+- **PDF para conferir:** o Storage é pago, então o PDF fica só no aparelho do aluno (IndexedDB). Em outro aparelho, o modal mostra o trecho e pede para anexar o edital de novo. Edital em Word ou colado: o modal mostra o texto com o trecho destacado.
+
 **Cuidado.** O edital costuma trazer salário inicial, benefícios, carga horária e atribuições. A progressão, o salário no fim da carreira, o home office e a lotação estão na lei de cargos do órgão, e não no edital. Aposentadoria é estimativa: depende do regime, da previdência complementar e das regras para quem entra depois da reforma de 2019. Cada número mostra a fonte, e o que não tiver fonte aparece como "não informado no edital". A fonte externa (lei de cargos do órgão, enviada pelo aluno, ou busca da IA com fonte, se o plano gratuito permitir) fica para a 2ª etapa.
 
 ## 11. Central de ajuda com prints e guias
@@ -109,6 +127,14 @@ Pedido do Victor em 29/11/2026. Um botão "Ouvir" lê o conteúdo do tópico com
 **Proposta:** voz por IA gerada uma vez por tópico e guardada (como o conteúdo já é), com a voz do aparelho como reserva quando a cota acabar ou não houver internet. Guardar o áudio exige o Storage, ou seja, o plano Blaze, o que mexe na decisão de 31/10 ("projeto gratuito"). O Blaze tem cota gratuita, mas não tem teto automático: precisa de alerta de orçamento, e um limite por aluno por dia nas regras. Entra no custo de IA dividido 60/40 com o Kauê.
 
 **Acessibilidade de verdade.** Quem tem deficiência visual costuma usar o leitor de tela do aparelho (TalkBack, VoiceOver, NVDA). O botão "Ouvir" ajuda, mas não substitui um app que funcione com o leitor de tela: botões com nome, ordem de leitura, foco visível e contraste. Junto com o áudio, fazer uma revisão de acessibilidade com o leitor de tela.
+
+## 17. Reduzir o custo da IA nas questões (depois do piloto)
+
+Estimativa de 29/11/2026, com os preços oficiais: no plano pago, a IA de texto custa uns US$ 0,60 a 0,90 por aluno ativo por mês. As questões, geradas para cada aluno, são uns 60% disso. Duas mudanças:
+- **Banco de questões por tópico:** umas 20 por tópico e banca, que rodam entre os alunos.
+- **Limite de raciocínio da IA:** os tokens de raciocínio são cobrados como saída.
+
+Meta: US$ 0,25 a 0,35 por aluno. **Decidido pelo Victor (29/11/2026): fazer depois do piloto**, com os números reais de uso no Admin.
 
 ## 14. Reportar 2.0 (feito na v1.9)
 

@@ -1,0 +1,7 @@
+# Intermediário do panorama do concurso (v1.13). Publicar: na pasta worker,
+#   npx wrangler login     (uma vez, com a conta do Victor no navegador)
+#   npx wrangler deploy
+name = "sipc-panorama"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
