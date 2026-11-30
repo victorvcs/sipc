@@ -3,6 +3,12 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.13', data:'29/11/2026', itens:[
+    ['Panorama do concurso', 'Depois de ler o edital, o SIPC mostra o panorama do cargo: salário inicial, vagas, carga horária, carreira do início ao fim, histórico de nomeações, gratificações por formação, benefícios, regime e o link da inscrição. Cada dado mostra de onde veio, e "Conferir no edital" abre o seu PDF na página certa, com o trecho grifado. Fica no menu, em Concurso.'],
+    ['Ouvir o conteúdo', 'Toque em Ouvir no tópico para escutar a teoria, as questões e a revisão. Dá para mudar a velocidade, a voz e pular de seção. No computador, as vozes mais naturais estão no Microsoft Edge.'],
+    ['Foco no topo', 'Ao abrir um tópico, o cronômetro de foco fica no topo, ao lado de Ouvir. No celular, Foco, Ouvir e Reportar ficam numa barra só, embaixo.'],
+    ['Vídeos do assunto', 'Os vídeos sugeridos agora precisam falar do tópico. Enquete, shorts e vlog ficam de fora.'],
+  ]},
   {versao:'1.11.1', data:'15/11/2026', itens:[
     ['Leitura de PDF melhor', 'O SIPC lê os PDFs de edital sem quebrar palavras no meio e sem repetir o cabeçalho de cada página, e acha a data da prova no cronograma do edital. Se não achar, pede para você informar, em vez de chutar uma data.'],
   ]},
@@ -69,9 +75,11 @@ const NOVIDADES = [
 
 const AJUDA = [
   ['Como começar', ['Crie sua conta ou entre com o Google.', 'Mande o edital e informe o seu cargo como está escrito no edital. A IA separa matérias, pesos e assuntos. Se não achar o cargo, mostra os que existem para você escolher.', 'Confira as matérias, a banca e diga quantas horas por dia você tem.', 'Pronto: a aba Hoje mostra o que estudar em cada dia.']],
-  ['Encontrar cada seção', ['No computador, o menu fica na lateral, em três grupos: Estudar, Acompanhar e Geral.', 'No celular, Hoje, Trilha, Revisões e Painel ficam na barra de baixo. Discursiva, Datas e o resto ficam em Mais.', 'Para trocar de trilha ou criar uma nova, toque no nome da prova.']],
+  ['Encontrar cada seção', ['No computador, o menu fica na lateral, em três grupos: Estudar, Acompanhar e Geral.', 'No celular, Hoje, Trilha, Revisões e Painel ficam na barra de baixo. Discursiva, Concurso, Datas e o resto ficam em Mais.', 'Para trocar de trilha ou criar uma nova, toque no nome da prova.']],
   ['Domínio por matéria', ['No Painel, cada quadrado é um tópico.', 'A estudar: você ainda não concluiu o tópico. Estudado: concluiu. Firme: concluiu e acertou 70% ou mais das questões. Consolidado: passou por todas as revisões.', 'Toque em Estudar para abrir o próximo tópico da matéria.']],
   ['Plano de hoje', ['Abra cada item da lista e siga até o fim.', 'Faltou um dia? O plano se reorganiza a partir de hoje, sem acumular.', 'Saiu no meio? Use "Continuar de onde parou".']],
+  ['Panorama do concurso', ['Depois da leitura do edital, toque em "Ver o panorama". Depois de criar a trilha, ele fica no menu, em Concurso.', 'Cada dado tem um selo: Edital (azul), Site oficial do órgão (verde) ou Publicação antiga (laranja, use como estimativa).', 'Toque em "Conferir no edital" para abrir o seu PDF na página do dado, com o trecho grifado. Em outro aparelho, aparece o trecho em texto.', 'A carreira, o histórico de nomeações e as gratificações vêm do site oficial do órgão, quando ele publica. Se não aparecer, o órgão não publicou ou o SIPC não achou.', 'O que vale é sempre o edital, as retificações e o próprio órgão. Confira antes de decidir.']],
+  ['Ouvir o conteúdo', ['No tópico, toque em Ouvir. A barra mostra o que está sendo lido.', 'Mude a velocidade (de 0,75× a 2×), troque a voz e pule de seção pelos botões da barra.', 'Saiu no meio? Ao voltar, a leitura continua de onde parou, neste aparelho.', 'Nas questões, o gabarito só é lido depois de corrigir.', 'No computador, as vozes mais naturais são as do Microsoft Edge (Francisca e Thalita).']],
   ['Estudar um tópico', ['Cada tópico traz história, resumos, mapa mental, analogias, vídeos e flashcards.', 'Depois vêm as questões no estilo da sua banca, com a justificativa de cada alternativa.', 'Ao concluir, o tópico volta para revisão em 1, 7 e 30 dias.']],
   ['Cronômetro de foco', ['Ao abrir um tópico, toque em "Iniciar foco", no topo, ao lado de Ouvir. Ele fica visível enquanto você rola a página. Nas outras telas, o cronômetro aparece no canto inferior esquerdo.', 'Vai fazer outra coisa? Toque em "Pausar". Se você sair da página, ele pausa sozinho.', 'Use "Continuar" para retomar e "Encerrar" ao terminar a sessão.', 'As horas aparecem no Painel, em Tempo de foco.']],
   ['Sua evolução', ['Em Hoje, o quadro Sua evolução compara o seu foco cronometrado com a meta do dia.', 'Estudar além da meta adianta o plano e soma em "Dias adiantados".', 'O extra conta até 1,5 vez a meta, com teto de 6 horas por dia. Depois disso o melhor é descansar.', 'A cada 50 minutos de foco, o SIPC sugere uma pausa.']],

@@ -53,7 +53,7 @@ Pedido do Victor em 31/10/2026, ao ver o Mapa visual de um tópico: o mapa só c
 
 **Ideia do Victor em 29/11/2026:** animações, como "gifzinhos", no mapa. Caminho gratuito: animar o próprio mapa (caixas que aparecem em sequência, setas que se desenham, com CSS e SVG) e ícones animados com licença livre (LottieFiles). Gerar imagens por IA é pago no Firebase.
 
-## 7. Visão geral do concurso
+## 7. Visão geral do concurso (1ª etapa na v1.13)
 
 Pedido do Victor em 31/10/2026, ao anexar um edital: depois da leitura, mostrar um resumo do concurso e do cargo. Salário e benefícios saem do próprio edital. Candidatos por vaga, com referência no concurso anterior, editais passados e progressão na carreira, com o salário em cada nível, entram só quando forem públicos.
 
@@ -101,7 +101,7 @@ Pedido do Victor em 29/11/2026. Depois de anexar o edital, uma etapa **opcional*
 - **Cota da IA:** vários arquivos aumentam o risco de erro 429. Ler o material uma vez só, gerar o perfil e reaproveitá-lo.
 - **Transparência:** um texto simples na etapa explica o que é lido, o que fica guardado, o que nunca é guardado e como apagar.
 
-## 16. Ouvir o conteúdo (áudio)
+## 16. Ouvir o conteúdo (feito na v1.13, voz do aparelho)
 
 Pedido do Victor em 29/11/2026. Um botão "Ouvir" lê o conteúdo do tópico com voz feminina brasileira, natural (ele pensou numa voz carioca). O aluno muda a velocidade e o jeito da leitura. Serve para quem tem deficiência visual e para quem quer estudar no ônibus. Referência citada por ele: a leitura em voz alta do Notion (a conferir com ele).
 

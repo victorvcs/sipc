@@ -28,6 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.13 | pronta na branch `feature/v1.13` | — | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
 | 1.12 | publicada, em uso | tag `v1.12` | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
 
 ---
@@ -419,3 +420,39 @@ Edital de Italva - RJ (Instituto Ação, 72 páginas), enviado pelo aluno Anders
 **Teste de ataque contra as Regras publicadas (15/11/2026), pela API REST sem login:** ler o painel, os reportes e os usuários → 403; gravar outro documento ou dados de aluno com a chave certa → 403; gravar o painel com um campo a mais → 403; com a chave errada → 403; com a chave certa e os campos certos → 200. Primeiro envio real feito (4,04 h, 194,6 mi tokens).
 
 **Lição.** Toda versão que muda o `firestore.rules` precisa de conferência no histórico do Console depois de publicar (data e hora da última versão), não só da palavra de quem colou.
+
+## v1.13 — Panorama do concurso, ouvir o conteúdo e ajustes de estudo
+
+Pedidos do Victor em 29/11/2026, na ordem de prioridade dele (plano em `docs/PLANO-DE-VERSOES.md`).
+
+### Panorama do concurso (backlog 7)
+
+**O que faz.** Depois da leitura do edital, o SIPC monta o panorama do cargo: números principais (salário inicial, vagas, carga horária, inscrição com o link), histórico do concurso (nomeações, cadastro de reserva, excedentes), carreira do início ao fim (nível, quando muda, salário), requisito, gratificação por formação, benefícios, regime (previdência, teletrabalho, estágio probatório), lotação, atribuições e como é a prova. Aparece numa janela depois da leitura ("Ver o panorama", com "Montar meu plano de estudo" fixo embaixo) e no menu, em **Concurso**.
+
+**Racional.** Ajudar o aluno a decidir se vale a pena o concurso e dar motivo para voltar. A confiança vem de mostrar a fonte de cada dado: se algo estiver errado, o aluno vê de onde veio e confere.
+
+**Regras de negócio.**
+- Cada dado leva o trecho literal da fonte; se o trecho não estiver no texto lido, o dado é descartado (`validarPanorama`). A IA não estima nem completa.
+- Selo de origem: **Edital**; **Site oficial do órgão + ano** (até 18 meses); **Publicação antiga + ano · estimativa** (mais de 18 meses). Fato histórico leva "Publicação oficial do órgão · ano", sem "estimativa".
+- "Conferir no edital" abre o PDF anexado em tela cheia, na página do trecho, com as linhas grifadas. O PDF fica só no aparelho (IndexedDB `sipc-editais`); em outro aparelho, aparece o trecho em texto.
+- Site do órgão: o endereço público (.gov.br, .jus.br…) mais citado no edital, fora o da banca. Link da inscrição: o endereço do edital mais perto de "inscrição", de preferência o da banca.
+- O que o edital não traz é buscado no site do órgão por um intermediário grátis (Cloudflare Workers, `worker/`, publicado em `sipc-panorama.victorvcs-bf1.workers.dev`): só sites públicos, só pedidos do site do SIPC, respeita o robots.txt, limite de tamanho e tempo. A varredura lê a página inicial, o mapa do site e até 3 níveis de links (10 páginas e 3 PDFs), priorizando remuneração, carreira, gestão de pessoas, teletrabalho, adicional de qualificação e concursos anteriores. Sem raspar o Google (proibido pelos termos); a busca paga do Gemini entra depois.
+- O resultado do site do órgão fica guardado por órgão e cargo por 90 dias (coleção `panoramas`, regra nova) e serve a todos os alunos; o do edital fica na trilha do aluno (`users/{uid}/trilhas/{tid}/panorama/atual`).
+
+**Limites.** A busca na internet do Gemini não existe no plano gratuito (testado em 29/11: 2.5 = 404 para projetos novos; 3.5 com busca = 429). Histórico e carreira só aparecem quando o órgão publica no próprio site; banca e diário oficial ficam para depois.
+
+### Ouvir o conteúdo (backlog 16)
+
+**O que faz.** Botão **Ouvir** na teoria, nas questões e na revisão. Barra com pausar, pular seção, velocidade de 0,75× a 2×, escolha da voz e destaque da seção lida; continua de onde parou (só no aparelho).
+
+**Regras de negócio.** Vozes do navegador (grátis). Ordem: as Natural do Edge (Francisca, Thalita multilíngue, Antônio, aprovadas pelo Victor), depois Google, depois as antigas do Windows, marcadas como "robotizada". Em matéria de idioma, a Thalita multilíngue. No computador fora do Edge, a barra sugere o Edge. Nas questões, o gabarito só é lido depois de corrigir. Siglas por extenso (art., §, CF/88, nº).
+
+### Ajustes de estudo
+
+- **Foco no topo:** dentro do tópico, "Iniciar foco" fica ao lado de Ouvir, numa barra que acompanha a rolagem.
+- **Celular:** Foco, Ouvir e Reportar numa barra só, embaixo; o player abre acima dela.
+- **Vídeos coerentes** (reporte do aluno Eliseu): o vídeo precisa falar do núcleo do tópico (título e descrição); shorts, enquete, vlog, react, motivação, outro idioma e entretenimento ficam de fora; ordem por coerência e depois visualizações. Cache novo (`__v2__`).
+
+**Testes.** `tests/fala.test.js`, `tests/panorama.test.js`, `tests/worker.test.js` e casos novos em `tests/videobusca.test.js`: 222 passando. Testado em localhost: player (painel e Chrome do Victor), barra do celular, panorama com IA simulada e PDF fictício (`localhost:5502/?demo=panorama`), varredura real no site do TJ-RJ pelo intermediário. **Não testado:** IA real lendo um edital e o site do órgão (o App Check bloqueia no localhost) e vídeos com a API real.
+
+**Publicação.** Antes do app: publicar o `firestore.rules` (coleção `panoramas`). Depois: testar no site com um edital real (sugestão: TJ-RJ).
