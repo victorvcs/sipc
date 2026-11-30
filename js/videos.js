@@ -6,11 +6,12 @@
 import { YOUTUBE_KEY } from './firebase.js';
 import { lerVideos, gravarVideos, apagarVideosVencidos } from './store.js';
 import { slug } from './nucleo/iautil.js';
-import { tentativasBusca, selecionarVideos, selecionarAberto, periodoVideos, videosVencidos } from './nucleo/videobusca.js';
+import { tentativasBusca, selecionarVideos, selecionarAberto, periodoVideos, videosVencidos, paraCache } from './nucleo/videobusca.js';
 
 export const temChave = () => !!YOUTUBE_KEY;
 // O período entra na chave: depois de 30 dias a busca é refeita (regra do YouTube).
-const idVideos = (materia, topico) => `${slug(materia)}__${slug(topico)}__p${periodoVideos()}`;
+// "v2" (v1.13): as listas guardadas antes da regra de coerência não valem mais.
+const idVideos = (materia, topico) => `${slug(materia)}__${slug(topico)}__v2__p${periodoVideos()}`;
 const ID_OK = /^[A-Za-z0-9_-]{11}$/;
 
 // "PT1H2M3S" → segundos
@@ -35,19 +36,23 @@ async function buscarUmaVez(q) {
   return (det.items || []).map(v => ({
     id: v.id, t: String(v.snippet.title || '').slice(0, 160), c: String(v.snippet.channelTitle || '').slice(0, 80),
     seg: duracaoISO(v.contentDetails && v.contentDetails.duration), views: +(v.statistics && v.statistics.viewCount) || 0,
+    // Só para conferir se o vídeo é do assunto; não vão para o cache.
+    d: String(v.snippet.description || '').slice(0, 1500), tags: (v.snippet.tags || []).slice(0, 30),
+    cat: v.snippet.categoryId || '', lang: v.snippet.defaultAudioLanguage || v.snippet.defaultLanguage || '',
   })).filter(v => ID_OK.test(v.id));
 }
 
-// Até 5 vídeos de aula, de 3 a 30 minutos, do mais visto para o menos visto.
+// Até 5 aulas de 3 a 30 minutos que falam do tópico (título e descrição),
+// das mais coerentes para as menos; entre parecidas, a mais vista.
 // Se nenhuma tentativa achar, abre a duração sobre o que já veio.
 async function buscarNoYouTube(materia, topico) {
   const achados = new Map();
   for (const q of tentativasBusca(materia, topico)) {
     (await buscarUmaVez(q)).forEach(v => achados.set(v.id, v));
-    const certos = selecionarVideos([...achados.values()]);
-    if (certos.length) return certos;
+    const certos = selecionarVideos([...achados.values()], topico);
+    if (certos.length) return certos.map(paraCache);
   }
-  return selecionarAberto([...achados.values()]);
+  return selecionarAberto([...achados.values()], topico).map(paraCache);
 }
 
 // Admin: apaga do cache os vídeos guardados há mais de 30 dias.
