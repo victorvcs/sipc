@@ -137,6 +137,18 @@ Estimativa de 29/11/2026, com os preços oficiais: no plano pago, a IA de texto 
 
 Meta: US$ 0,25 a 0,35 por aluno. **Decidido pelo Victor (29/11/2026): fazer depois do piloto**, com os números reais de uso no Admin.
 
+## 18. Evoluções do site de venda e da página de creators
+
+Primeira versão publicada em 29/11/2026 (`site/index.html` e `site/creators.html`, commit `c2005b8`). Detalhes em `site/LEIA-ME.md`. Pedidos e pendências:
+- **Prints novos:** os de `site/telas/` são de 01/11 e não mostram panorama, Ouvir, Trilhas da v1.15 nem material de apoio da v1.16. Refazer com `?demo=panorama` no localhost.
+- **Aba Creators no Admin:** listar os contatos de `contatosCreators`, mudar status (novo, conversando, parceiro, descartado) e apagar a pedido. Hoje só pelo Console do Firebase.
+- **Limite contra spam:** o formulário cria sem login. Se aparecer lixo, limite por IP no intermediário da Cloudflare (`worker/`) ou exigir App Check no Firestore.
+- **Aviso por e-mail** quando chegar um contato novo de creator.
+- **Endereço definitivo:** landing na raiz e app em `/app/`, junto com a migração para o Firebase Hosting e o nome novo da marca.
+- **Depoimentos e números reais** depois do piloto (nada inventado antes disso).
+- **Confirmar com o Victor:** Vestibular, Faculdade e Certificações como "Em beta" e o prazo de 12 meses dos contatos no aviso de privacidade.
+- **Módulo para creators** em si (trilhas com conteúdo autoral, link de convite, painel da turma, marca do creator): desenhar com os primeiros parceiros.
+
 ## 14. Reportar 2.0 (feito na v1.9)
 
 Pedido do Victor em 12/11/2026: trazer para o SIPC as melhorias do padrão de reporte que virou base de todos os projetos. São elas: impacto perguntado ao aluno; versão, rastro e erros presos ao reporte; dados pessoais fora do print; status completo e ajuste da prioridade no Admin; "Meus reportes" com aviso de resolvido; prazo para o print; e limite de envios. **Publicado na v1.9** (12/11/2026); detalhes em `docs/EVOLUCOES.md`.
