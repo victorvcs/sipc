@@ -8,7 +8,7 @@
 import * as ia from './ia.js';
 import { lerArquivo } from './leitura.js';
 import { lerPanoramaOrgao, gravarPanoramaOrgao } from './store.js';
-import { trechosUteis, linksRelevantes, dataDaFonte, sitesNoEdital, faltando, idPanorama, siteOficial, paginaDoTrecho, lerSitemap, linkInscricao } from './nucleo/panorama.js';
+import { trechosUteis, linksRelevantes, dataDaFonte, sitesNoEdital, faltando, idPanorama, siteOficial, paginaDoTrecho, lerSitemap, linkInscricao, CAMINHOS_COMUNS } from './nucleo/panorama.js';
 
 export const PROXY = 'https://sipc-panorama.victorvcs-bf1.workers.dev/buscar?url=';
 const MAX_PAGINAS = 10, MAX_PDFS = 3, MAX_TEXTO_FONTE = 9000, MAX_TEXTO_TOTAL = 36000;
@@ -79,12 +79,22 @@ async function doSitemap(raiz) {
 export async function varrer(site, cargo, aoAvancar) {
   const lidas = [], vistas = new Set(), fila = [];
   const enfileirar = (links, nivel) => links.forEach(l => { if (!vistas.has(l.url) && !fila.some(x => x.url === l.url)) fila.push({ ...l, nivel }); });
-  const ler = async url => { vistas.add(url); try { const f = await lerFonte(url); lidas.push(f); return f; } catch (e) { return null; } };
+  // Site montado por JavaScript devolve a mesma "casca" em qualquer endereço:
+  // página com o texto igual a uma já lida não conta nem vai para a IA.
+  const textos = new Set();
+  const ler = async url => { vistas.add(url); try { const f = await lerFonte(url); const k = f.texto.replace(/\s+/g, ' ').trim(); if (textos.has(k)) return null; textos.add(k); lidas.push(f); return f; } catch (e) { return null; } };
   aoAvancar && aoAvancar('Abrindo o site do órgão');
   const inicio = await ler(site);
   if (!inicio) throw new Error('não consegui abrir o site do órgão');
-  enfileirar(linksRelevantes(inicio.links, inicio.url, 15), 1);
-  enfileirar(await doSitemap(new URL(inicio.url).origin), 1);
+  const raizSite = new URL(inicio.url).origin;
+  const doInicio = linksRelevantes(inicio.links, inicio.url, 15);
+  enfileirar(doInicio, 1);
+  const doMapa = await doSitemap(raizSite);
+  enfileirar(doMapa, 1);
+  // Menu montado por JavaScript (comum em prefeituras): sem links úteis na
+  // página inicial nem mapa do site, tenta os endereços de costume.
+  if (doInicio.length + doMapa.length < 3)
+    enfileirar(CAMINHOS_COMUNS.filter(c => !/sitemap/.test(c)).map(c => ({ url: raizSite + c, nota: 1.5, pdf: false })), 1);
   let paginas = 0, pdfs = 0;
   while (fila.length && (paginas < MAX_PAGINAS || pdfs < MAX_PDFS)) {
     fila.sort((a, b) => b.nota - a.nota);
@@ -112,7 +122,8 @@ export async function doOrgao({ orgao, cargo, site, itensDoEdital, uid, aoAvanca
   const fontes = lidas.map((f, i) => ({ id: 's' + (i + 1), rotulo: (f.titulo || f.url) + ' · ' + f.url, texto: trechosUteis(f.texto, cargo, MAX_TEXTO_FONTE), url: f.url, titulo: f.titulo, data: f.data }))
     .filter(f => f.texto.length > 80)
     .filter(f => (total += f.texto.length) <= MAX_TEXTO_TOTAL);
-  if (!fontes.length) return { site: raiz, itens: [], carreira: [], fontes: [], varridas: lidas.length };
+  // Nada legível: quase sempre um site montado por JavaScript, que o intermediário não lê.
+  if (!fontes.length) return { site: raiz, itens: [], carreira: [], fontes: [], varridas: lidas.length, semTexto: true };
   aoAvancar && aoAvancar('Conferindo cada dado na fonte');
   const p = await ia.extrairPanorama({ fontes, cargo, campos: [...faltando(itensDoEdital), 'beneficio', 'gratificacao', 'historico'] });
   const usadas = new Set([...p.itens, ...p.carreira].map(x => x.fonte));

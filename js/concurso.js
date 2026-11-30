@@ -158,7 +158,8 @@ function htmlPanorama(onde){
   };
 
   const varrendo = og.status === 'lendo' ? `<p class="pan-varrendo" role="status"><span class="spin" aria-hidden="true"></span> ${escHtml(og.passo || 'Procurando no site do órgão')}…</p>` : '';
-  const avisoOrgao = og.status === 'erro' ? `<p class="dim pan-nota">Não consegui ler o site do órgão agora (${escHtml(og.erro)}). O panorama mostra só o que está no edital.</p>` : '';
+  const avisoOrgao = og.status === 'erro' ? `<p class="dim pan-nota">Não consegui ler o site do órgão agora (${escHtml(og.erro)}). O panorama mostra só o que está no edital.</p>`
+    : og.status === 'pronto' && og.semTexto ? `<p class="dim pan-nota">O site do órgão carrega o conteúdo de um jeito que o SIPC ainda não consegue ler. Carreira, histórico e gratificações: confira direto no <a href="${escHtml(og.site || ed.site || '')}" target="_blank" rel="noopener noreferrer">site do órgão</a>.</p>` : '';
 
   return `<header class="pan-cab">
       <p class="pan-sup">Panorama do concurso</p>

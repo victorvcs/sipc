@@ -28,7 +28,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.13 | pronta na branch `feature/v1.13` | — | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
+| 1.13.1 | pronta na branch `feature/v1.13.1` | — | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
+| 1.13 | publicada | tag `v1.13` | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
 | 1.12 | publicada, em uso | tag `v1.12` | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
 
 ---
@@ -456,3 +457,11 @@ Pedidos do Victor em 29/11/2026, na ordem de prioridade dele (plano em `docs/PLA
 **Testes.** `tests/fala.test.js`, `tests/panorama.test.js`, `tests/worker.test.js` e casos novos em `tests/videobusca.test.js`: 222 passando. Testado em localhost: player (painel e Chrome do Victor), barra do celular, panorama com IA simulada e PDF fictício (`localhost:5502/?demo=panorama`), varredura real no site do TJ-RJ pelo intermediário. **Não testado:** IA real lendo um edital e o site do órgão (o App Check bloqueia no localhost) e vídeos com a API real.
 
 **Publicação.** Antes do app: publicar o `firestore.rules` (coleção `panoramas`). Depois: testar no site com um edital real (sugestão: TJ-RJ).
+
+## v1.13.1 — Varredura do site do órgão no mundo real
+
+Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de Tributos: a leitura do edital deu 6 dados conferidos em 15 s (salário R$ 5.787,60, 1 vaga + CR, 30 h, superior em qualquer área, atribuições, prova). A varredura do site da prefeitura leu 1 página: o site monta o menu com JavaScript e devolve a mesma casca em qualquer endereço.
+
+**O que muda.** Sem links úteis na página inicial nem mapa do site, a varredura tenta os endereços de costume (/concursos, /transparencia, /servidor, /legislacao…). Subdomínios do órgão contam como o mesmo site. Página com o texto igual a uma já lida é ignorada (não gasta a IA). Sem nada legível, o panorama avisa que o site do órgão não pôde ser lido e aponta o link.
+
+**Testes.** 223 passando; varredura real: Italva (1 página, aviso) e TJ-RJ (11 páginas, com remuneração).

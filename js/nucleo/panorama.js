@@ -109,6 +109,18 @@ const BOAS = [
 ];
 const RUINS = /noticia|evento|galeria|foto|video|login|entrar|facebook|instagram|twitter|youtube|whatsapp|mailto:|tel:|javascript:|\b(jpg|png|gif|zip|docx?|xlsx?)$/;
 
+// O mesmo órgão: o próprio site ou um subdomínio dele
+// (transparencia.italva.rj.gov.br é de italva.rj.gov.br).
+export function mesmoOrgao(host, base) {
+  const h = String(host || '').toLowerCase().replace(/^www\./, ''), b = String(base || '').toLowerCase().replace(/^www\./, '');
+  return !!b && (h === b || h.endsWith('.' + b));
+}
+
+// Sites que montam o menu com JavaScript chegam sem links úteis: então o
+// SIPC tenta os endereços que sites de órgão público costumam ter.
+export const CAMINHOS_COMUNS = ['/concursos', '/concurso-publico', '/concursos-publicos', '/transparencia', '/portal-da-transparencia',
+  '/servidor', '/servidores', '/recursos-humanos', '/legislacao', '/sitemap.xml'];
+
 export function linksRelevantes(links, base, max = 12) {
   let host;
   try { host = new URL(base).hostname.replace(/^www\./, ''); } catch { return []; }
@@ -116,7 +128,7 @@ export function linksRelevantes(links, base, max = 12) {
   for (const l of links || []) {
     let u;
     try { u = new URL(l.href, base); } catch { continue; }
-    if (!/^https?:$/.test(u.protocol) || u.hostname.replace(/^www\./, '') !== host) continue;
+    if (!/^https?:$/.test(u.protocol) || !mesmoOrgao(u.hostname, host)) continue;
     u.hash = '';
     // No endereço, "-", "_" e "/" separam palavras ("/gestao-de-pessoas").
     let caminho = u.pathname; try { caminho = decodeURIComponent(caminho); } catch (e) {}
