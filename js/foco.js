@@ -32,13 +32,23 @@ function encerrarFoco(){
 const ICO_PLAY = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
 const ICO_PAUSA = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
 
+// v1.13: dentro do tópico o cronômetro fica no topo (#focoTopo, na barra que
+// acompanha a rolagem), onde o aluno começa a estudar; no canto de baixo ele
+// passava despercebido. Nas outras telas continua no canto (#focoPill).
 function desenharFoco(){
-  const el = document.getElementById('focoPill'); if(!el) return;
-  el.hidden = S.tela !== 'app';
-  if(el.hidden) return;
+  const pill = document.getElementById('focoPill'); if(!pill) return;
+  const topo = document.getElementById('focoTopo');
+  pill.hidden = S.tela !== 'app' || !!topo;
+  if(topo) pill.innerHTML = '';
+  const el = topo || pill;
+  if(S.tela !== 'app') return;
   const rodando = focoRodando(), seg = SIPC.foco.decorridoSeg(focoEstado(), Date.now());
-  if(!rodando && !seg){ el.className = 'foco'; el.innerHTML = `<button class="foco-btn" onclick="iniciarFoco()">${ICO_PLAY} Iniciar foco</button>`; return; }
-  el.className = 'foco ' + (rodando ? 'on' : 'pausado');
+  if(!rodando && !seg){
+    el.className = 'foco' + (topo ? ' no-topo convite' : '');
+    el.innerHTML = `<button class="foco-btn" onclick="iniciarFoco()">${ICO_PLAY} Iniciar foco</button>${topo ? '<span class="foco-dica-topo">cronometre seu estudo</span>' : ''}`;
+    return;
+  }
+  el.className = 'foco ' + (rodando ? 'on' : 'pausado') + (topo ? ' no-topo' : '');
   el.innerHTML = `<span class="foco-relogio num" id="focoRelogio" role="timer" aria-label="Tempo de foco nesta sessão">${SIPC.foco.relogio(seg)}</span>
     ${focoPausouSozinho ? '<span class="foco-dica">pausado ao sair da página</span>' : ''}
     <button class="foco-btn" onclick="${rodando?'pausarFoco':'iniciarFoco'}()">${rodando?ICO_PAUSA+' Pausar':ICO_PLAY+' Continuar'}</button>
