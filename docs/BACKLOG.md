@@ -35,7 +35,7 @@ E-mail ou push automático exigem envio agendado fora do navegador, e o Firebase
 
 Pedido do Victor em 31/10/2026, na aba Datas: dar mais opções de aviso para cada data, como notificação no navegador, Google Agenda, Outlook e e-mail. WhatsApp ele mesmo considerou improvável, e e-mail já bastaria. **Feito na v1.8:** botão do Outlook e arquivo de calendário (.ics) para qualquer agenda, com alarme. **Continua pendente:** e-mail e push com o site fechado, que dependem do plano pago.
 
-## 3. Editar a trilha depois de criada
+## 3. Editar a trilha depois de criada (completo na v1.14)
 
 Mudar a carga horária e o edital sem recriar a trilha (reporte do Rodolfo). A retificação ainda não altera a data da prova usada no plano.
 

@@ -40,7 +40,7 @@ let panGen = 0;
 async function iniciarPanorama({ texto, paginas, cargo, pdf }){
   const gen = ++panGen;
   S.panorama = { status: 'lendo', paginas: paginas || null };
-  if(pdf) panGuardarPdf('rascunho', pdf);
+  if(pdf) panGuardarPdf(S.trilhaAtual || 'rascunho', pdf); // troca de edital (v1.14): já vai para a trilha
   const vale = () => gen === panGen && S.panorama;
   try{
     const ed = await SIPC.panorama.doEdital({ texto, paginas, cargo });

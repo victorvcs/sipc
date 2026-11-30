@@ -1127,3 +1127,18 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .pinscricao{margin-top:8px;min-height:40px;padding:8px 14px;font-size:13.5px;gap:6px;white-space:nowrap;text-decoration:none;color:var(--accent-ink);align-self:flex-start;}
 .pinscricao:hover{color:var(--accent-ink);}
 .pinscricao .ico{width:14px;height:14px;}
+
+/* v1.14: trocar o edital ou o cargo, dentro do Editar trilha */
+.troca{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 4px;background:var(--surface-2);}
+.troca h3{margin:0 0 6px;font-size:17px;}
+.troca-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px;}
+.troca-resumo div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:13px;}
+.troca-resumo b{font-size:22px;}
+.troca-resumo .ok b{color:var(--seal);}
+.troca-resumo .novo b{color:var(--accent-deep);}
+.troca-resumo .sai b{color:var(--warn);}
+.troca details{margin:6px 0;font-size:14px;}
+.troca-lista{margin:6px 0 0;padding-left:18px;}
+.troca-data{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0 0;}
+.troca-data input{margin-top:4px;}
+@media (max-width:520px){ .troca-resumo{grid-template-columns:1fr;} }

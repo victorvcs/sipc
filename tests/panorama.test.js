@@ -142,3 +142,12 @@ test('link da inscrição: o endereço do edital perto de "inscrição"', async 
   assert.equal(linkInscricao('Sem endereço nenhum aqui.'), '');
   assert.equal(linkInscricao('Leia em www.italva.rj.gov.br a lei municipal.'), '');
 });
+
+test('subdomínio do órgão conta como o mesmo site', async () => {
+  const { mesmoOrgao, linksRelevantes } = await import('../js/nucleo/panorama.js');
+  assert.ok(mesmoOrgao('transparencia.italva.rj.gov.br', 'www.italva.rj.gov.br'));
+  assert.ok(mesmoOrgao('www.italva.rj.gov.br', 'italva.rj.gov.br'));
+  assert.ok(!mesmoOrgao('italva.rj.gov.br.evil.com', 'italva.rj.gov.br'));
+  assert.ok(!mesmoOrgao('campos.rj.gov.br', 'italva.rj.gov.br'));
+  assert.equal(linksRelevantes([{ href: 'https://transparencia.italva.rj.gov.br/remuneracao', texto: 'Remuneração' }], 'https://www.italva.rj.gov.br/').length, 1);
+});

@@ -1692,6 +1692,8 @@ function edCampo(k, v){ if(!ED) return; ED[k] = v; ED.erro = null; renderEditar(
 function renderEditar(){
   const el = document.getElementById('edCorpo'); if(!el) return;
   if(!ED){ el.innerHTML = ''; return; }
+  // v1.14: trocar o edital ou o cargo ocupa a janela inteira (js/troca.js).
+  if(ED.troca && window.blocoTroca){ el.innerHTML = '<h2>Editar trilha</h2>' + blocoTroca() + (ED.erro ? `<p class="erro-f" role="alert">${escHtml(ED.erro)}</p>` : ''); return; }
   const valida = ED.dataProva && ED.dataProva > hojeISO() && ED.dias.some(Boolean);
   const r = valida ? SIPC.trilha.ritmo({totalTopicos:ED.totalTop, horas:ED.horas, dias:ED.dias, dataProva:ED.dataProva, hojeISO:hojeISO()}) : null;
   const h = Math.floor(ED.horas), m = Math.round((ED.horas-h)*60);
@@ -1717,6 +1719,7 @@ function renderEditar(){
     ${r ? `<div class="previsao" aria-live="polite"><p>${r.folga >= 0
         ? `Nesse ritmo: <b>${r.topDia} ${r.topDia===1?'tópico':'tópicos'} por dia</b>, edital fechado em <b class="num">${r.diasCorridos}</b> dias e <b class="num">${r.folga}</b> dias só de revisão antes da prova.`
         : `Nesse ritmo o edital fecha em <b class="num">${r.diasCorridos}</b> dias, mas a prova é em <b class="num">${r.ateProva}</b>. Aumente as horas ou os dias.`}</p></div>` : ''}
+    ${window.blocoTroca ? blocoTroca() : ''}
     ${ED.erro ? `<p class="erro-f" role="alert">${escHtml(ED.erro)}</p>` : ''}
     <div class="rep-acoes">
       <button class="btn sec" onclick="fecharEditar()">Cancelar</button>

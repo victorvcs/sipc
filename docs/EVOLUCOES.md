@@ -28,7 +28,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.13.1 | publicada, em uso | tag `v1.13.1` | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
+| 1.14 | pronta na branch `feature/v1.14` | — | Trocar o edital ou o cargo sem perder o progresso; retificação com data nova da prova |
+| 1.13.1 | publicada | tag `v1.13.1` | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
 | 1.13 | publicada | tag `v1.13` | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
 | 1.12 | publicada, em uso | tag `v1.12` | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
 
@@ -465,3 +466,18 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **O que muda.** Sem links úteis na página inicial nem mapa do site, a varredura tenta os endereços de costume (/concursos, /transparencia, /servidor, /legislacao…). Subdomínios do órgão contam como o mesmo site. Página com o texto igual a uma já lida é ignorada (não gasta a IA). Sem nada legível, o panorama avisa que o site do órgão não pôde ser lido e aponta o link.
 
 **Testes.** 223 passando; varredura real: Italva (1 página, aviso) e TJ-RJ (11 páginas, com remuneração).
+
+## v1.14 — Trocar o edital ou o cargo e retificação com data nova (backlog 3)
+
+**O que faz.** Em Editar trilha (com a trilha aberta), "Trocar o edital ou o cargo": o aluno manda o edital novo (arquivo ou texto) e o cargo; o SIPC lê, mostra o que muda (tópicos que continuam, com quantos já estudados; que entram; que saem) e a data da prova do edital novo, e só troca depois de "Confirmar a troca". Na aba Datas, quando a retificação muda a data da prova, o SIPC pergunta "Usar a nova data?".
+
+**Racional.** Reporte do Rodolfo e pedido do Victor: edital novo ou troca de cargo obrigavam a criar outra trilha e perder o progresso.
+
+**Regras de negócio** (`js/nucleo/troca.js`).
+- Cada tópico antigo procura o par no edital novo: mesma matéria e tópico; mesmo tópico em outra matéria (matéria renomeada); o tópico mais parecido (palavras em comum, 60% ou mais), com bônus se a matéria também é parecida. Um tópico novo recebe só um antigo.
+- O progresso vai para a chave nova: concluídos, revisões (etapa e próxima data), questões, "continuar de onde parou" e rascunhos. Se dois antigos caírem no mesmo novo, vale a revisão mais avançada e a data mais recente.
+- Tópico que saiu: o histórico fica (concluído e questões), a revisão vai para `revisoesArquivadas` e ele sai do plano.
+- Datas que o aluno adicionou continuam; as do edital são trocadas pelas novas. A data da prova nova só vale se o aluno marcar.
+- Nada é gravado antes da confirmação; a trilha é gravada antes do progresso (se falhar, nada muda). O panorama é refeito com o edital novo.
+
+**Testes.** `tests/troca.test.js` (6 testes): 229 passando. Testado em localhost com IA simulada: troca com matéria renomeada, tópicos renomeados, um que sai e dois que entram (progresso e revisão migrados, data nova aplicada); retificação com data nova (pergunta, "Usar a nova data" aplica). **Não testado:** IA real lendo o edital novo (bloqueada no localhost).

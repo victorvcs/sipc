@@ -58,8 +58,23 @@ async function lerDatas(){
     if(semTexto.length) avisar('Não consegui ler: ' + semTexto.join(', ') + '. As datas vieram dos outros.');
     await salvarCronograma(SIPC.cronograma.atualizarCronograma(S.cronograma, novas));
     avisar('Cronograma atualizado com ' + novas.length + (novas.length===1?' data':' datas') + '. Confira com o edital.');
+    // v1.14: a retificação mudou a data da prova? Pergunta antes de mudar o plano.
+    const d = SIPC.cronograma.dataDaProva(S.cronograma);
+    S.dtNovaProva = d && d > hojeISO() && d !== S.dataProva ? d : null;
   }catch(e){ S.dtErro2 = mensagemIA(e); }
   S.dtLendo = false; render(true);
+}
+
+async function usarNovaDataProva(){
+  const d = S.dtNovaProva; if(!d) return;
+  const ritmo = {horas:S.horas, dias:S.dias.slice(), dataProva:d, qtdQuestoes:S.qtdQuestoes};
+  const prova = {...S.prova, data:d};
+  try{ if(S.trilhaAtual) await SIPC.store.salvarTrilha(uid(), S.trilhaAtual, {ritmo, prova}); }
+  catch(e){ avisar('Não consegui salvar: ' + SIPC.traduzir(e) + '. Nada foi alterado.'); return; }
+  S.dataProva = d; S.prova = prova; S.dtNovaProva = null;
+  const t = S.trilhas.find(x=>x.id===S.trilhaAtual); if(t){ t.ritmo = ritmo; t.prova = prova; }
+  ev('prova-nova-data', d);
+  avisar('Data da prova atualizada. O plano já se reorganizou a partir de hoje.'); render(true);
 }
 
 function linhaData(i, k, passada){
@@ -89,6 +104,8 @@ function abaDatas(){
     <section class="bloco">
       <h2 style="font-size:20px;margin-bottom:6px">Datas previstas no edital</h2>
       <p class="dim" style="font-size:14px;margin:0 0 14px">Datas identificadas no edital pelo SIPC. A leitura pode errar e o edital pode mudar por retificação: a data que vale é sempre a do edital e das publicações oficiais da banca. Ponha as datas na sua agenda para ser avisado mesmo com o SIPC fechado.</p>
+      ${S.dtNovaProva ? `<div class="nota destaque-prova" role="status">${ico('info')}<div><b>A data da prova mudou para ${escHtml(fmtData(dataDe(S.dtNovaProva),{day:'2-digit',month:'2-digit',year:'numeric'}))}.</b> ${S.dataProva ? 'O seu plano usa ' + escHtml(fmtData(dataDe(S.dataProva),{day:'2-digit',month:'2-digit',year:'numeric'})) + '.' : ''} Usar a nova data? O plano se reorganiza a partir de hoje.
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="usarNovaDataProva()">Usar a nova data</button><button class="btn sec" onclick="S.dtNovaProva=null;render(true)">Manter a atual</button></div></div></div>` : ''}
       ${conferirRetificacaoNota()}
       ${lista.length ? `<ul class="data-lista">${lista.map(x=>linhaData(x.i,x.k,false)).join('')}</ul>
       <button class="btn link" onclick="baixarIcs()">${ico('calendar')} Baixar todas para qualquer agenda (.ics)</button>` : `<p class="vazio">${todas.length?'Todas as datas já passaram.':'Nenhuma data ainda. Envie o edital abaixo: eu procuro as datas previstas no arquivo inteiro.'}</p>`}
