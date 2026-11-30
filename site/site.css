@@ -47,7 +47,8 @@ img{max-width:100%;height:auto;display:block}
 .menu-destaque{color:var(--accent-deep)!important;background:var(--accent-soft);border-radius:999px;padding:6px 14px;margin:-6px 0;font-weight:600!important}
 .menu-destaque:hover{background:#dcebfd}
 .criadores-cel{display:none;color:var(--accent-deep);background:var(--accent-soft);text-decoration:none;font-weight:600;font-size:14px;border-radius:999px;padding:8px 14px}
-@media (max-width:860px){.menu{display:none}.topo .wrap{justify-content:space-between}.criadores-cel{display:inline-flex}}
+.menu a,.topo-acoes a{white-space:nowrap}
+@media (max-width:1080px){.menu{display:none}.topo .wrap{justify-content:space-between}.criadores-cel{display:inline-flex}}
 @media (max-width:420px){.topo-acoes .btn{display:none}}
 
 /* hero */
