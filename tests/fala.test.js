@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { htmlParaTexto, frases, porExtenso, roteiroTeoria, roteiroQuestoes, roteiroRevisao, inicioDaSecao, vozesPtBr, escolherVoz, vozRobotizada, nomeDaVoz, proximaVelocidade, velocidadeTxt, MAX_TRECHO } from '../js/nucleo/fala.js';
+import { htmlParaTexto, frases, porExtenso, roteiroTeoria, roteiroQuestoes, roteiroRevisao, inicioDaSecao, vozesPtBr, escolherVoz, vozRobotizada, vozNatural, materiaDeIdioma, nomeDaVoz, proximaVelocidade, velocidadeTxt, MAX_TRECHO } from '../js/nucleo/fala.js';
 
 test('HTML vira texto com pausa entre blocos', () => {
   const t = htmlParaTexto('<h3>1. Conceito</h3><p>O ato é <b>válido</b> &amp; eficaz.</p><ul><li>um</li><li>dois</li></ul>');
@@ -132,6 +132,33 @@ test('escolhe a voz salva, senão a melhor, senão qualquer português', () => {
   assert.match(escolherVoz(VOZES, 'sumiu').name, /Francisca/);
   assert.equal(escolherVoz([{ name: 'Joana', lang: 'pt-PT' }]).name, 'Joana');
   assert.equal(escolherVoz([]), null);
+});
+
+const EDGE = [
+  { name: 'Microsoft Antônio Online (Natural) - Portuguese (Brazil)', lang: 'pt-BR', localService: false },
+  { name: 'Microsoft Francisca Online (Natural) - Portuguese (Brazil)', lang: 'pt-BR', localService: false },
+  { name: 'Microsoft Thalita multilíngue Online (Natural) - Portuguese (Brazil)', lang: 'pt-BR', localService: false },
+  { name: 'Microsoft Maria - Portuguese (Brazil)', lang: 'pt-BR', localService: true },
+];
+
+test('no Edge, uma feminina Natural; em matéria de idioma, a multilíngue', () => {
+  assert.match(escolherVoz(EDGE).name, /Francisca/);
+  assert.match(escolherVoz(EDGE, null, { idioma: true }).name, /Thalita/);
+  // A voz que o aluno escolheu vale mesmo em inglês.
+  assert.match(escolherVoz(EDGE, EDGE[0].name, { idioma: true }).name, /Antônio/);
+  // Sem multilíngue, segue a melhor.
+  assert.match(escolherVoz(EDGE.slice(0, 2), null, { idioma: true }).name, /Francisca/);
+  assert.ok(vozNatural(EDGE[2]) && !vozNatural(EDGE[3]));
+  assert.equal(nomeDaVoz(EDGE[2]), 'Thalita multilíngue');
+  assert.equal(nomeDaVoz(EDGE[0]), 'Antônio');
+});
+
+test('matéria de idioma', () => {
+  assert.ok(materiaDeIdioma('Língua Inglesa'));
+  assert.ok(materiaDeIdioma('Inglês'));
+  assert.ok(materiaDeIdioma('Língua Espanhola'));
+  assert.ok(materiaDeIdioma('Língua Estrangeira - Espanhol'));
+  assert.ok(!materiaDeIdioma('Língua Portuguesa'));
 });
 
 test('nome curto da voz', () => {

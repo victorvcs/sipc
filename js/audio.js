@@ -70,7 +70,7 @@ function falar(i){
   if(i >= OUV.trechos.length){ OUV.i = 0; OUV.tocando = false; guardarPosOuvir(0); ev('ouvir-fim', NOME_PARTE[OUV.parte]); desenharOuvir(); return; }
   OUV.i = Math.max(0, i); OUV.tocando = true;
   const pref = ouvirPref(), u = new SpeechSynthesisUtterance(OUV.trechos[OUV.i].texto);
-  const voz = SIPC.fala.escolherVoz(ouvirVozes, pref.voz);
+  const voz = vozDoTopico(pref);
   if(voz) u.voice = voz;
   u.lang = voz ? voz.lang : 'pt-BR';
   u.rate = pref.vel;
@@ -83,6 +83,10 @@ function falar(i){
   speechSynthesis.speak(u);
   desenharOuvir();
 }
+
+// Em matéria de idioma, a voz multilíngue (Thalita, no Edge) lê o inglês certo.
+const vozDoTopico = pref => SIPC.fala.escolherVoz(ouvirVozes, pref.voz, { idioma: !!(S.estudo && SIPC.fala.materiaDeIdioma(S.estudo.mat)) });
+const noCelular = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 900);
 
 function guardarPosOuvir(i){
   if(!OUV) return;
@@ -140,7 +144,7 @@ function desenharOuvir(){
   atualizarBotaoOuvir();
   if(!OUV) { el.innerHTML = ''; return; }
   const p = ouvirPref(), t = OUV.trechos[Math.min(OUV.i, OUV.trechos.length - 1)];
-  const vozes = SIPC.fala.vozesPtBr(ouvirVozes), atual = SIPC.fala.escolherVoz(ouvirVozes, p.voz);
+  const vozes = SIPC.fala.vozesPtBr(ouvirVozes), atual = vozDoTopico(p);
   const pct = Math.round(OUV.i / OUV.trechos.length * 100);
   el.innerHTML = `<div class="ouvir-topo">
       <span class="ouvir-onde" role="status">${OUV.tocando ? 'Lendo' : 'Pausado em'} <b>${escHtml(t.secao)}</b></span>
@@ -155,8 +159,18 @@ function desenharOuvir(){
       <button class="ouvir-b vel num" onclick="velocidadeOuvir()" aria-label="Velocidade ${SIPC.fala.velocidadeTxt(p.vel)}. Tocar para mudar">${SIPC.fala.velocidadeTxt(p.vel)}</button>
       ${vozes.length > 1 ? `<label class="ouvir-voz"><select onchange="vozOuvir(this.value)" aria-label="Voz da leitura">${vozes.map(v => `<option value="${escHtml(v.name)}" ${atual && v.name === atual.name ? 'selected' : ''}>${escHtml(SIPC.fala.nomeDaVoz(v))}${SIPC.fala.vozRobotizada(v) ? ' (robotizada)' : ''}</option>`).join('')}</select></label>` : ''}
     </div>
-    ${SIPC.fala.vozRobotizada(atual) ? `<p class="ouvir-dica">${vozes.some(v => !SIPC.fala.vozRobotizada(v)) ? 'Esta voz soa robotizada. Troque por outra na lista acima.' : 'Este navegador só tem vozes robotizadas. No Edge, no Chrome ou no celular a voz fica bem mais natural.'}</p>` : ''}`;
+    ${dicaVoz(atual, vozes)}`;
   marcarSecaoOuvida();
+}
+
+// As vozes mais naturais e gratuitas no computador são as "Natural" do
+// Microsoft Edge (Francisca, Thalita, Antônio). No celular a voz do aparelho
+// já é boa, então a dica só aparece no computador.
+function dicaVoz(atual, vozes){
+  if(SIPC.fala.vozNatural(atual)) return '';
+  if(SIPC.fala.vozRobotizada(atual) && vozes.some(v => !SIPC.fala.vozRobotizada(v))) return '<p class="ouvir-dica">Esta voz soa robotizada. Troque por outra na lista acima.</p>';
+  if(noCelular()) return SIPC.fala.vozRobotizada(atual) ? '<p class="ouvir-dica">Este navegador só tem vozes robotizadas. Experimente abrir o SIPC no navegador padrão do celular.</p>' : '';
+  return '<p class="ouvir-dica">Quer uma voz mais natural? Abra o SIPC no <b>Microsoft Edge</b>: as vozes Francisca e Thalita soam como gente.</p>';
 }
 
 // Destaca na tela a seção que está sendo lida e rola até ela quando muda.

@@ -176,10 +176,21 @@ export function vozesPtBr(vozes) {
   return br.map((v, i) => ({ v, i, n: nota(v) })).sort((a, b) => b.n - a.n || a.i - b.i).map(x => x.v);
 }
 
-export function escolherVoz(vozes, nomeSalvo) {
+// Matéria de idioma (inglês, espanhol): a voz multilíngue lê as frases na
+// outra língua com a pronúncia certa, sem trocar de voz no meio.
+export const materiaDeIdioma = mat => /ingl[eê]s|inglesa|english|espanhol|espanhola|spanish|franc[eê]s|francesa|l[íi]ngua estrangeira/i.test(String(mat || ''));
+export const vozMultilingue = v => /multil[íi]ngue|multilingual/i.test(v?.name || '');
+
+export function escolherVoz(vozes, nomeSalvo, { idioma = false } = {}) {
   const lista = vozesPtBr(vozes);
-  return lista.find(v => v.name === nomeSalvo) || lista[0] || (vozes || []).find(v => /^pt/i.test(v.lang || '')) || null;
+  const salva = lista.find(v => v.name === nomeSalvo);
+  if (salva) return salva;
+  if (idioma) { const multi = lista.find(vozMultilingue); if (multi) return multi; }
+  return lista[0] || (vozes || []).find(v => /^pt/i.test(v.lang || '')) || null;
 }
+
+// A melhor voz grátis no computador são as "Natural" do Edge: fora dele, vale avisar.
+export const vozNatural = v => qualidadeDaVoz(v) === 3;
 
 // Nome curto para o seletor ("Microsoft Francisca Online (Natural) - Portuguese (Brazil)" → "Francisca").
 export function nomeDaVoz(v) {
