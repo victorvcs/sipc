@@ -539,7 +539,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 
 **Testes.** `tests/simulado.test.js` (9 testes): 248 passando. Testado no localhost com o modo demonstração (questões fictícias no lugar da IA): montar, responder, pausar, aviso de brancos, entregar, resultado com nota de corte e evolução. **Não testado:** a IA real gerando um simulado inteiro (o App Check bloqueia o localhost) e o celular.
 
-## v1.18.1 — Simulado de cada trilha
+## v1.18.1 — Simulado de cada trilha · publicada em 30/11/2026
 
 **O que corrige.** Reporte do Victor (30/11/2026): o simulado não acompanhava a troca de trilha. O histórico e a nota de corte já eram da trilha (`S.E`), mas o simulado em andamento e o resultado na tela ficavam na memória do app. Agora cada simulado guarda a trilha dele (`SIM.trilha`); ao trocar, o da outra trilha fica guardado no aparelho com a chave dela, com o relógio parado, e volta quando o aluno abre aquela trilha. Entregar só grava na trilha do simulado; um simulado que termina de ser preparado depois da troca fica esperando na trilha dele.
 
