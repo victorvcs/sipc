@@ -1001,7 +1001,8 @@ function vistaEstudo(){
     <div class="sub">${escHtml(E.mat)}${C?` · uns ${(+C.tempo||15)+10} min (${+C.tempo||15} de leitura + 10 de questões)`:''} · conteúdo gerado pela IA${S.bancas[0]?' para a banca '+escHtml(S.bancas[0]):''}</div>
     ${partes}
     ${E.retomado ? `<div class="retomada">${ico('info')} Continuando de onde você parou: <b>${NOME_PARTE[E.parte]}</b>.</div>` : ''}
-    <div class="cab-acoes"><div class="foco" id="focoTopo" role="group" aria-label="Cronômetro de foco"></div>${C && window.botaoOuvir ? botaoOuvir() : ''}<button class="btn link parar" onclick="sair()">Parar aqui e continuar depois</button></div>`;
+    <button class="btn link parar parar-cel" onclick="sair()">Parar aqui e continuar depois</button>
+    <div class="cab-acoes" role="toolbar" aria-label="Foco, ouvir e reportar"><div class="foco" id="focoTopo" role="group" aria-label="Cronômetro de foco"></div>${C && window.botaoOuvir ? botaoOuvir() : ''}<button class="btn link parar" onclick="sair()">Parar aqui e continuar depois</button><button class="dock-rep" onclick="abrirReporte()" aria-label="Reportar um problema ou ideia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></button></div>`;
 
   if(!C && E.parte!=='questoes'){
     return `<div class="leitor">${cab}
@@ -2316,6 +2317,7 @@ function render(semAnimar){
   }
   app.innerHTML = html;
   document.body.dataset.tela = S.tela;
+  document.body.classList.toggle('em-estudo', S.tela === 'app' && S.vista === 'estudo');
   document.body.classList.toggle('com-menu', !!app.querySelector('.lateral'));
   if(S.tela === 'carregando' && !S._carregandoDesde) S._carregandoDesde = Date.now(); // o vigia conta desde a entrada na tela
   document.querySelector('.reportar').hidden = S.tela === 'carregando' && !S._avisouLento;
