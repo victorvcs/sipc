@@ -545,7 +545,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 
 **Testes.** 248 passando. Testado no localhost: começar na trilha A, trocar para B (nada aparece nem é gravado em B), voltar para A (simulado e resposta preservados) e entregar (histórico só em A).
 
-## v1.18.2 — Configurar o simulado
+## v1.18.2 — Configurar o simulado · publicada em 30/11/2026
 
 **O que faz.** Pedido do Victor (30/11/2026, print de uma trilha sem "Prova completa"): o aluno configura o simulado. "1. Sua prova": questões e duração da prova real, do edital (panorama) ou informadas/corrigidas pelo aluno (selo "Informado por você"; a do aluno vale mais). "2. Quantas questões": 10, 20, 30, a prova completa ou outro número (5 a 120). "3. Tempo": no ritmo da prova real; sem a duração, 3 min por questão. Configuração e prova guardadas na trilha (`S.E.simConfig`, `S.E.provaSim`).
 
