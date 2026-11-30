@@ -3,6 +3,10 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.18', data:'30/11/2026', itens:[
+    ['Mapa visual com cores e ícones', 'Cada ramo do mapa tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção. Toque em "Apresentar ramo a ramo" e o SIPC destaca um ramo de cada vez. Com "Apresentar com voz", a voz lê cada ramo.'],
+    ['Central de ajuda com prints', 'Cada assunto da Ajuda mostra a tela de verdade e, quando dá, o botão "Me guiar na tela". Há guias novos para o Panorama e as Trilhas.'],
+  ]},
   {versao:'1.16', data:'29/11/2026', itens:[
     ['Material de apoio', 'Tem provas anteriores, exercícios ou apostila do concurso? Depois de mandar o edital, ou em Editar trilha, anexe o material: o SIPC aprende como a banca pergunta e as suas questões ficam mais parecidas com as da prova. Os arquivos não são guardados.'],
   ]},
@@ -92,6 +96,7 @@ const AJUDA = [
   ['Ouvir o conteúdo', ['No tópico, toque em Ouvir. A barra mostra o que está sendo lido.', 'Mude a velocidade (de 0,75× a 2×), troque a voz e pule de seção pelos botões da barra.', 'Saiu no meio? Ao voltar, a leitura continua de onde parou, neste aparelho.', 'Nas questões, o gabarito só é lido depois de corrigir.', 'No computador, as vozes mais naturais são as do Microsoft Edge (Francisca e Thalita).']],
   ['Material de apoio', ['Depois de mandar o edital, a etapa Material de apoio (opcional) aceita até 5 arquivos: provas anteriores, exercícios ou apostila.', 'O SIPC descreve como a banca pergunta (enunciados, comandos, pegadinhas) e as questões da sua trilha seguem esse estilo. Nada do material é copiado.', 'Os arquivos são lidos no seu aparelho e não são guardados: fica só a descrição, na sua trilha.', 'Para trocar ou apagar, use Editar trilha › Material de apoio.']],
   ['Estudar um tópico', ['Cada tópico traz história, resumos, mapa mental, analogias, vídeos e flashcards.', 'Depois vêm as questões no estilo da sua banca, com a justificativa de cada alternativa.', 'Ao concluir, o tópico volta para revisão em 1, 7 e 30 dias.']],
+  ['Mapa visual', ['Na parte 2 do tópico, o mapa mostra o assunto inteiro numa olhada. Cada ramo tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção, tipos.', 'Toque num ramo para destacá-lo. Toque de novo para ver todos.', 'Toque em "Apresentar ramo a ramo" e o SIPC destaca um ramo de cada vez, no tempo de leitura. Use Pausar, Anterior e Próximo quando quiser.', 'Com "Apresentar com voz", a voz lê cada ramo e passa para o próximo quando termina. Ela usa a mesma voz e a mesma velocidade do Ouvir.', 'No celular, o mapa vira uma lista com as mesmas cores e ícones.']],
   ['Cronômetro de foco', ['Ao abrir um tópico, toque em "Iniciar foco", no topo, ao lado de Ouvir. Ele fica visível enquanto você rola a página. Nas outras telas, o cronômetro aparece no canto inferior esquerdo.', 'Vai fazer outra coisa? Toque em "Pausar". Se você sair da página, ele pausa sozinho.', 'Use "Continuar" para retomar e "Encerrar" ao terminar a sessão.', 'As horas aparecem no Painel, em Tempo de foco.']],
   ['Sua evolução', ['Em Hoje, o quadro Sua evolução compara o seu foco cronometrado com a meta do dia.', 'Estudar além da meta adianta o plano e soma em "Dias adiantados".', 'O extra conta até 1,5 vez a meta, com teto de 6 horas por dia. Depois disso o melhor é descansar.', 'A cada 50 minutos de foco, o SIPC sugere uma pausa.']],
   ['Treino de discursiva', ['Na aba Discursiva, informe a banca e o tema. Na FGV, há 6 temas de TI no Judiciário com a cola pronta.', 'Passo 1: leia a cola do tema.', 'Passo 2: treine só a estrutura, começando pelo C-D-A-R-F (Conceito, Desdobramento, Aplicação, Riscos e Fechamento).', 'Passo 3: escreva a redação no app, à mão na tela ou mande a foto do papel.', 'A correção mostra a nota por critério, o que corrigir, os erros de português e uma versão modelo. A nota é uma estimativa, não a da banca.', 'Tem o espelho da banca? Cole no campo próprio: a correção segue o que ele pede.']],
@@ -107,14 +112,42 @@ const AJUDA = [
 const CHAVE_VISTA = 'sipc::novidade-vista';
 // O que a versão atual permite fazer: alimenta o alerta e o topo da aba Novidades.
 const DESTAQUES = [
-  {titulo:'Editar a trilha', texto:'Mude a data da prova, as horas, os dias e as questões por tópico sem perder o que já estudou.', guia:'editar'},
-  {titulo:'Reportar em dois passos', texto:'Uma pergunta só, e o SIPC mostra o que falta. Se o envio falhar, o reporte fica guardado e vai depois.', guia:'reportar'},
-  {titulo:'Levar as datas para qualquer agenda', texto:'Cada data vai para o Google ou o Outlook, ou baixe o arquivo para a agenda do celular. Dois dias antes, o SIPC lembra de conferir a retificação.', img:'img/novidades/datas.jpg', alt:'Aba Datas com os botões Google e Outlook em cada data e o aviso para conferir a retificação', guia:'datas'},
-  {titulo:'Ver o detalhe já na primeira redação', texto:'A aba Discursiva mostra a nota por critério e o que corrigir desde a primeira correção.', img:'img/novidades/evolucao.jpg', alt:'Quadro Sua evolução com as notas por critério e a lista do que corrigir', guia:'evolucao'},
+  {titulo:'Mapa visual com cores e ícones', texto:'Cada ramo do mapa tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção. Toque em "Apresentar ramo a ramo" e o SIPC mostra um ramo de cada vez, com voz se você quiser.', img:'img/ajuda/mapa.jpg', alt:'Mapa visual de Atos administrativos com ramos coloridos e ícones', ajuda:'Mapa visual'},
+  {titulo:'Central de ajuda com prints', texto:'Cada assunto da Ajuda agora mostra a tela de verdade e, quando dá, o botão Me guiar, que leva você até o lugar certo.', img:'img/ajuda/hoje.jpg', alt:'Tela do plano de hoje', ajuda:'Plano de hoje'},
+  {titulo:'Panorama do concurso', texto:'Salário, vagas, carreira e o link da inscrição, cada dado com a origem e o trecho do edital.', guia:'panorama'},
+  {titulo:'Suas trilhas', texto:'A trilha aberta, os atalhos para o panorama e para editar, e as outras trilhas num lugar só.', guia:'trilhas'},
 ];
+// Print e guia de cada assunto da Central de ajuda. Os prints são refeitos com
+// dados fictícios por scripts/prints-ajuda.mjs antes de cada publicação.
+const AJUDA_VISUAL = {
+  'Como começar':                {img:'img/ajuda/hoje.jpg', alt:'Plano de hoje de uma trilha de exemplo', guia:'menu'},
+  'Encontrar cada seção':        {img:'img/ajuda/hoje.jpg', alt:'Menu lateral com as seções do SIPC', guia:'menu'},
+  'Domínio por matéria':         {img:'img/ajuda/painel.jpg', alt:'Painel com o domínio de cada matéria em quadrados', guia:'dominio'},
+  'Plano de hoje':               {img:'img/ajuda/hoje.jpg', alt:'Plano de hoje com revisões, tópicos novos e questões'},
+  'Panorama do concurso':        {img:'img/ajuda/panorama.jpg', alt:'Panorama de um concurso fictício com salário, vagas e carreira', guia:'panorama'},
+  'Ouvir o conteúdo':            {img:'img/ajuda/topico.jpg', alt:'Topo do tópico com o botão Ouvir e o cronômetro de foco'},
+  'Estudar um tópico':           {img:'img/ajuda/topico.jpg', alt:'Tópico aberto na parte Teoria, com as 4 partes no topo'},
+  'Mapa visual':                 {img:'img/ajuda/mapa.jpg', alt:'Mapa visual com ramos coloridos e ícones'},
+  'Cronômetro de foco':          {img:'img/ajuda/topico.jpg', alt:'Botão Iniciar foco no topo do tópico'},
+  'Treino de discursiva':        {img:'img/ajuda/discursiva.jpg', alt:'Aba Discursiva com a escolha da banca e do tema', guia:'evolucao'},
+  'Datas previstas no edital':   {img:'img/ajuda/datas.jpg', alt:'Aba Datas com as datas previstas no edital', guia:'datas'},
+  'Editar a trilha':             {img:'img/ajuda/trilhas.jpg', alt:'Aba Trilhas com o cartão da trilha aberta', guia:'editar'},
+  'Reportar um problema ou ideia': {guia:'reportar'},
+};
+function abrirAjuda(titulo){ S.ajudaAberta = titulo; irAba('ajuda'); setTimeout(() => { const d = [...document.querySelectorAll('.aj')].find(x => x.dataset.t === titulo); if(d){ d.open = true; d.scrollIntoView({block:'start', behavior:'smooth'}); } }, 80); }
 // Abre a tela de cada passo. Trocar de tipo de treino não apaga o que o aluno escreveu.
 const guiaDC = (tipo, passo, mao) => () => { S.aba = 'discursiva'; if(DC().tipo !== tipo) dcTipo(tipo); const d = DC(); if(passo) d.passo = passo; if(mao != null) d.mao = mao; render(true); };
 const GUIAS = {
+  panorama:{titulo:'Panorama do concurso', resumo:'Onde ver salário, vagas e carreira, e como conferir no edital.', passos:[
+    {abrir:() => irAba('concurso'), alvo:'.pan-cab', titulo:'O panorama do seu cargo', texto:'Aqui ficam os dados do concurso lidos no seu edital e no site do órgão. Fica no menu, em <b>Concurso</b>.'},
+    {alvo:'.pan-legenda', titulo:'De onde veio cada dado', texto:'Cada dado tem um selo: <b>edital</b>, <b>site oficial</b> ou <b>estimativa</b>. Em caso de dúvida, vale sempre o edital.'},
+    {alvo:'.pan-cta', titulo:'Monte o seu plano', texto:'Viu o panorama? Toque aqui para seguir para o plano de estudo.'},
+  ]},
+  trilhas:{titulo:'Suas trilhas', resumo:'Trilha aberta, outras trilhas e atalhos.', passos:[
+    {abrir:() => irAba('trilhas'), alvo:'.trilha-card', titulo:'A trilha aberta', texto:'O cartão mostra a prova, o cargo, quanto falta e onde você parou.'},
+    {alvo:'.tc-acoes', titulo:'Atalhos', texto:'Daqui você abre o panorama, edita a trilha ou troca o edital e o cargo.'},
+    {alvo:'.trilha-nova', titulo:'Outra prova?', texto:'Crie uma trilha nova para cada concurso. Cada uma guarda o seu edital e o seu progresso.'},
+  ]},
   editar:{titulo:'Editar a trilha', resumo:'Como mudar o ritmo, a data da prova e as questões.', passos:[
     {abrir:() => irAba('trilhas'), alvo:'.tc-acoes .btn.sec', titulo:'Editar trilha', texto:'Cada trilha tem o botão <b>Editar trilha</b>. Mude a data da prova, as horas por dia, os dias e as questões por tópico. O progresso continua.'},
   ]},
@@ -163,7 +196,7 @@ function abaNovidades(){
   return `<div class="ajuda">
     <section class="bloco"><h2 style="font-size:20px;margin-bottom:4px">O que você pode fazer agora</h2>
       <p class="dim" style="font-size:14px;margin:0 0 14px">Novidades da versão ${escHtml(NOVIDADES[0].versao)}.</p>
-      <div class="nov-destaques">${DESTAQUES.map(d=>`<article class="nov-destaque">${d.img ? `<img src="${d.img}" alt="${escHtml(d.alt)}" loading="lazy">` : ''}<div><h3>${escHtml(d.titulo)}</h3><p>${escHtml(d.texto)}</p><button class="btn sec" onclick="iniciarGuia('${d.guia}')">Me guiar</button></div></article>`).join('')}</div>
+      <div class="nov-destaques">${DESTAQUES.map(d=>`<article class="nov-destaque">${d.img ? `<img src="${d.img}" alt="${escHtml(d.alt)}" loading="lazy">` : ''}<div><h3>${escHtml(d.titulo)}</h3><p>${escHtml(d.texto)}</p>${d.guia ? `<button class="btn sec" onclick="iniciarGuia('${d.guia}')">Me guiar</button>` : `<button class="btn sec" onclick="abrirAjuda('${escHtml(d.ajuda)}')">Ver na Ajuda</button>`}</div></article>`).join('')}</div>
     </section>
     <section class="bloco"><h2 style="font-size:20px;margin-bottom:12px">Todas as versões</h2>
       ${NOVIDADES.map(n=>`<div class="nov"><div class="nov-cab"><b>Versão ${escHtml(n.versao)}</b><span class="dim">${escHtml(n.data)}</span></div>
@@ -178,7 +211,11 @@ function abaAjuda(){
       <ul class="ev-lista">${Object.entries(GUIAS).map(([id,g])=>`<li><span><b>${escHtml(g.titulo)}</b><br><span class="dim">${escHtml(g.resumo)}</span></span><button class="btn link" onclick="iniciarGuia('${id}')">Me guiar</button></li>`).join('')}</ul>
     </section>
     <section class="bloco"><h2 style="font-size:20px;margin-bottom:12px">Central de ajuda</h2>
-      ${AJUDA.map(([t,passos])=>`<details class="aj"><summary>${escHtml(t)}</summary><ol>${passos.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ol></details>`).join('')}
+      ${AJUDA.map(([t,passos])=>{ const v = AJUDA_VISUAL[t] || {};
+        return `<details class="aj" data-t="${escHtml(t)}" ${S.ajudaAberta===t?'open':''}><summary>${escHtml(t)}</summary><div class="aj-corpo">
+          ${v.img ? `<a class="aj-print" href="${v.img}" target="_blank" rel="noopener" aria-label="Ampliar o print: ${escHtml(v.alt)}"><img src="${v.img}" alt="${escHtml(v.alt)}" loading="lazy"></a>` : ''}
+          <div><ol>${passos.map(p=>`<li>${escHtml(p)}</li>`).join('')}</ol>${v.guia && GUIAS[v.guia] ? `<button class="btn sec aj-guia" onclick="iniciarGuia('${v.guia}')">Me guiar na tela</button>` : ''}</div></div></details>`; }).join('')}
+      <p class="dim" style="font-size:13px;margin:12px 0 0">Os prints usam uma trilha de exemplo, com dados fictícios.</p>
     </section>
   </div>`;
 }

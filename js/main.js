@@ -24,6 +24,7 @@ import * as panorama from './panorama.js';
 import * as panoramaRegras from './nucleo/panorama.js';
 import * as troca from './nucleo/troca.js';
 import * as apoio from './nucleo/apoio.js';
+import * as mapa from './nucleo/mapa.js';
 import * as metricasDev from './metricasdev.js';
 
 const { auth } = fb;
@@ -87,7 +88,7 @@ window.SIPC = {
   trilha: { ritmo, filaDeTopicos, planoDoDia, chaveTopico, MIN_TOPICO },
   prioridade: { classificar, quadrante, ordenar },
   reporte, metricasDev, fala,
-  panorama: { ...panorama, ...panoramaRegras }, troca, apoio,
+  panorama: { ...panorama, ...panoramaRegras }, troca, apoio, mapa,
 };
 
 addEventListener('sipc-erro-salvar', e => window.aoErroSalvar && window.aoErroSalvar(e.detail));

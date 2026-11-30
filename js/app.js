@@ -770,7 +770,7 @@ async function preaquecer(){
     if(!conteudoDe(E)) await carregarConteudo(E).catch(()=>{});
   }
 }
-function sair(){ guardarProgresso(); S.vista=null; S.estudo=null; S.quiz=null; window.scrollTo(0,0); render(); }
+function sair(){ pararApresentacao(); guardarProgresso(); S.vista=null; S.estudo=null; S.quiz=null; window.scrollTo(0,0); render(); }
 
 /* ------------------------- estudo -------------------------
    Cada tópico segue a estrutura de estudo do Victor, em nove seções:
@@ -826,7 +826,7 @@ async function carregarConteudo(E){
 }
 const conteudoDe = E => CONTEUDO[chaveConteudo(E)];
 function tentarConteudoDeNovo(){ delete CONTEUDO[chaveConteudo(S.estudo)]; carregarConteudo(S.estudo); render(true); }
-function irParte(p){
+function irParte(p){ pararApresentacao();
   S.estudo.feitas[S.estudo.parte] = true;
   S.estudo.parte = p;
   if(p==='questoes' && !S.estudo.questoes) gerarQuestoesTopico();
@@ -915,20 +915,22 @@ function mapaRadial(mapa, foco){
       const bloco = Math.max(40, med.reduce((a,x)=>a+x.h+GAP,0)-GAP);
       const by = y + bloco/2, bx = cx + dir*210;
       const apagado = foco!==null && foco!==undefined && foco!==k ? ' apagado' : '';
+      const destaque = foco===k ? ' destaque' : '';
+      const cor = SIPC.mapa.corDoRamo(k), icone = SIPC.mapa.iconeDoRamo(rot);
       const dB = (ordem++)*0.14;
-      linhas += `<path class="m-lig${apagado}" pathLength="1" style="animation-delay:${dB}s" d="M${cx+dir*60},${cy} C${cx+dir*130},${cy} ${cx+dir*120},${by} ${bx-dir*55},${by}"/>`;
+      linhas += `<path class="m-lig${apagado}" pathLength="1" style="animation-delay:${dB}s;stroke:${cor}" d="M${cx+dir*60},${cy} C${cx+dir*130},${cy} ${cx+dir*120},${by} ${bx-dir*55},${by}"/>`;
       let fy = y;
       med.forEach(({ls, h}, j) => {
         const w = larg(ls), x0 = dir>0 ? cx+dir*320 : cx+dir*320 - w, my = fy + h/2;
         const dF = 0.45 + dB + j*0.07;
-        linhas += `<path class="m-lig m-fina${apagado}" pathLength="1" style="animation-delay:${dF-.12}s" d="M${bx+dir*55},${by} C${bx+dir*85},${by} ${bx+dir*80},${my} ${dir>0?x0:x0+w},${my}"/>`;
-        nos += `<g class="m-folha${apagado}" style="animation-delay:${dF}s"><rect x="${x0}" y="${fy}" width="${w}" height="${h}" rx="${Math.min(15,h/2)}"/>${ls.map((l,i)=>`<text x="${x0+w/2}" y="${fy+7+LH*(i+1)-4}" text-anchor="middle">${escHtml(l)}</text>`).join('')}</g>`;
+        linhas += `<path class="m-lig m-fina${apagado}" pathLength="1" style="animation-delay:${dF-.12}s;stroke:${cor}" d="M${bx+dir*55},${by} C${bx+dir*85},${by} ${bx+dir*80},${my} ${dir>0?x0:x0+w},${my}"/>`;
+        nos += `<g class="m-folha${apagado}${destaque}" style="animation-delay:${dF}s;--c:${cor}"><rect x="${x0}" y="${fy}" width="${w}" height="${h}" rx="${Math.min(15,h/2)}"/><rect class="m-faixa" x="${dir>0?x0:x0+w-4}" y="${fy+6}" width="4" height="${h-12}" rx="2"/>${ls.map((l,i)=>`<text x="${x0+w/2}" y="${fy+7+LH*(i+1)-4}" text-anchor="middle">${escHtml(l)}</text>`).join('')}</g>`;
         fy += h + GAP;
       });
-      const wb = Math.min(230, String(rot).length*8 + 34);
-      nos += `<g class="m-ramo${apagado}" style="animation-delay:${dB+.22}s" role="button" tabindex="0" onclick="focarRamo(${k})"
+      const wb = Math.min(250, String(rot).length*8 + 58);
+      nos += `<g class="m-ramo${apagado}${destaque}" style="animation-delay:${dB+.22}s;--c:${cor}" role="button" tabindex="0" onclick="focarRamo(${k})"
         onkeydown="if(event.key==='Enter')focarRamo(${k})" aria-label="Destacar ${escHtml(rot)}">
-        <rect x="${bx-wb/2}" y="${by-19}" width="${wb}" height="38" rx="19"/><text x="${bx}" y="${by+5}" text-anchor="middle">${escHtml(rot)}</text></g>`;
+        <rect x="${bx-wb/2}" y="${by-19}" width="${wb}" height="38" rx="19"/>${SIPC.mapa.svgIcone(icone, bx-wb/2+12, by-9, 18)}<text x="${bx+12}" y="${by+5}" text-anchor="middle">${escHtml(rot)}</text></g>`;
       y += bloco + GAPR;
     });
   });
@@ -936,11 +938,56 @@ function mapaRadial(mapa, foco){
   nos += `<g class="m-centro"><rect x="${cx-wc/2}" y="${cy-hc/2}" width="${wc}" height="${hc}" rx="18"/>${cl.map((l,i)=>`<text x="${cx}" y="${cy-hc/2+13+20*(i+1)-5}" text-anchor="middle">${escHtml(l)}</text>`).join('')}</g>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="mapa-radial" role="img" aria-label="Mapa visual de ${escHtml(centro)}">${linhas}${nos}</svg>`;
 }
-function focarRamo(k){ S.estudo.focoMapa = S.estudo.focoMapa===k ? null : k; render(true); }
-function mapaArvoreAnimada(no, nivel=0, cont={i:0}){
+function focarRamo(k){ pararApresentacao(); S.estudo.focoMapa = S.estudo.focoMapa===k ? null : k; render(true); }
+function mapaArvoreAnimada(no, nivel=0, cont={i:0, r:0}, cor=''){
   const [rot, filhos] = Array.isArray(no) ? no : [no, null];
   const atraso = (cont.i++)*0.06;
-  return `<li style="animation-delay:${atraso}s" class="n${nivel}"><span>${escHtml(rot)}</span>${Array.isArray(filhos) && filhos.length ? `<ul>${filhos.map(f=>mapaArvoreAnimada(f, nivel+1, cont)).join('')}</ul>` : ''}</li>`;
+  let marca = '';
+  if(nivel===1){ const k = cont.r++; cor = SIPC.mapa.corDoRamo(k); const foco = S.estudo && S.estudo.focoMapa;
+    marca = (foco!==null && foco!==undefined && foco!==k) ? ' apagado' : ''; }
+  const ico = nivel===1 ? `<svg viewBox="0 0 24 24" class="m-ico-l" aria-hidden="true">${SIPC.mapa.svgIcone(SIPC.mapa.iconeDoRamo(rot), 0, 0, 24, '')}</svg>` : '';
+  return `<li style="animation-delay:${atraso}s${cor?';--c:'+cor:''}" class="n${nivel}${marca}"><span>${ico}${escHtml(rot)}</span>${Array.isArray(filhos) && filhos.length ? `<ul>${filhos.map(f=>mapaArvoreAnimada(f, nivel+1, cont, cor)).join('')}</ul>` : ''}</li>`;
+}
+/* ---------- apresentar ramo a ramo (v1.18) ----------
+   Destaca um ramo de cada vez, com o tempo de leitura de cada um; com a voz
+   ligada, lê o ramo e as folhas e passa para o próximo quando termina. */
+let APRES = null; // {i, roteiro, voz, pausado, timer, token}
+function apresentarMapa(voz){
+  const E = S.estudo, C = (conteudoDe(E)||{}).C; if(!C || !C.mapa) return;
+  pararApresentacao();
+  APRES = { i: 0, roteiro: SIPC.mapa.roteiroDoMapa(C.mapa), voz: !!voz && typeof ouvirSuportado==='function' && ouvirSuportado(), pausado: false, token: 0 };
+  if(window.pararOuvir) try{ pararOuvir(); }catch(e){}
+  ev('mapa-apresentar', voz ? 'com voz' : 'sem voz');
+  passoApresentacao();
+}
+function passoApresentacao(){
+  if(!APRES || !S.estudo) return;
+  const R = APRES.roteiro[APRES.i];
+  if(!R){ pararApresentacao(); S.estudo.focoMapa = null; render(true); return; }
+  S.estudo.focoMapa = R.k; render(true);
+  const tk = ++APRES.token, seguir = () => { if(APRES && APRES.token===tk && !APRES.pausado){ APRES.i++; passoApresentacao(); } };
+  if(APRES.voz){
+    try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(R.fala); const pref = ouvirPref(); const v = vozDoTopico(pref);
+      if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'pt-BR'; u.rate = pref.vel || 1;
+      u.onend = () => setTimeout(seguir, 500); u.onerror = () => { APRES.timer = setTimeout(seguir, R.ms); }; speechSynthesis.speak(u); }
+    catch(e){ APRES.timer = setTimeout(seguir, R.ms); }
+  } else APRES.timer = setTimeout(seguir, R.ms);
+}
+function pausarApresentacao(){
+  if(!APRES) return;
+  APRES.pausado = !APRES.pausado; clearTimeout(APRES.timer); APRES.token++;
+  if(APRES.voz) try{ speechSynthesis.cancel(); }catch(e){}
+  if(!APRES.pausado) passoApresentacao(); else render(true);
+}
+function pularApresentacao(d){ if(!APRES) return; clearTimeout(APRES.timer); APRES.token++; if(APRES.voz) try{ speechSynthesis.cancel(); }catch(e){}
+  APRES.i = Math.max(0, Math.min(APRES.roteiro.length, APRES.i + d)); APRES.pausado = false; passoApresentacao(); }
+function pararApresentacao(){ if(!APRES) return; clearTimeout(APRES.timer); APRES.token++; if(APRES.voz) try{ speechSynthesis.cancel(); }catch(e){} APRES = null; }
+function barraApresentacao(){
+  if(!APRES) return `<div class="m-apres-ini"><button class="btn sec" onclick="apresentarMapa(false)">${ico('play')} Apresentar ramo a ramo</button>${typeof ouvirSuportado==='function' && ouvirSuportado() ? `<button class="btn link" onclick="apresentarMapa(true)">Apresentar com voz</button>` : ''}</div>`;
+  const n = APRES.roteiro.length, R = APRES.roteiro[Math.min(APRES.i, n-1)];
+  return `<div class="m-apres" role="group" aria-label="Apresentação do mapa"><div class="m-apres-txt" aria-live="polite"><b style="color:${R.cor}">${escHtml(R.rotulo)}</b><span class="dim num">Ramo ${Math.min(APRES.i+1,n)} de ${n}${APRES.voz?' · com voz':''}</span></div>
+    <span class="m-apres-barra"><i style="width:${(Math.min(APRES.i+1,n)/n*100).toFixed(0)}%;background:${R.cor}"></i></span>
+    <div class="m-apres-bts"><button class="btn link" onclick="pularApresentacao(-1)" ${APRES.i===0?'disabled':''}>Anterior</button><button class="btn sec" onclick="pausarApresentacao()">${APRES.pausado?'Continuar':'Pausar'}</button><button class="btn link" onclick="pularApresentacao(1)">Próximo</button><button class="btn link" onclick="pararApresentacao();S.estudo.focoMapa=null;render(true)">Encerrar</button></div></div>`;
 }
 // Carregamento da IA: etapas que avançam, barra estimada e segundos. Um relógio
 // atualiza só esse bloco (sem render da tela inteira, que tiraria o foco).
@@ -1034,9 +1081,10 @@ function vistaEstudo(){
   }
   if(E.parte==='mapa'){
     const foco = E.focoMapa;
-    corpo = secao('Mapa visual — cola rápida', `<p class="dim" style="font-size:14px">O tópico inteiro numa olhada. Toque num ramo para destacá-lo e tente explicar cada um em voz alta antes de seguir.</p>
+    corpo = secao('Mapa visual — cola rápida', `<p class="dim" style="font-size:14px">O tópico inteiro numa olhada. Cada cor é um ramo, e o ícone diz o papel dele: conceito, regra, prazo, exceção. Toque num ramo para destacá-lo, ou deixe o SIPC apresentar um de cada vez.</p>
+      ${barraApresentacao()}
       <div class="mapa-anim ${foco!==null&&foco!==undefined?'estatico':''}">${mapaRadial(C.mapa, foco)}<ul class="mapa-lista">${mapaArvoreAnimada(C.mapa)}</ul></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" onclick="repetirMapa()">Ver a animação de novo</button>${foco!==null&&foco!==undefined?'<button class="btn link" onclick="focarRamo(S.estudo.focoMapa)">Mostrar todos os ramos</button>':''}</div>`)
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" onclick="repetirMapa()">Ver a animação de novo</button>${foco!==null&&foco!==undefined&&!APRES?'<button class="btn link" onclick="focarRamo(S.estudo.focoMapa)">Mostrar todos os ramos</button>':''}</div>`)
       + `<div class="fim-estudo"><button class="btn" onclick="irParte('questoes')">Fazer as questões</button><button class="btn sec" onclick="irParte('teoria')">Voltar à teoria</button></div>`;
   }
   if(E.parte==='questoes') corpo = parteQuestoes(E);
@@ -1057,7 +1105,7 @@ function vistaEstudo(){
   return `<div class="leitor">${cab}${corpo}</div>`;
 }
 function virar(k){ S.estudo.flip[k] = !S.estudo.flip[k]; render(true); }
-function repetirMapa(){ S.estudo.focoMapa=null; const m = document.querySelector('.mapa-anim'); if(!m) return; m.classList.remove('repetir'); void m.offsetWidth; m.classList.add('repetir'); }
+function repetirMapa(){ pararApresentacao(); S.estudo.focoMapa=null; const m = document.querySelector('.mapa-anim'); if(!m) return; m.classList.remove('repetir'); void m.offsetWidth; m.classList.add('repetir'); }
 function lerDepois(){ S.estudo.feitas.teoria = true; S.estudo.parte = 'questoes'; sair(); }
 function escadaHTML(atual){ return `<div class="escada" aria-label="Revisões em 24 horas, 7 dias e 30 dias">${ETAPAS.map((e,i)=>`<span class="${i===atual?'on':i<atual?'feita':''}">${e.curto}</span>`).join('')}</div>`; }
 

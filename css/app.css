@@ -340,6 +340,29 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;}
 .mapa-lista .n2 > span{background:var(--surface);border:1px solid var(--line-strong);}
 @media (max-width:700px){ .mapa-radial{display:none;} .mapa-lista{display:block;} }
 @media (prefers-reduced-motion:reduce){ .m-lig{stroke-dashoffset:0;} .m-ramo,.m-folha{opacity:1;} }
+/* v1.18: cor e ícone por ramo, destaque e apresentação ramo a ramo */
+.m-ramo rect{fill:var(--c,var(--accent));} .m-ramo:hover rect,.m-ramo:focus-visible rect{fill:var(--c,var(--accent-deep));filter:brightness(.88);}
+.m-ico path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:desenha .9s var(--ease) forwards;animation-delay:inherit;}
+.m-ramo .m-ico path{animation-delay:.5s;}
+.estatico .m-ico path{animation:none;stroke-dashoffset:0;}
+.m-faixa{fill:var(--c,var(--accent));stroke:none !important;}
+.m-folha.destaque rect:first-child{stroke:var(--c);stroke-width:2;}
+.m-ramo.destaque{animation:pulso 1.6s var(--ease) infinite;}
+@keyframes pulso{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+.m-ramo,.m-folha,.m-lig{transition:opacity .45s var(--ease);}
+.mapa-lista .n1 > span{background:var(--c,var(--accent));display:inline-flex;align-items:center;gap:6px;}
+.mapa-lista .n2 > span{border-left:4px solid var(--c,var(--line-strong));}
+.mapa-lista li.apagado{opacity:.25;}
+.m-ico-l{width:16px;height:16px;flex:none;} .m-ico-l path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.m-apres-ini{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;}
+.m-apres{display:grid;gap:8px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);position:sticky;top:64px;z-index:3;}
+@media (max-width:700px){ .m-apres{top:8px;} }
+.m-apres-txt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;}
+.m-apres-barra{display:block;height:4px;border-radius:4px;background:var(--line);overflow:hidden;}
+.m-apres-barra i{display:block;height:100%;transition:width .5s var(--ease);}
+.m-apres-bts{display:flex;gap:6px;flex-wrap:wrap;}
+.m-apres-bts .btn{padding:8px 14px;font-size:14px;}
+@media (prefers-reduced-motion:reduce){ .m-ico path{stroke-dashoffset:0;animation:none;} .m-ramo.destaque{animation:none;} }
 
 /* continuar de onde parou */
 .item.meio .marca-check{border-color:var(--accent);background:linear-gradient(90deg, var(--accent) 50%, var(--surface) 50%);}
@@ -862,6 +885,12 @@ button.v-thumb img{display:block;width:120px;aspect-ratio:16/9;object-fit:cover;
 .nov li,.aj li{margin-bottom:4px;}
 .aj{border-top:1px solid var(--line);padding:10px 0;}
 .aj:first-of-type{border-top:none;}
+.aj-corpo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px;}
+.aj-corpo:not(:has(.aj-print)){grid-template-columns:minmax(0,1fr);}
+.aj-print img{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);}
+.aj-print:hover img{border-color:var(--accent);}
+.aj-guia{margin-top:10px;}
+@media (max-width:700px){.aj-corpo{grid-template-columns:minmax(0,1fr);}}
 .aj summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px;}
 
 /* discursiva e raciocínio lógico */
