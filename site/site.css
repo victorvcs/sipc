@@ -239,3 +239,8 @@ fieldset.campo{border:0;margin:0;padding:0}
 .banda{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
 .banda h2{font-size:clamp(26px,3vw,34px);line-height:1.15;margin-bottom:8px}
 @media (max-width:760px){.banda{grid-template-columns:1fr;padding:28px}}
+
+/* Parte para criadores de conteúdo dentro da página principal */
+.zona-criadores{border-top:1px solid var(--line);background:linear-gradient(180deg,#e9f2fe 0,var(--bg) 520px)}
+.hero .h-grande{font-size:clamp(36px,5.4vw,60px);line-height:1.04;margin:0 0 20px;max-width:16ch}
+.hero .h-grande em{font-style:normal;color:var(--accent)}

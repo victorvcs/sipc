@@ -1,7 +1,7 @@
 # Site (páginas de venda)
 
-- `index.html`: página de venda para alunos.
-- `creators.html`: página para professores, aprovados, creators e cursinhos, com formulário de contato.
+- `index.html`: página única. Primeiro a parte para alunos; depois a parte para criadores de conteúdo (`#criadores`), com o formulário de contato. O menu "Para criadores de conteúdo" e o botão "Criadores" no celular levam até ela.
+- `creators.html`: só um atalho para `./#criadores`, para os links antigos continuarem valendo.
 - `site.css`: estilos das duas páginas (mesmos tokens do `css/app.css`).
 - `telas/`: prints do app (concurso fictício, de 01/11/2026). Refazer com `?demo=panorama` para mostrar panorama e Ouvir.
 
