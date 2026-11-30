@@ -1189,3 +1189,48 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .apoio-transp ul{margin:6px 0 0;padding-left:18px;color:var(--text-dim);}
 .apoio-perfil{background:var(--seal-soft);border-radius:12px;padding:10px 12px;font-size:14px;}
 .apoio-perfil p{margin:6px 0 0;}
+
+/* simulado (v1.18) */
+.simulado .bloco h2{font-size:20px;margin-bottom:6px;}
+.sim-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px;}
+.sim-chips label{position:relative;}
+.sim-chips input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+.sim-chips span{display:inline-block;padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);font-weight:600;font-size:14px;}
+.sim-chips input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff;}
+.sim-chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px;}
+.sim-resumo{font-size:15px;margin:0 0 8px;}
+.sim-regras{font-size:13px;margin:0 0 14px;padding-left:18px;}
+.ok-txt{color:var(--seal);}
+.selo-aluno{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);margin-right:4px;}
+.sim-corte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;}
+.sim-corte-fonte{grid-column:1/-1;}
+.sim-corte input{width:100%;}
+@media (max-width:600px){.sim-corte{grid-template-columns:1fr 1fr;}}
+.sim-evo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:end;}
+.sim-barras{display:flex;align-items:flex-end;gap:10px;height:130px;max-width:460px;border-bottom:1px solid var(--line);}
+.sim-barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative;}
+.sim-barra i{display:block;width:100%;max-width:34px;background:var(--accent);border-radius:6px 6px 0 0;}
+.sim-barra span{order:-1;margin-bottom:4px;font-size:11px;color:var(--text-dim);}
+.sim-evo-num{margin:0;display:grid;gap:8px;}
+.sim-evo-num dt{font-size:13px;color:var(--text-dim);} .sim-evo-num dd{margin:0;font-size:20px;font-weight:700;}
+@media (max-width:600px){.sim-evo{grid-template-columns:1fr;}}
+.sim-topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;}
+.sim-relogio{padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);font-size:14px;}
+.sim-relogio b{font-size:17px;margin-left:4px;}
+.sim-relogio.pouco{border-color:var(--danger);color:var(--danger);background:var(--danger-soft);}
+.sim-grade{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;}
+.sim-grade button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font:600 13px 'JetBrains Mono',monospace;cursor:pointer;}
+.sim-grade button.resp{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep);}
+.sim-grade button.atual{outline:2px solid var(--accent);outline-offset:1px;}
+.sim-pausa{text-align:center;padding:40px 20px;}
+.sim-nota b.num{font-size:56px;display:block;line-height:1;margin:6px 0;}
+.sim-nota span{display:block;}
+.sim-corte-res{margin:14px auto 0;max-width:560px;padding:12px 14px;border-radius:var(--radius-sm);text-align:left;font-size:14px;}
+.sim-corte-res.acima{background:var(--seal-soft);} .sim-corte-res.abaixo{background:var(--warn-soft);}
+.sim-corte-res .dim{display:block;margin-top:4px;font-size:13px;}
+.sim-mats{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.sim-mats li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center;font-size:14px;}
+.sim-mbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;}
+.sim-mbar i{display:block;height:100%;background:var(--seal);border-radius:8px;} .sim-mbar i.fraco{background:var(--warn);}
+.sim-alts{list-style:none;padding:0;margin:8px 0;font-size:14px;display:grid;gap:4px;}
+.sim-alts li{padding:6px 10px;border-radius:8px;} .sim-alts li.certa{background:var(--seal-soft);} .sim-alts li.errada{background:var(--danger-soft);}

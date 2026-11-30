@@ -3,6 +3,10 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.18', data:'30/11/2026', itens:[
+    ['Simulado', 'Nova aba Simulado: escolha 10, 20 ou 30 questões, ou a prova completa do edital. As questões cobrem o edital todo, pelo peso de cada matéria, e o tempo corre como na prova. No fim, você vê a nota, o acerto por matéria, o gabarito comentado dos erros e a sua evolução. Os tópicos que você errou voltam para revisão.'],
+    ['Nota de corte com fonte', 'Sabe a nota de corte de um concurso anterior? Informe com a fonte, e cada resultado mostra a distância até ela. O SIPC não calcula "chance de aprovação": sem as notas reais dos candidatos, seria um número inventado.'],
+  ]},
   {versao:'1.17', data:'30/11/2026', itens:[
     ['Mapa visual com cores e ícones', 'Cada ramo do mapa tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção. Toque em "Apresentar ramo a ramo" e o SIPC destaca um ramo de cada vez. Com "Apresentar com voz", a voz lê cada ramo.'],
     ['Central de ajuda com prints', 'Cada assunto da Ajuda mostra a tela de verdade e, quando dá, o botão "Me guiar na tela". Há guias novos para o Panorama e as Trilhas.'],
@@ -97,6 +101,7 @@ const AJUDA = [
   ['Material de apoio', ['Depois de mandar o edital, a etapa Material de apoio (opcional) aceita até 5 arquivos: provas anteriores, exercícios ou apostila.', 'O SIPC descreve como a banca pergunta (enunciados, comandos, pegadinhas) e as questões da sua trilha seguem esse estilo. Nada do material é copiado.', 'Os arquivos são lidos no seu aparelho e não são guardados: fica só a descrição, na sua trilha.', 'Para trocar ou apagar, use Editar trilha › Material de apoio.']],
   ['Estudar um tópico', ['Cada tópico traz história, resumos, mapa mental, analogias, vídeos e flashcards.', 'Depois vêm as questões no estilo da sua banca, com a justificativa de cada alternativa.', 'Ao concluir, o tópico volta para revisão em 1, 7 e 30 dias.']],
   ['Mapa visual', ['Na parte 2 do tópico, o mapa mostra o assunto inteiro numa olhada. Cada ramo tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção, tipos.', 'Toque num ramo para destacá-lo. Toque de novo para ver todos.', 'Toque em "Apresentar ramo a ramo" e o SIPC destaca um ramo de cada vez, no tempo de leitura. Use Pausar, Anterior e Próximo quando quiser.', 'Com "Apresentar com voz", a voz lê cada ramo e passa para o próximo quando termina. Ela usa a mesma voz e a mesma velocidade do Ouvir.', 'No celular, o mapa vira uma lista com as mesmas cores e ícones.']],
+  ['Simulado', ['No menu, em Simulado, escolha o tamanho: 10, 20 ou 30 questões, ou a prova completa do edital.', 'As questões são inéditas e cobrem o edital todo, com cada matéria na proporção do peso. Tópico que você ainda não estudou também cai.', 'O tempo é proporcional ao da prova. Dá para pausar uma vez. Quando o tempo acaba, o simulado é entregue sozinho.', 'Responda na ordem que quiser: os números embaixo levam a cada questão. Em branco conta como erro.', 'No resultado: nota, acerto por matéria, tempo por questão e o gabarito comentado dos erros. Os tópicos que você errou entram em Precisa de atenção, e os já estudados voltam para revisão amanhã.', 'Na aba Simulado ficam a sua evolução e, se você informar, a nota de corte de um concurso anterior, sempre com a fonte.']],
   ['Cronômetro de foco', ['Ao abrir um tópico, toque em "Iniciar foco", no topo, ao lado de Ouvir. Ele fica visível enquanto você rola a página. Nas outras telas, o cronômetro aparece no canto inferior esquerdo.', 'Vai fazer outra coisa? Toque em "Pausar". Se você sair da página, ele pausa sozinho.', 'Use "Continuar" para retomar e "Encerrar" ao terminar a sessão.', 'As horas aparecem no Painel, em Tempo de foco.']],
   ['Sua evolução', ['Em Hoje, o quadro Sua evolução compara o seu foco cronometrado com a meta do dia.', 'Estudar além da meta adianta o plano e soma em "Dias adiantados".', 'O extra conta até 1,5 vez a meta, com teto de 6 horas por dia. Depois disso o melhor é descansar.', 'A cada 50 minutos de foco, o SIPC sugere uma pausa.']],
   ['Treino de discursiva', ['Na aba Discursiva, informe a banca e o tema. Na FGV, há 6 temas de TI no Judiciário com a cola pronta.', 'Passo 1: leia a cola do tema.', 'Passo 2: treine só a estrutura, começando pelo C-D-A-R-F (Conceito, Desdobramento, Aplicação, Riscos e Fechamento).', 'Passo 3: escreva a redação no app, à mão na tela ou mande a foto do papel.', 'A correção mostra a nota por critério, o que corrigir, os erros de português e uma versão modelo. A nota é uma estimativa, não a da banca.', 'Tem o espelho da banca? Cole no campo próprio: a correção segue o que ele pede.']],
@@ -112,6 +117,7 @@ const AJUDA = [
 const CHAVE_VISTA = 'sipc::novidade-vista';
 // O que a versão atual permite fazer: alimenta o alerta e o topo da aba Novidades.
 const DESTAQUES = [
+  {titulo:'Simulado', texto:'Escolha o tamanho, faça no tempo da prova e veja a nota por matéria, o gabarito comentado e a sua evolução. Os erros voltam para revisão.', img:'img/ajuda/simulado.jpg', alt:'Aba Simulado', guia:'simulado'},
   {titulo:'Mapa visual com cores e ícones', texto:'Cada ramo do mapa tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção. Toque em "Apresentar ramo a ramo" e o SIPC mostra um ramo de cada vez, com voz se você quiser.', img:'img/ajuda/mapa.jpg', alt:'Mapa visual de Atos administrativos com ramos coloridos e ícones', ajuda:'Mapa visual'},
   {titulo:'Central de ajuda com prints', texto:'Cada assunto da Ajuda agora mostra a tela de verdade e, quando dá, o botão Me guiar, que leva você até o lugar certo.', img:'img/ajuda/hoje.jpg', alt:'Tela do plano de hoje', ajuda:'Plano de hoje'},
   {titulo:'Panorama do concurso', texto:'Salário, vagas, carreira e o link da inscrição, cada dado com a origem e o trecho do edital.', guia:'panorama'},
@@ -127,6 +133,7 @@ const AJUDA_VISUAL = {
   'Panorama do concurso':        {img:'img/ajuda/panorama.jpg', alt:'Panorama de um concurso fictício com salário, vagas e carreira', guia:'panorama'},
   'Ouvir o conteúdo':            {img:'img/ajuda/topico.jpg', alt:'Topo do tópico com o botão Ouvir e o cronômetro de foco'},
   'Estudar um tópico':           {img:'img/ajuda/topico.jpg', alt:'Tópico aberto na parte Teoria, com as 4 partes no topo'},
+  'Simulado':                    {img:'img/ajuda/simulado.jpg', alt:'Aba Simulado com a escolha do tamanho e a evolução', guia:'simulado'},
   'Mapa visual':                 {img:'img/ajuda/mapa.jpg', alt:'Mapa visual com ramos coloridos e ícones'},
   'Cronômetro de foco':          {img:'img/ajuda/topico.jpg', alt:'Botão Iniciar foco no topo do tópico'},
   'Treino de discursiva':        {img:'img/ajuda/discursiva.jpg', alt:'Aba Discursiva com a escolha da banca e do tema', guia:'evolucao'},
@@ -138,6 +145,11 @@ function abrirAjuda(titulo){ S.ajudaAberta = titulo; irAba('ajuda'); setTimeout(
 // Abre a tela de cada passo. Trocar de tipo de treino não apaga o que o aluno escreveu.
 const guiaDC = (tipo, passo, mao) => () => { S.aba = 'discursiva'; if(DC().tipo !== tipo) dcTipo(tipo); const d = DC(); if(passo) d.passo = passo; if(mao != null) d.mao = mao; render(true); };
 const GUIAS = {
+  simulado:{titulo:'Simulado', resumo:'Como montar, fazer e ler o resultado.', passos:[
+    {abrir:() => irAba('simulado'), alvo:'.sim-chips', titulo:'Escolha o tamanho', texto:'10, 20 ou 30 questões, ou a prova completa do edital. O tempo é calculado pelo ritmo da prova.'},
+    {alvo:'.simulado .bloco .btn', titulo:'Comece quando estiver pronto', texto:'O SIPC prepara as questões do edital todo, pelo peso das matérias. Depois o relógio começa a correr. Dá para pausar uma vez.'},
+    {titulo:'No resultado', texto:'Nota, acerto por matéria e o gabarito comentado dos erros. Os tópicos errados voltam para revisão, e a evolução aparece nesta aba.'},
+  ]},
   panorama:{titulo:'Panorama do concurso', resumo:'Onde ver salário, vagas e carreira, e como conferir no edital.', passos:[
     {abrir:() => irAba('concurso'), alvo:'.pan-cab', titulo:'O panorama do seu cargo', texto:'Aqui ficam os dados do concurso lidos no seu edital e no site do órgão. Fica no menu, em <b>Concurso</b>.'},
     {alvo:'.pan-legenda', titulo:'De onde veio cada dado', texto:'Cada dado tem um selo: <b>edital</b>, <b>site oficial</b> ou <b>estimativa</b>. Em caso de dúvida, vale sempre o edital.'},

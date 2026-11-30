@@ -1,0 +1,255 @@
+/* ------------------------- simulado (v1.18) -------------------------
+   Aba Simulado: o aluno escolhe o tamanho, o SIPC monta as questões do edital
+   todo pelo peso das matérias, cronometra no ritmo da prova e corrige no fim.
+   Os erros entram no registro de acertos (Precisa de atenção) e adiantam a
+   revisão dos tópicos já estudados. Regras: js/nucleo/simulado.js.
+   Só números ficam na trilha (S.E.simulados); a prova em andamento fica neste
+   aparelho (localStorage) para não se perder se a página recarregar.
+   Script comum, carregado depois do app.js. */
+let SIM = null; // {status:'gerando'|'fazendo'|'pausado'|'resultado'|'erro', ...}
+let SIM_RELOGIO = null;
+const SIM_LOCAL = () => 'sipc::simulado::' + (S.trilhaAtual || 'sem');
+const simGuardar = () => { try{ if(SIM && SIM.status !== 'gerando') localStorage.setItem(SIM_LOCAL(), JSON.stringify(SIM)); else localStorage.removeItem(SIM_LOCAL()); }catch(e){} };
+const simApagarLocal = () => { try{ localStorage.removeItem(SIM_LOCAL()); }catch(e){} };
+function simRecuperar(){
+  if(SIM) return;
+  try{ const s = JSON.parse(localStorage.getItem(SIM_LOCAL())); if(s && (s.status === 'fazendo' || s.status === 'pausado')) SIM = s; }catch(e){}
+}
+
+// Questões e tempo da prova real, do panorama (lido do edital).
+function provaReal(){
+  const P = S.panorama && S.panorama.edital;
+  const it = P && (P.itens || []).find(i => i.campo === 'prova');
+  return SIPC.simulado.provaDoEdital(it ? (it.valor + ' ' + (it.detalhe || '') + ' ' + (it.trecho || '')) : '');
+}
+const minTxt = m => m >= 60 ? Math.floor(m/60) + 'h' + (m%60 ? String(m%60).padStart(2,'0') : '') : m + ' min';
+const relogioTxt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+
+/* ---------- aba Simulado ---------- */
+function abaSimulado(){
+  simRecuperar();
+  const pr = provaReal(), hist = S.E.simulados || [], evo = SIPC.simulado.evolucao(hist);
+  const tam = S.simTam || 20;
+  const opcoes = [...SIPC.simulado.TAMANHOS.map(n => [n, n + ' questões']), ...(pr.questoes ? [[pr.questoes, 'Prova completa (' + pr.questoes + ')']] : [])];
+  const emAndamento = SIM && (SIM.status === 'fazendo' || SIM.status === 'pausado');
+  const semTopicos = !(S.materias || []).some(m => (m.topicos || []).length);
+  return `<div class="simulado">
+    ${emAndamento ? `<div class="nota" role="status">${ico('info')}<div><b>Você tem um simulado em andamento</b> (${SIM.questoes.length} questões, ${SIM.resp.filter(r => r !== null).length} respondidas). <button class="btn" onclick="S.vista='simulado';render()">Voltar ao simulado</button> <button class="btn link" onclick="descartarSimulado()">Descartar</button></div></div>` : ''}
+    <section class="bloco"><h2>Novo simulado</h2>
+      <p class="dim" style="font-size:14px;margin:0 0 12px">Questões inéditas do edital todo, com cada matéria na proporção do peso. O tempo corre como na prova${pr.minutos && pr.questoes ? ` (${minTxt(pr.minutos)} para ${pr.questoes} questões, pelo edital)` : ' (3 minutos por questão)'} e, no fim, o SIPC corrige e mostra onde você errou.</p>
+      <div class="sim-chips" role="radiogroup" aria-label="Tamanho do simulado">${opcoes.map(([n, r]) => `<label><input type="radio" name="simTam" value="${n}" ${n===tam?'checked':''} onchange="S.simTam=${n};render(true)"><span>${r}</span></label>`).join('')}</div>
+      <p class="sim-resumo"><b class="num">${tam}</b> questões · <b class="num">${minTxt(SIPC.simulado.tempoDoSimulado(tam, pr))}</b> · ${escHtml(bancasTxt())}${S.perfilBanca ? ' · no estilo do seu material de apoio' : ''}</p>
+      <ul class="sim-regras dim"><li>O tempo para quando você pausar, e dá para pausar uma vez.</li><li>Quando o tempo acaba, o simulado é entregue sozinho.</li><li>Tópico que você ainda não estudou também cai, como na prova.</li><li>Preparar as questões leva de ${Math.max(1, Math.round(tam/10))} a ${Math.max(2, Math.round(tam/5))} minutos.</li></ul>
+      ${semTopicos ? '<p class="erro-f">Esta trilha ainda não tem matérias e tópicos.</p>' : `<button class="btn" onclick="comecarSimulado(${tam})" ${emAndamento?'disabled':''}>${ico('simulado')} Começar o simulado</button>`}
+    </section>
+    ${evo ? blocoEvolucaoSimulado(hist, evo) : ''}
+    ${blocoNotaCorte(hist)}
+  </div>`;
+}
+
+function blocoEvolucaoSimulado(hist, evo){
+  const ult = hist.slice(-10), max = 100;
+  const barras = ult.map(s => `<div class="sim-barra" title="${dataBR(s.data)}: ${String(s.nota).replace('.',',')}%"><i style="height:${Math.max(4, s.nota/max*100)}%"></i><span class="num">${Math.round(s.nota)}</span></div>`).join('');
+  return `<section class="bloco"><h2>Sua evolução nos simulados</h2>
+    <div class="sim-evo"><div class="sim-barras" role="img" aria-label="Notas dos últimos ${ult.length} simulados: ${ult.map(s => Math.round(s.nota) + '%').join(', ')}">${barras}</div>
+      <dl class="sim-evo-num"><div><dt>Média dos últimos 5</dt><dd class="num">${String(evo.media).replace('.',',')}%</dd></div>
+        ${evo.diferenca !== null ? `<div><dt>Em relação ao anterior</dt><dd class="num ${evo.diferenca >= 0 ? 'ok-txt' : 'ruim-txt'}">${evo.diferenca > 0 ? '+' : ''}${String(evo.diferenca).replace('.',',')} pontos</dd></div>` : ''}
+        <div><dt>Simulados feitos</dt><dd class="num">${evo.quantos}</dd></div></dl></div></section>`;
+}
+
+// Nota de corte: só com fonte (decisão do Victor, 30/11). Nada de "chance de aprovação" inventada.
+function blocoNotaCorte(){
+  const c = SIPC.simulado.validarCorte(S.E.notaCorte), ed = S.simCorteEd;
+  if(c && !ed) return `<section class="bloco"><h2>Nota de corte de referência</h2>
+    <p><b class="num">${String(c.nota).replace('.',',')}</b> de ${String(c.maximo).replace('.',',')} (${String(c.pct).replace('.',',')}% de acerto)${c.ano ? ' · concurso de ' + c.ano : ''}</p>
+    <p class="dim" style="font-size:13px;margin:0 0 10px"><span class="selo selo-aluno">Informado por você</span> Fonte: ${escHtml(c.fonte)}. O resultado de cada simulado compara a sua nota com esta.</p>
+    <button class="btn link" onclick="S.simCorteEd=true;render(true)">Mudar</button> <button class="btn link ruim-txt" onclick="S.E.notaCorte=null;salvarE();render(true)">Tirar</button></section>`;
+  return `<section class="bloco"><h2>Nota de corte de referência <span class="dim">(opcional)</span></h2>
+    <p class="dim" style="font-size:14px;margin:0 0 12px">O SIPC não calcula "chance de aprovação": sem as notas reais dos candidatos, seria um número inventado. Se você souber a nota de corte de um concurso anterior deste cargo, informe com a fonte, e cada resultado mostra a distância até ela.</p>
+    <div class="sim-corte">
+      <div class="campo-f"><label class="f" for="scNota">Nota de corte</label><input id="scNota" inputmode="decimal" value="${c ? c.nota : ''}" placeholder="ex.: 42,5"></div>
+      <div class="campo-f"><label class="f" for="scMax">De quantos pontos</label><input id="scMax" inputmode="decimal" value="${c ? c.maximo : '100'}"></div>
+      <div class="campo-f"><label class="f" for="scAno">Ano do concurso</label><input id="scAno" inputmode="numeric" maxlength="4" value="${c ? c.ano : ''}" placeholder="ex.: 2019"></div>
+      <div class="campo-f sim-corte-fonte"><label class="f" for="scFonte">De onde veio (obrigatório)</label><input id="scFonte" maxlength="140" value="${c ? escHtml(c.fonte) : ''}" placeholder="ex.: Resultado final publicado no site da banca"></div>
+    </div>
+    ${S.simCorteErro ? `<p class="erro-f" role="alert">${escHtml(S.simCorteErro)}</p>` : ''}
+    <button class="btn sec" onclick="salvarNotaCorte()">Guardar a nota de corte</button>${ed ? ' <button class="btn link" onclick="S.simCorteEd=false;render(true)">Cancelar</button>' : ''}</section>`;
+}
+function salvarNotaCorte(){
+  const v = id => (document.getElementById(id) || {}).value || '';
+  const c = SIPC.simulado.validarCorte({ nota: v('scNota'), maximo: v('scMax'), ano: v('scAno'), fonte: v('scFonte') });
+  if(!c){ S.simCorteErro = 'Informe a nota (até o total de pontos) e de onde ela veio.'; render(true); return; }
+  S.E.notaCorte = { nota: c.nota, maximo: c.maximo, ano: c.ano, fonte: c.fonte }; S.simCorteErro = null; S.simCorteEd = false;
+  salvarE(); ev('simulado-corte', c.ano || 'sem ano'); render(true);
+}
+
+/* ---------- preparar as questões ---------- */
+async function comecarSimulado(total){
+  if(carregando()) return;
+  try{ limiteVisitante(); }catch(e){ avisar(mensagemIA(e)); return; }
+  const acerto = {};
+  (S.E.questoes || []).forEach(q => { const a = acerto[q.chave] = acerto[q.chave] || [0,0]; a[0] += q.acertos; a[1] += q.total; });
+  const pct = {}; Object.entries(acerto).forEach(([c, [a, t]]) => { pct[c] = t ? Math.round(a/t*100) : 100; });
+  const plano = SIPC.simulado.distribuir(S.materias, total, { feito: S.E.feito, acerto: pct, chave });
+  const pr = provaReal();
+  SIM = { status: 'gerando', total, plano, prontas: 0, partes: {}, falhas: 0, desde: Date.now(), minutos: SIPC.simulado.tempoDoSimulado(total, pr) };
+  S.vista = 'simulado'; window.scrollTo(0,0); render();
+  ev('simulado-inicio', total + ' questões');
+  const id = SIM.desde;
+  let prox = 0;
+  const trabalhar = async () => {
+    while(SIM && SIM.desde === id && prox < plano.length){
+      const k = prox++, p = plano[k];
+      const C = (CONTEUDO[(S.bancas[0] || '') + '|' + chave(p.materia, p.topico)] || {}).C || null;
+      try{
+        const L = await SIPC.ia.gerarQuestoes({ banca: S.bancas[0] || '', formato: S.formatoQuestoes, materia: p.materia, topico: p.topico, conteudo: C, qtd: p.qtd, perfil: S.perfilBanca || null });
+        if(!SIM || SIM.desde !== id) return;
+        SIM.partes[k] = L.slice(0, p.qtd).map(q => ({ ...q, materia: p.materia, topico: p.topico, chave: chave(p.materia, p.topico) }));
+        SIM.prontas += SIM.partes[k].length;
+      }catch(e){ if(SIM && SIM.desde === id){ SIM.falhas++; SIM.ultimoErro = mensagemIA(e); } }
+      if(SIM && SIM.desde === id) atualizarPreparo();
+    }
+  };
+  await Promise.all([trabalhar(), trabalhar(), trabalhar()]);
+  if(!SIM || SIM.desde !== id) return;
+  const questoes = plano.flatMap((_, k) => SIM.partes[k] || []);
+  if(questoes.length < Math.ceil(total / 2)){
+    SIM = { status: 'erro', total, erro: SIM.ultimoErro || 'A IA não respondeu agora.', vieram: questoes.length };
+    render(); return;
+  }
+  SIM = { status: 'fazendo', total, questoes, resp: questoes.map(() => null), i: 0, minutos: Math.max(5, Math.round(SIM.minutos * questoes.length / total)),
+          gasto: 0, desde: Date.now(), pausaUsada: false, faltaram: total - questoes.length };
+  simGuardar(); render(); iniciarRelogioSimulado();
+}
+function atualizarPreparo(){
+  const el = document.querySelector('.sim-preparo'); if(!el){ render(true); return; }
+  const b = el.querySelector('.c-barra i'); if(b) b.style.width = Math.round(SIM.prontas / SIM.total * 100) + '%';
+  const t = el.querySelector('.sim-prontas'); if(t) t.textContent = SIM.prontas + ' de ' + SIM.total + ' questões prontas';
+}
+
+/* ---------- cronômetro ---------- */
+// Segundos já gastos: o que estava guardado mais o trecho atual (se não está pausado).
+const simGasto = () => SIM ? SIM.gasto + (SIM.status === 'fazendo' ? (Date.now() - SIM.desde) / 1000 : 0) : 0;
+function iniciarRelogioSimulado(){
+  clearInterval(SIM_RELOGIO);
+  SIM_RELOGIO = setInterval(() => {
+    if(!SIM || SIM.status !== 'fazendo'){ clearInterval(SIM_RELOGIO); return; }
+    const resta = SIM.minutos * 60 - simGasto();
+    const el = document.querySelector('.sim-relogio b'); if(el) el.textContent = relogioTxt(resta);
+    const box = document.querySelector('.sim-relogio'); if(box) box.classList.toggle('pouco', resta < 300);
+    if(resta <= 0){ avisar('O tempo acabou. O simulado foi entregue.'); entregarSimulado(true); }
+  }, 1000);
+}
+function pausarSimulado(){
+  if(!SIM || SIM.status !== 'fazendo' || SIM.pausaUsada) return;
+  SIM.gasto = simGasto(); SIM.status = 'pausado'; SIM.pausaUsada = true; simGuardar(); ev('simulado-pausa', ''); render();
+}
+function continuarSimulado(){
+  if(!SIM || SIM.status !== 'pausado') return;
+  SIM.status = 'fazendo'; SIM.desde = Date.now(); simGuardar(); render(); iniciarRelogioSimulado();
+}
+
+/* ---------- prova ---------- */
+function marcarSim(k){ SIM.resp[SIM.i] = SIM.resp[SIM.i] === k ? null : k; SIM.confirmar = false; simGuardar(); render(true); }
+function irQuestaoSim(i){ SIM.i = Math.max(0, Math.min(SIM.questoes.length - 1, i)); SIM.confirmar = false; simGuardar(); render(true); window.scrollTo(0,0); }
+function descartarSimulado(){ SIM = null; simApagarLocal(); clearInterval(SIM_RELOGIO); ev('simulado-descartado', ''); S.vista = null; render(); }
+function sairSimulado(){
+  if(SIM && SIM.status === 'fazendo'){ SIM.gasto = simGasto(); SIM.desde = Date.now(); simGuardar(); }
+  S.vista = null; S.aba = 'simulado'; render();
+}
+
+function vistaSimulado(){
+  simRecuperar();
+  const voltar = `<button class="voltar" onclick="sairSimulado()">${ico('back')} Simulado</button>`;
+  if(!SIM) { S.vista = null; return abaSimulado(); }
+  if(SIM.status === 'gerando') return `<div class="quiz">${voltar}<div class="carregando sim-preparo" role="status" aria-live="polite">${ico('spark')}<div><b>Preparando o seu simulado…</b>
+      <span class="sim-prontas">${SIM.prontas} de ${SIM.total} questões prontas</span><span class="c-barra"><i style="width:${Math.round(SIM.prontas/SIM.total*100)}%"></i></span>
+      <span class="dim c-tempo">A IA escreve as questões inéditas de cada matéria. Pode levar alguns minutos; não feche a página.</span></div></div>
+      <div class="fim-estudo"><button class="btn link" onclick="descartarSimulado()">Cancelar</button></div></div>`;
+  if(SIM.status === 'erro') return `<div class="quiz">${voltar}<div class="erro"><b>Não consegui montar o simulado agora.</b><br>${escHtml(SIM.erro)}${SIM.vieram ? ` Vieram só ${SIM.vieram} de ${SIM.total} questões.` : ''}</div>
+      <div class="fim-estudo"><button class="btn" onclick="comecarSimulado(${SIM.total})">Tentar de novo</button><button class="btn sec" onclick="descartarSimulado()">Voltar</button></div></div>`;
+  if(SIM.status === 'resultado') return resultadoSimulado();
+  const L = SIM.questoes, q = L[SIM.i], letras = q.ce ? 'CE' : 'ABCDE', resta = SIM.minutos * 60 - simGasto();
+  const nResp = SIM.resp.filter(r => r !== null).length, faltam = L.length - nResp;
+  const relogio = `<div class="sim-relogio ${resta < 300 ? 'pouco' : ''}" role="timer" aria-label="Tempo restante"><span class="dim">Tempo</span> <b class="num">${relogioTxt(resta)}</b></div>`;
+  if(SIM.status === 'pausado') return `<div class="quiz">${voltar}<div class="sim-topo">${relogio}</div>
+    <div class="questao sim-pausa"><h2>Simulado pausado</h2><p class="dim">O tempo parou. Esta era a sua única pausa: ao continuar, o relógio volta a correr até o fim.</p>
+    <button class="btn" onclick="continuarSimulado()">Continuar o simulado</button></div></div>`;
+  const alts = q.alts.map((a, k) => `<button class="alt ${SIM.resp[SIM.i]===k?'sel':''}" onclick="marcarSim(${k})" aria-pressed="${SIM.resp[SIM.i]===k}"><span class="letra">${letras[k]}</span><span>${escHtml(a)}</span></button>`).join('');
+  const grade = L.map((x, k) => `<button class="${SIM.resp[k]!==null?'resp':''} ${k===SIM.i?'atual':''}" onclick="irQuestaoSim(${k})" aria-label="Questão ${k+1}${SIM.resp[k]!==null?', respondida':''}">${k+1}</button>`).join('');
+  return `<div class="quiz sim-prova">
+    ${voltar}
+    <div class="sim-topo">${relogio}<span class="dim num">${nResp} de ${L.length} respondidas</span>
+      ${SIM.pausaUsada ? '<span class="dim">pausa já usada</span>' : `<button class="btn link" onclick="pausarSimulado()">Pausar (1 vez)</button>`}</div>
+    ${SIM.faltaram > 0 && SIM.i === 0 ? `<div class="nota">${ico('info')}<div>Vieram ${L.length} de ${SIM.total} questões: a IA não respondeu para algumas matérias. O tempo foi ajustado.</div></div>` : ''}
+    <article class="questao">
+      <span class="dim" style="font-size:13px">Questão <b class="num">${SIM.i+1}</b> de ${L.length} · ${escHtml(q.materia)}</span>
+      ${q.ce && q.base ? `<blockquote class="texto-base">${escHtml(q.base).replace(/\n/g,'<br>')}</blockquote><p class="enunciado"><b>${escHtml(q.comando||'')}</b></p>` : ''}
+      ${enunciado(q.enun)}
+      <div class="alts" role="radiogroup">${alts}</div>
+      ${rascunhoHTML('sim#' + SIM.desde + '#' + SIM.i)}
+      <div class="quiz-acoes"><button class="btn sec" onclick="irQuestaoSim(${SIM.i-1})" ${SIM.i===0?'disabled':''}>Anterior</button>
+        ${SIM.i+1 < L.length ? `<button class="btn" onclick="irQuestaoSim(${SIM.i+1})">Próxima</button>` : ''}</div>
+    </article>
+    <nav class="sim-grade" aria-label="Ir para a questão">${grade}</nav>
+    <div class="fim-estudo">${SIM.confirmar
+      ? `<div class="nota" role="alert">${ico('alert')}<div><b>Entregar com ${faltam} ${faltam===1?'questão':'questões'} em branco?</b> Em branco conta como erro.</div></div><button class="btn" onclick="entregarSimulado()">Entregar assim</button><button class="btn sec" onclick="SIM.confirmar=false;render(true)">Voltar às questões</button>`
+      : `<button class="btn" onclick="${faltam ? 'SIM.confirmar=true;render(true)' : 'entregarSimulado()'}">Entregar o simulado</button>`}</div>
+  </div>`;
+}
+
+/* ---------- correção ---------- */
+function entregarSimulado(acabouTempo){
+  if(!SIM || (SIM.status !== 'fazendo' && SIM.status !== 'pausado')) return;
+  clearInterval(SIM_RELOGIO);
+  const seg = Math.min(SIM.minutos * 60, simGasto());
+  const res = SIPC.simulado.corrigir(SIM.questoes, SIM.resp, seg), hoje = hojeISO();
+  // Erros viram revisão: o mesmo registro das questões do dia (Precisa de atenção) e a revisão do tópico amanhã.
+  Object.entries(res.porTopico).forEach(([c, p]) => {
+    S.E.questoes.push({ data: hoje, chave: c, ...p });
+    if(p.acertos < p.total){
+      const i = S.E.revisoes.findIndex(x => x.chave === c), r = S.E.revisoes[i];
+      if(r && r.consolidado) S.E.revisoes[i] = SIPC.revisao.reabrir(r, hoje);
+      else if(r && (!r.proxima || r.proxima > somar(hoje, 1))) r.proxima = somar(hoje, 1);
+    }
+  });
+  S.E.simulados = SIPC.simulado.guardarNoHistorico(S.E.simulados, SIPC.simulado.paraHistorico(res, hoje));
+  S.E.minutos[hoje] = (S.E.minutos[hoje] || 0) + Math.round(seg / 60);
+  salvarE();
+  ev('simulado-fim', res.acertos + '/' + res.total + (acabouTempo ? ' · tempo esgotado' : ''));
+  SIM = { ...SIM, status: 'resultado', res, acabouTempo: !!acabouTempo, aberta: null };
+  simApagarLocal(); S.vista = 'simulado'; window.scrollTo(0,0); render();
+}
+
+function resultadoSimulado(){
+  const R = SIM.res, L = SIM.questoes, corte = SIPC.simulado.comparaCorte(R.nota, S.E.notaCorte);
+  const evo = SIPC.simulado.evolucao(S.E.simulados);
+  const mats = Object.entries(R.porMateria).sort((a, b) => a[1][0]/a[1][1] - b[1][0]/b[1][1]);
+  const erradas = L.map((q, k) => ({ q, k })).filter(({ q, k }) => SIM.resp[k] !== q.c);
+  const letras = q => q.ce ? 'CE' : 'ABCDE';
+  const nota = v => String(v).replace('.', ',');
+  const topicosErrados = [...new Set(erradas.map(x => x.q.topico))];
+  return `<div class="quiz sim-res">
+    <button class="voltar" onclick="SIM=null;S.vista=null;S.aba='simulado';render()">${ico('back')} Simulado</button>
+    <div class="questao placar"><h2>Resultado do simulado</h2>
+      ${SIM.acabouTempo ? '<p class="dim">O tempo acabou e o simulado foi entregue sozinho.</p>' : ''}
+      <p class="sim-nota"><b class="num">${nota(R.nota)}%</b><span class="dim">${R.acertos} de ${R.total} certas · ${relogioTxt(R.segundos)} · ${relogioTxt(R.segPorQuestao)} por questão</span></p>
+      ${evo && evo.diferenca !== null ? `<p class="${evo.diferenca >= 0 ? 'ok-txt' : 'ruim-txt'}">${evo.diferenca >= 0 ? '+' : ''}${nota(evo.diferenca)} pontos em relação ao simulado anterior.</p>` : ''}
+      ${corte ? `<div class="sim-corte-res ${corte.acima ? 'acima' : 'abaixo'}"><b>${corte.acima ? 'Acima' : 'Abaixo'} da nota de corte de referência</b> por ${nota(Math.abs(corte.dif))} pontos percentuais.
+        <span class="dim">Nota de corte${corte.ano ? ' de ' + corte.ano : ''}: ${nota(corte.pct)}% · <span class="selo selo-aluno">Informado por você</span> ${escHtml(corte.fonte)}. É uma referência, não uma previsão: a nota de corte muda a cada concurso.</span></div>`
+        : `<p class="dim" style="font-size:13px">Sabe a nota de corte de um concurso anterior? Informe com a fonte na aba Simulado para comparar.</p>`}
+    </div>
+    <section class="bloco"><h2>Acerto por matéria</h2>
+      <ul class="sim-mats">${mats.map(([m, [a, t]]) => { const p = Math.round(a/t*100); return `<li><span>${escHtml(m)}</span><span class="sim-mbar"><i class="${p<70?'fraco':''}" style="width:${p}%"></i></span><b class="num">${a}/${t}</b></li>`; }).join('')}</ul>
+      ${topicosErrados.length ? `<p class="dim" style="font-size:14px;margin:12px 0 0">Os tópicos que você errou entram em "Precisa de atenção" no Hoje, e os já estudados voltam para revisão amanhã: ${topicosErrados.slice(0, 8).map(escHtml).join(', ')}${topicosErrados.length > 8 ? ' e outros' : ''}.</p>` : '<p class="ok-txt">Você acertou todas. Excelente.</p>'}
+    </section>
+    ${erradas.length ? `<section class="bloco"><h2>Gabarito comentado dos erros <span class="dim num">· ${erradas.length}</span></h2>
+      ${erradas.map(({ q, k }) => `<details class="aj sim-erro"><summary>Questão ${k+1} · ${escHtml(q.topico)} <span class="dim">(${escHtml(q.materia)})</span></summary>
+        ${q.ce && q.base ? `<blockquote class="texto-base">${escHtml(q.base).replace(/\n/g,'<br>')}</blockquote>` : ''}
+        ${enunciado(q.enun)}
+        <ul class="sim-alts">${q.alts.map((a, j) => `<li class="${j===q.c?'certa':j===SIM.resp[k]?'errada':''}"><b>${letras(q)[j]}</b> ${escHtml(a)}${j===q.c?' <span class="ok-txt">(gabarito)</span>':j===SIM.resp[k]?' <span class="ruim-txt">(sua resposta)</span>':''}</li>`).join('')}</ul>
+        ${SIM.resp[k] === null ? '<p class="ruim-txt" style="font-size:14px">Ficou em branco.</p>' : ''}
+        <p style="font-size:14px">${escHtml(q.just)}</p></details>`).join('')}</section>` : ''}
+    <div class="fim-estudo"><button class="btn" onclick="SIM=null;S.vista=null;S.aba='hoje';render()">Ir para o plano de hoje</button><button class="btn sec" onclick="SIM=null;S.vista=null;S.aba='simulado';render()">Ver a evolução</button></div>
+  </div>`;
+}

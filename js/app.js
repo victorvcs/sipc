@@ -66,7 +66,7 @@ function trilhaVazia(){
   };
 }
 function somarDiasHoje(n){ const d = new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-function estadoVazio(){ return {feito:{}, revisoes:[], parcial:{}, questoes:[], minutos:{}, rascunhos:{}, diario:{}, foco:{}, discursivas:[]}; }
+function estadoVazio(){ return {feito:{}, revisoes:[], parcial:{}, questoes:[], minutos:{}, rascunhos:{}, diario:{}, foco:{}, discursivas:[], simulados:[], notaCorte:null}; }
 const uid = () => S.usuario ? S.usuario.uid : 'visitante';
 const ehAdmin = () => !!(S.usuario && S.usuario.email === SIPC.ADMIN_EMAIL);
 // estadoOk só fica verdadeiro depois que o estado da trilha foi lido: gravar
@@ -571,7 +571,7 @@ const ROTULO = {rev:['Revisão','rev'], est:['Estudar','est'], q:['Questões','q
 
 // Grupos do menu. No celular, os itens de MENU_INFERIOR ficam na barra e o resto em Mais.
 const MENU = [
-  ['Estudar', [['hoje','Hoje','hoje'],['trilhas','Trilhas','trilha'],['revisoes','Revisões','revisao'],['discursiva','Discursiva','caneta']]],
+  ['Estudar', [['hoje','Hoje','hoje'],['trilhas','Trilhas','trilha'],['revisoes','Revisões','revisao'],['simulado','Simulado','simulado'],['discursiva','Discursiva','caneta']]],
   ['Acompanhar', [['painel','Painel','painel'],['concurso','Concurso','concurso'],['datas','Datas','datas']]],
   ['Geral', [['novidades','Novidades','spark'],['ajuda','Ajuda','ajuda'],['conta','Conta','conta']]],
 ];
@@ -619,10 +619,12 @@ function telaApp(){
   let corpo = '';
   if(S.vista==='estudo') corpo = vistaEstudo();
   else if(S.vista==='quiz') corpo = vistaQuiz();
+  else if(S.vista==='simulado' && window.vistaSimulado) corpo = vistaSimulado();
   else if(S.aba==='hoje') corpo = abaHoje();
   else if(S.aba==='trilhas') corpo = abaTrilhas();
   else if(S.aba==='trilha') corpo = abaHoje(); // v1.15: os próximos dias foram para o fim do Hoje
   else if(S.aba==='revisoes') corpo = abaRevisoes();
+  else if(S.aba==='simulado' && window.abaSimulado) corpo = abaSimulado();
   else if(S.aba==='discursiva') corpo = abaDiscursiva();
   else if(S.aba==='datas') corpo = abaDatas();
   else if(S.aba==='concurso' && window.abaConcurso) corpo = abaConcurso();
@@ -1872,7 +1874,7 @@ function nomeTelaAtual(){
   if(S.tela==='entrada') return 'Entrada';
   if(S.vista==='estudo') return 'Estudar tópico · ' + ((S.estudo && NOME_PARTE[S.estudo.parte]) || '');
   if(S.vista==='quiz') return 'Questões do dia';
-  return {hoje:'Plano de hoje', trilha:'Trilha', revisoes:'Revisões', painel:'Painel', discursiva:'Discursiva', datas:'Datas', novidades:'Novidades', ajuda:'Ajuda', conta:'Conta', admin:'Admin'}[S.aba] || 'App';
+  return {hoje:'Plano de hoje', trilha:'Trilha', revisoes:'Revisões', simulado:'Simulado', painel:'Painel', discursiva:'Discursiva', datas:'Datas', novidades:'Novidades', ajuda:'Ajuda', conta:'Conta', admin:'Admin'}[S.aba] || 'App';
 }
 let REP = null; // rascunho do reporte aberto
 const scriptsCarregados = {};

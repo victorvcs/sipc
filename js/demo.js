@@ -44,7 +44,21 @@ async function demoApp(){
   [['Língua Portuguesa','Crase',-9], ['Língua Portuguesa','Concordância',-8], ['Direito Administrativo','Licitações',-7], ['Raciocínio Lógico','Proposições',-1], ['Administração Pública','Planejamento',-30]]
     .forEach(([m, t, d]) => { E.feito[k(m, t)] = demoData(d); E.revisoes.push(SIPC.revisao.agendar(m, t, demoData(d))); });
   E.foco[hoje] = 35*60; E.foco[demoData(-1)] = 80*60; E.foco[demoData(-2)] = 95*60;
+  E.simulados = [
+    { data: demoData(-14), total: 20, acertos: 11, nota: 55, seg: 3300, porMateria: {} },
+    { data: demoData(-7), total: 20, acertos: 13, nota: 65, seg: 3100, porMateria: {} },
+  ];
+  E.notaCorte = { nota: 42, maximo: 60, ano: '2019', fonte: 'Resultado final publicado no site da banca (fictício)' };
   S.E = E; S.estadoOk = false;
+  // No localhost a IA não responde (App Check): o simulado usa questões fictícias, montadas na hora.
+  SIPC.ia = { ...SIPC.ia, gerarQuestoes: async ({ materia, topico, qtd = 5 }) => {
+    await new Promise(r => setTimeout(r, 400 + Math.random() * 600));
+    return Array.from({ length: qtd }, (_, i) => ({
+      enun: `(Questão fictícia de demonstração) Sobre ${topico}, em ${materia}, um servidor da Prefeitura de Exemplo precisa decidir o caso ${i + 1}. Assinale a alternativa correta.`,
+      alts: ['Alternativa correta de exemplo', 'Alternativa errada de exemplo 1', 'Alternativa errada de exemplo 2', 'Alternativa errada de exemplo 3', 'Alternativa errada de exemplo 4'],
+      c: 0, just: 'Comentário fictício: a primeira alternativa é a correta neste exemplo; as outras trocam um conceito vizinho.',
+    }));
+  } };
   S.cronograma = [
     { evento: 'Inscrições', inicio: demoData(-5), fim: demoData(20) },
     { evento: 'Pagamento da taxa', inicio: demoData(21), fim: demoData(21) },

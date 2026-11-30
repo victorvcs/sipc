@@ -523,3 +523,18 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 - Prints da ajuda só com dados fictícios: `js/demo.js` (modo demonstração do app, só no localhost: `?demo=app&aba=…&topico=teoria|mapa&apresentar=1`) e `scripts/prints-ajuda.mjs` refaz `img/ajuda/*.jpg`. Rodar antes de publicar mudança de tela. O Playwright fica fora do Drive, em `%USERPROFILE%\.sipc\ferramentas`.
 
 **Testes.** `tests/mapa.test.js` (5 testes): 239 passando. Testado no navegador local com o modo demonstração: mapa, apresentação com e sem voz, Ajuda com prints, guia do Panorama. **Não testado:** celular de verdade; a voz natural foi conferida pela regra de escolha (teste), não ouvida no Edge.
+
+## v1.18 — Simulado (backlog 13)
+
+**O que faz.** Aba Simulado no menu (Estudar). O aluno escolhe 10, 20 ou 30 questões, ou a prova completa no número do edital. As questões são inéditas, do edital todo, com cada matéria na proporção do peso; dentro da matéria, primeiro os tópicos estudados com pior acerto, e tópico não estudado também cai. Cronômetro proporcional ao tempo da prova (do panorama; sem ele, 3 min por questão), uma pausa, entrega automática no fim do tempo, grade para pular entre questões e aviso de questões em branco. Resultado: nota, acerto por matéria, tempo por questão, gabarito comentado dos erros, diferença para o simulado anterior; aba com a evolução (últimos 10) e a média dos últimos 5.
+
+**Racional.** Pedido do Victor (31/10/2026); formato decidido com ele em 30/11/2026. "Chance de aprovação" virou comparação com a nota de corte de um concurso anterior **só com fonte** (informada pelo aluno, com o selo "Informado por você"); sem fonte, não aparece. Sem as notas reais dos candidatos, uma porcentagem seria inventada.
+
+**Regras de negócio** (`js/nucleo/simulado.js`).
+- Distribuição pelo peso com maiores restos; até 5 questões por tópico (uma chamada à IA cada); 3 chamadas em paralelo.
+- Tópico sem teoria gerada: a IA cobra os pontos centrais e pacíficos do tema, sem número de lei de que não tenha certeza (`js/ia.js`).
+- Se vier menos da metade das questões, o simulado não começa (mensagem e "Tentar de novo"); se vier mais da metade, começa com o tempo ajustado e aviso.
+- Erros: entram no registro de acertos (`S.E.questoes`, "Precisa de atenção") e a revisão dos tópicos estudados vem amanhã (consolidado volta à escada), como nas questões do dia.
+- Na trilha ficam só números: `S.E.simulados` (até 30) e `S.E.notaCorte`. A prova em andamento fica no aparelho (localStorage) para não se perder ao recarregar.
+
+**Testes.** `tests/simulado.test.js` (9 testes): 248 passando. Testado no localhost com o modo demonstração (questões fictícias no lugar da IA): montar, responder, pausar, aviso de brancos, entregar, resultado com nota de corte e evolução. **Não testado:** a IA real gerando um simulado inteiro (o App Check bloqueia o localhost) e o celular.

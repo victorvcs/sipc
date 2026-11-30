@@ -260,8 +260,12 @@ export async function gerarQuestoes({ banca, formato = 'multipla5', materia, top
     user:
       `Elabore ${qtd} ${ce ? 'itens Certo/Errado' : `questões de múltipla escolha (${n} alternativas)`} sobre "${topico}" (${materia})` +
       (banca ? `, no padrão da banca ${banca}` : '') + '. ' +
-      'As questões cobram a teoria abaixo, que o aluno acabou de estudar, aplicada a situações concretas.\n\n' +
-      'TEORIA:\n' + teoriaEmTexto(conteudo) + '\n\nFormato da resposta: ' + formatoJSON,
+      (conteudo
+        ? 'As questões cobram a teoria abaixo, que o aluno acabou de estudar, aplicada a situações concretas.\n\nTEORIA:\n' + teoriaEmTexto(conteudo)
+        // v1.18, simulado: tópico ainda sem teoria gerada. Só o que é pacífico no tema, sem número de lei que não tenha certeza.
+        : 'Ainda não há teoria escrita deste tópico. Cobre os pontos centrais e pacíficos do tema, aplicados a situações concretas, ' +
+          'sem citar número de artigo, lei ou súmula de que não tenha certeza absoluta.') +
+      '\n\nFormato da resposta: ' + formatoJSON,
   });
   return lista.map(q => embaralhar(q));
 }

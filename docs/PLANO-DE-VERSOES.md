@@ -47,10 +47,13 @@ O áudio (16), pedido depois, entra junto com o 1º item: é pequeno, já começ
 - As questões dessa trilha saem do cache comum.
 - Exemplo para testar: o concurso do seminário de teologia.
 
-### v1.18 — Simulado
+### v1.18 — Simulado (decidido com o Victor em 30/11)
 
-- Definir antes com o Victor: número de questões, tempo, mistura de matérias pelo peso do edital, resultado e revisão dos erros.
-- Usa o perfil da banca da v1.16 quando existir.
+- **Tamanho:** o aluno escolhe 10, 20 ou 30 questões, ou "prova completa" no número do edital. Cada 5 questões é uma chamada à IA.
+- **Assuntos:** o edital todo, cada matéria na proporção do peso; tópico ainda não estudado também cai. Sem teoria do tópico, a questão sai do nome do tópico e do perfil da banca (v1.16), com a mesma regra de nunca inventar lei ou número.
+- **Tempo:** cronômetro proporcional ao da prova do edital; entrega sozinho quando acaba; uma pausa permitida.
+- **Resultado:** nota geral, acerto por matéria e tempo médio por questão; cada erro vira revisão do tópico, com o gabarito comentado; evolução entre simulados (como a da redação).
+- **Chance de aprovação:** nada de porcentagem inventada (decidido com o Victor em 30/11). O resultado compara a nota com a nota de corte de um concurso anterior só quando ela tem fonte (informada pelo aluno com a origem, ou do panorama), com o selo de origem; sem fonte, não mostra.
 
 ### v1.17 — Mapa animado + Central de ajuda (publicada em 30/11, antes do simulado)
 

@@ -37,6 +37,7 @@ const PRINTS = [
   ['discursiva', 'aba=discursiva'],
   ['topico',     'topico=teoria'],
   ['mapa',       'topico=mapa', '.mapa-anim'],
+  ['simulado',   'aba=simulado'],
 ];
 
 const browser = await chromium.launch({ executablePath: navegador() });
