@@ -47,12 +47,12 @@ O áudio (16), pedido depois, entra junto com o 1º item: é pequeno, já começ
 - As questões dessa trilha saem do cache comum.
 - Exemplo para testar: o concurso do seminário de teologia.
 
-### v1.17 — Simulado
+### v1.18 — Simulado
 
 - Definir antes com o Victor: número de questões, tempo, mistura de matérias pelo peso do edital, resultado e revisão dos erros.
 - Usa o perfil da banca da v1.16 quando existir.
 
-### v1.18 — Mapa animado + Central de ajuda
+### v1.17 — Mapa animado + Central de ajuda (publicada em 30/11, antes do simulado)
 
 - Mapa: caixas que aparecem em sequência, setas que se desenham e ícones animados de licença livre, tudo gratuito.
 - Ajuda: prints refeitos por script a cada publicação e "Me guiar" em cada seção.

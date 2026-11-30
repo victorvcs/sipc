@@ -955,6 +955,7 @@ let APRES = null; // {i, roteiro, voz, pausado, timer, token}
 function apresentarMapa(voz){
   const E = S.estudo, C = (conteudoDe(E)||{}).C; if(!C || !C.mapa) return;
   pararApresentacao();
+  if(voz && typeof carregarVozes==='function') carregarVozes(); // a lista de vozes pode chegar depois da página
   APRES = { i: 0, roteiro: SIPC.mapa.roteiroDoMapa(C.mapa), voz: !!voz && typeof ouvirSuportado==='function' && ouvirSuportado(), pausado: false, token: 0 };
   if(window.pararOuvir) try{ pararOuvir(); }catch(e){}
   ev('mapa-apresentar', voz ? 'com voz' : 'sem voz');
@@ -986,7 +987,7 @@ function barraApresentacao(){
   if(!APRES) return `<div class="m-apres-ini"><button class="btn sec" onclick="apresentarMapa(false)">${ico('play')} Apresentar ramo a ramo</button>${typeof ouvirSuportado==='function' && ouvirSuportado() ? `<button class="btn link" onclick="apresentarMapa(true)">Apresentar com voz</button>` : ''}</div>`;
   const n = APRES.roteiro.length, R = APRES.roteiro[Math.min(APRES.i, n-1)];
   return `<div class="m-apres" role="group" aria-label="Apresentação do mapa"><div class="m-apres-txt" aria-live="polite"><b style="color:${R.cor}">${escHtml(R.rotulo)}</b><span class="dim num">Ramo ${Math.min(APRES.i+1,n)} de ${n}${APRES.voz?' · com voz':''}</span></div>
-    <span class="m-apres-barra"><i style="width:${(Math.min(APRES.i+1,n)/n*100).toFixed(0)}%;background:${R.cor}"></i></span>
+    ${APRES.voz && typeof dicaVoz==='function' ? dicaVoz(vozDoTopico(ouvirPref()), ouvirVozes) : ''}<span class="m-apres-barra"><i style="width:${(Math.min(APRES.i+1,n)/n*100).toFixed(0)}%;background:${R.cor}"></i></span>
     <div class="m-apres-bts"><button class="btn link" onclick="pularApresentacao(-1)" ${APRES.i===0?'disabled':''}>Anterior</button><button class="btn sec" onclick="pausarApresentacao()">${APRES.pausado?'Continuar':'Pausar'}</button><button class="btn link" onclick="pularApresentacao(1)">Próximo</button><button class="btn link" onclick="pararApresentacao();S.estudo.focoMapa=null;render(true)">Encerrar</button></div></div>`;
 }
 // Carregamento da IA: etapas que avançam, barra estimada e segundos. Um relógio

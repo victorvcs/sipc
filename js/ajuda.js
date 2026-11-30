@@ -3,7 +3,7 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
-  {versao:'1.18', data:'30/11/2026', itens:[
+  {versao:'1.17', data:'30/11/2026', itens:[
     ['Mapa visual com cores e ícones', 'Cada ramo do mapa tem uma cor e um ícone que diz o papel dele: conceito, regra, prazo, exceção. Toque em "Apresentar ramo a ramo" e o SIPC destaca um ramo de cada vez. Com "Apresentar com voz", a voz lê cada ramo.'],
     ['Central de ajuda com prints', 'Cada assunto da Ajuda mostra a tela de verdade e, quando dá, o botão "Me guiar na tela". Há guias novos para o Panorama e as Trilhas.'],
   ]},

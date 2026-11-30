@@ -510,3 +510,16 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 - Texto de transparência na própria etapa ("O que acontece com os seus arquivos") e na política de privacidade.
 
 **Testes.** `tests/apoio.test.js` (5 testes): 234 passando. Testado em localhost com IA simulada: etapa no assistente (perfil montado e gravado na trilha), questões recebendo o perfil, Editar trilha (ver, apagar). Corrigido no teste: a escolha de arquivos se perdia porque a tela era redesenhada antes de ler o campo. **Não testado:** a IA real descrevendo um material de verdade.
+
+## v1.17 — Mapa visual animado e Central de ajuda com prints (backlog 6 e 11)
+
+**O que faz.** No Mapa visual, cada ramo tem uma cor e um ícone que diz o papel dele (conceito, requisitos, prazo, exceção, tipos, etapas e outros); o ícone se desenha na abertura. "Apresentar ramo a ramo" destaca um ramo de cada vez, no tempo de leitura, com Pausar, Anterior, Próximo e Encerrar; "Apresentar com voz" lê cada ramo com a voz e a velocidade do Ouvir. No celular, a lista do mapa tem as mesmas cores e ícones. Na Central de ajuda, cada assunto mostra o print da tela e, quando há guia, "Me guiar na tela"; guias novos Panorama e Trilhas; assunto novo Mapa visual.
+
+**Racional.** Pedidos do Victor (31/10 e 29/11/2026): o mapa só com caixas estava pobre ("gifzinhos"), e a ajuda era só lista de passos. Tudo gratuito: ícones desenhados no próprio app (estilo Lucide, licença ISC), sem serviço externo nem imagem gerada por IA. Publicada antes do simulado, a pedido do Victor; o simulado passa a ser a v1.18.
+
+**Regras de negócio.**
+- `js/nucleo/mapa.js`: ícone pelas palavras do rótulo do ramo (a regra mais específica vence; sem regra, um ponto), 6 cores com contraste para texto branco, tempo de cada ramo na apresentação (3,5 a 12 s, pelo número de palavras) e o texto da voz.
+- A voz da apresentação é a mesma escolhida no Ouvir; sem voz natural no navegador, aparece a dica de abrir no Microsoft Edge (as vozes Francisca, Antônio e Thalita só existem lá).
+- Prints da ajuda só com dados fictícios: `js/demo.js` (modo demonstração do app, só no localhost: `?demo=app&aba=…&topico=teoria|mapa&apresentar=1`) e `scripts/prints-ajuda.mjs` refaz `img/ajuda/*.jpg`. Rodar antes de publicar mudança de tela. O Playwright fica fora do Drive, em `%USERPROFILE%\.sipc\ferramentas`.
+
+**Testes.** `tests/mapa.test.js` (5 testes): 239 passando. Testado no navegador local com o modo demonstração: mapa, apresentação com e sem voz, Ajuda com prints, guia do Panorama. **Não testado:** celular de verdade; a voz natural foi conferida pela regra de escolha (teste), não ouvida no Edge.
