@@ -47,7 +47,7 @@ O áudio (16), pedido depois, entra junto com o 1º item: é pequeno, já começ
 - As questões dessa trilha saem do cache comum.
 - Exemplo para testar: o concurso do seminário de teologia.
 
-### v1.18 — Simulado (decidido com o Victor em 30/11)
+### v1.18 — Simulado (decidido com o Victor em 30/11, publicada em 30/11)
 
 - **Tamanho:** o aluno escolhe 10, 20 ou 30 questões, ou "prova completa" no número do edital. Cada 5 questões é uma chamada à IA.
 - **Assuntos:** o edital todo, cada matéria na proporção do peso; tópico ainda não estudado também cai. Sem teoria do tópico, a questão sai do nome do tópico e do perfil da banca (v1.16), com a mesma regra de nunca inventar lei ou número.

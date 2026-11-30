@@ -511,7 +511,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 
 **Testes.** `tests/apoio.test.js` (5 testes): 234 passando. Testado em localhost com IA simulada: etapa no assistente (perfil montado e gravado na trilha), questões recebendo o perfil, Editar trilha (ver, apagar). Corrigido no teste: a escolha de arquivos se perdia porque a tela era redesenhada antes de ler o campo. **Não testado:** a IA real descrevendo um material de verdade.
 
-## v1.17 — Mapa visual animado e Central de ajuda com prints (backlog 6 e 11)
+## v1.17 — Mapa visual animado e Central de ajuda com prints (backlog 6 e 11) · publicada em 30/11/2026
 
 **O que faz.** No Mapa visual, cada ramo tem uma cor e um ícone que diz o papel dele (conceito, requisitos, prazo, exceção, tipos, etapas e outros); o ícone se desenha na abertura. "Apresentar ramo a ramo" destaca um ramo de cada vez, no tempo de leitura, com Pausar, Anterior, Próximo e Encerrar; "Apresentar com voz" lê cada ramo com a voz e a velocidade do Ouvir. No celular, a lista do mapa tem as mesmas cores e ícones. Na Central de ajuda, cada assunto mostra o print da tela e, quando há guia, "Me guiar na tela"; guias novos Panorama e Trilhas; assunto novo Mapa visual.
 
@@ -524,7 +524,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 
 **Testes.** `tests/mapa.test.js` (5 testes): 239 passando. Testado no navegador local com o modo demonstração: mapa, apresentação com e sem voz, Ajuda com prints, guia do Panorama. **Não testado:** celular de verdade; a voz natural foi conferida pela regra de escolha (teste), não ouvida no Edge.
 
-## v1.18 — Simulado (backlog 13)
+## v1.18 — Simulado (backlog 13) · publicada em 30/11/2026
 
 **O que faz.** Aba Simulado no menu (Estudar). O aluno escolhe 10, 20 ou 30 questões, ou a prova completa no número do edital. As questões são inéditas, do edital todo, com cada matéria na proporção do peso; dentro da matéria, primeiro os tópicos estudados com pior acerto, e tópico não estudado também cai. Cronômetro proporcional ao tempo da prova (do panorama; sem ele, 3 min por questão), uma pausa, entrega automática no fim do tempo, grade para pular entre questões e aviso de questões em branco. Resultado: nota, acerto por matéria, tempo por questão, gabarito comentado dos erros, diferença para o simulado anterior; aba com a evolução (últimos 10) e a média dos últimos 5.
 
