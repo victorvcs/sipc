@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIPC — Sua jornada de estudo começa aqui</title>
+<meta name="description" content="Mande o edital ou o programa da sua prova e receba um plano de estudo para cada dia, com conteúdo, questões no estilo da banca e revisão na hora certa. Gratuito na versão beta.">
+<meta property="og:title" content="SIPC — Sua jornada de estudo começa aqui">
+<meta property="og:description" content="Do edital ao dia da prova: plano diário, conteúdo, questões no estilo da banca e revisão espaçada.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="telas/07-hoje.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Ícones (traço, mesmo estilo do app) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-ciclo" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-cel" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-chama" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-balao" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-predio" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/></symbol>
+  <symbol id="i-capelo" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-medalha" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+  <symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#">SIPC</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#para-quem">Para quem</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#metodo">Método</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="creators.html">Para creators</a>
+    </nav>
+    <div class="topo-acoes">
+      <!-- O login é o do próprio app (Firebase): a página só leva até ele. -->
+      <a class="entrar" href="../?entrar">Entrar</a>
+      <a class="btn pq" href="../?entrar">Começar grátis</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="selo"><i></i>Versão beta gratuita</span>
+    <h1>Sua jornada de estudo <em>começa aqui.</em></h1>
+    <p class="lead">Mande o edital ou o programa da sua prova e diga quanto tempo você tem. O SIPC monta o que estudar em cada dia, explica cada assunto, cria questões no estilo da banca e lembra você de revisar na hora certa.</p>
+    <div class="hero-acoes">
+      <a class="btn" href="../?entrar">Começar minha jornada</a>
+      <a class="btn sec" href="#como-funciona">Ver como funciona</a>
+    </div>
+    <p class="hero-nota">Leva uns 3 minutos para deixar sua trilha pronta. Dá para conhecer sem criar conta.</p>
+
+    <div class="palco">
+      <div class="janela">
+        <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="telas/07-hoje.jpg" width="1280" height="800" alt="Tela Hoje do SIPC: plano do dia com revisões e tópicos novos, dias até a prova e a evolução da meta do dia">
+      </div>
+      <div class="celular"><img src="telas/24-celular-hoje.jpg" width="375" height="812" alt="A mesma tela Hoje no celular" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DOR ============ -->
+<section aria-labelledby="t-dor" style="padding-top:110px">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">O problema</p>
+      <h2 class="titulo" id="t-dor">Estudar já é difícil. Organizar o estudo não devia ser.</h2>
+    </div>
+    <div class="dor">
+      <div><b>Um edital, mil assuntos</b><p>Você perde horas montando planilha, separando matérias e decidindo por onde começar.</p></div>
+      <div><b>Faltou um dia, o plano desmorona</b><p>A matéria acumula, vem a culpa, e o cronograma bonito vai para a gaveta.</p></div>
+      <div><b>Estudou, mas esqueceu</b><p>Sem revisão na hora certa, boa parte do que você leu some antes da prova.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section class="publicos" id="para-quem" aria-labelledby="t-quem">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Para quem</p>
+      <h2 class="titulo" id="t-quem">Qual é a sua prova?</h2>
+      <p class="sub">O ponto de partida é sempre o mesmo: o documento oficial da sua prova. Escolha o seu caminho.</p>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Escolha o seu perfil">
+      <button class="aba" role="tab" id="a-concurso" aria-controls="p-concurso" aria-selected="true"><svg class="ico"><use href="#i-predio"/></svg>Concurso público</button>
+      <button class="aba" role="tab" id="a-vestibular" aria-controls="p-vestibular" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-livro"/></svg>Vestibular e ENEM</button>
+      <button class="aba" role="tab" id="a-faculdade" aria-controls="p-faculdade" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-capelo"/></svg>Faculdade</button>
+      <button class="aba" role="tab" id="a-cert" aria-controls="p-cert" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-medalha"/></svg>Certificações e exames</button>
+      <button class="aba" role="tab" id="a-creator" aria-controls="p-creator" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-mic"/></svg>Professor ou creator</button>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-concurso" aria-labelledby="a-concurso">
+      <div>
+        <span class="estado ok">Disponível</span>
+        <h3>Do edital ao dia da prova, sem planilha.</h3>
+        <p class="sub">Para quem quer seguir carreira pública e precisa caber o estudo numa rotina cheia.</p>
+        <ul class="lista">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>A IA lê o edital e separa as matérias, os pesos e os assuntos do <b>seu cargo</b>.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Questões no estilo da sua banca, com enunciado e alternativas como na prova.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Panorama do concurso: salário, vagas, etapas e requisitos, cada um com o trecho do edital como fonte.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Datas do concurso no seu calendário e aviso quando sair retificação.</span></li>
+        </ul>
+        <a class="btn" href="../?entrar">Começar com o meu edital</a>
+      </div>
+      <figure><div class="janela"><img src="telas/02-configuracao-edital.jpg" width="1280" height="800" alt="Primeiro passo: enviar o edital em PDF, planilha ou texto" loading="lazy"></div><figcaption>Você manda o edital; a IA organiza.</figcaption></figure>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-vestibular" aria-labelledby="a-vestibular" hidden>
+      <div>
+        <span class="estado beta">Em beta</span>
+        <h3>Todo o conteúdo do vestibular, um dia de cada vez.</h3>
+        <p class="sub">Para quem vai prestar ENEM ou vestibular e precisa dar conta de muita matéria até a data da prova.</p>
+        <ul class="lista">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Mande o edital ou o conteúdo programático e receba um plano até o dia da prova.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Resumo, mapa visual e questões comentadas em cada assunto.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Redação com correção comentada, ponto a ponto.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Revisão em 1, 7 e 30 dias para chegar na prova lembrando.</span></li>
+        </ul>
+        <a class="btn" href="../?entrar">Começar minha trilha</a>
+      </div>
+      <figure><div class="janela"><img src="telas/16-discursiva.jpg" width="1280" height="1826" alt="Tela de redação e discursiva com correção comentada" loading="lazy"></div><figcaption>Redação e discursiva com correção comentada.</figcaption></figure>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-faculdade" aria-labelledby="a-faculdade" hidden>
+      <div>
+        <span class="estado beta">Em beta</span>
+        <h3>Prova da disciplina sem virar a noite.</h3>
+        <p class="sub">Para universitários que querem estudar com antecedência e não na véspera.</p>
+        <ul class="lista">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Mande o programa ou a ementa da disciplina e a data da prova.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>O plano distribui os assuntos nos dias que você tem livres.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Mapa visual de cada assunto para revisar em poucos minutos.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Várias trilhas na mesma conta: uma para cada disciplina.</span></li>
+        </ul>
+        <a class="btn" href="../?entrar">Montar minha primeira trilha</a>
+      </div>
+      <figure><div class="janela"><img src="telas/09-estudo-mapa.jpg" width="1280" height="800" alt="Mapa visual de um assunto, como uma cola rápida para revisar" loading="lazy"></div><figcaption>O mapa visual funciona como uma cola rápida.</figcaption></figure>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-cert" aria-labelledby="a-cert" hidden>
+      <div>
+        <span class="estado beta">Em beta</span>
+        <h3>Certificação com plano, não com sorte.</h3>
+        <p class="sub">Para quem vai fazer exame de ordem, certificação profissional ou prova de proficiência.</p>
+        <ul class="lista">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Mande o guia oficial do exame e diga quantas horas por dia você tem.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>O que vale mais na prova ganha mais tempo de estudo.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Painel com o quanto do conteúdo você já cobriu e sua taxa de acerto.</span></li>
+        </ul>
+        <a class="btn" href="../?entrar">Começar minha trilha</a>
+      </div>
+      <figure><div class="janela"><img src="telas/15-painel.jpg" width="1280" height="2212" alt="Painel com evolução, conteúdo coberto e acerto nas questões" loading="lazy"></div><figcaption>Você vê o quanto falta, matéria por matéria.</figcaption></figure>
+    </div>
+
+    <div class="painel" role="tabpanel" id="p-creator" aria-labelledby="a-creator" hidden>
+      <div>
+        <span class="estado breve">Novo módulo · em construção</span>
+        <h3>Você ensina? Sua audiência vai estudar com você.</h3>
+        <p class="sub">Estamos construindo um módulo para professores e creators montarem trilhas de estudo para a turma ou para quem acompanha o seu conteúdo.</p>
+        <ul class="lista">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Trilhas com o seu conteúdo e os seus vídeos.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>Acompanhamento de quem está estudando pela sua trilha.</span></li>
+        </ul>
+        <a class="btn" href="creators.html">Conhecer o SIPC para creators</a>
+      </div>
+      <div class="breve-cartao">
+        <svg class="ico"><use href="#i-play"/></svg>
+        <b style="font-size:18px">Módulo para creators</b>
+        <p class="dim">Suas trilhas e seu conteúdo autoral, com a inteligência do SIPC por trás. Estamos escolhendo os primeiros parceiros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como-funciona" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="cab centro">
+      <p class="olho">Como funciona</p>
+      <h2 class="titulo" id="t-como">Três passos. Depois, é só abrir e seguir a lista.</h2>
+    </div>
+    <div class="passos">
+      <div class="passo">
+        <div class="passo-txt">
+          <p class="passo-n">01</p>
+          <h3>Seu edital organizado</h3>
+          <p>Mande o PDF, uma planilha ou cole o texto. A IA separa as matérias, os pesos e os assuntos, e você confere antes de seguir. Escolha a banca, as horas por dia e os dias da semana.</p>
+        </div>
+        <div class="janela"><img src="telas/02-configuracao-edital.jpg" width="1280" height="800" alt="Envio do edital na configuração da trilha" loading="lazy"></div>
+      </div>
+      <div class="passo">
+        <div class="passo-txt">
+          <p class="passo-n">02</p>
+          <h3>Um plano para cada dia</h3>
+          <p>Toda vez que você abre, o SIPC diz o que estudar agora: revisões vencidas primeiro, depois os assuntos novos. Faltou um dia? O plano se reorganiza a partir de hoje, sem acumular.</p>
+        </div>
+        <div class="janela"><img src="telas/07-hoje.jpg" width="1280" height="800" alt="Plano de hoje com revisões e tópicos novos" loading="lazy"></div>
+      </div>
+      <div class="passo">
+        <div class="passo-txt">
+          <p class="passo-n">03</p>
+          <h3>Aprender, praticar e revisar</h3>
+          <p>Cada assunto vem com teoria, mapa visual e questões no estilo da sua banca, com gabarito comentado. O que você errou volta para revisão em 1, 7 e 30 dias.</p>
+        </div>
+        <div class="janela"><img src="telas/10-estudo-questoes.jpg" width="1280" height="800" alt="Questões no estilo da banca FGV dentro de um assunto" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFÍCIOS ============ -->
+<section style="padding-top:0" aria-labelledby="t-ben">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">O que vem junto</p>
+      <h2 class="titulo" id="t-ben">Tudo o que você precisa num lugar só.</h2>
+    </div>
+    <div class="grade">
+      <div class="card"><svg class="ico"><use href="#i-balanca"/></svg><h3>Peso decide o tempo</h3><p>O que vale mais na prova recebe mais estudo, sem abandonar nenhuma matéria.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-alvo"/></svg><h3>Questões no estilo da banca</h3><p>Enunciados e alternativas no formato da banca escolhida. Questão real só de prova oficial, com a fonte.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-ciclo"/></svg><h3>Revisão na hora certa</h3><p>Cada assunto volta em 24 horas, 7 e 30 dias. Esqueceu? Recomeça sem drama.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-lupa"/></svg><h3>Panorama do concurso</h3><p>Salário, vagas, etapas e requisitos lidos no edital, com o trecho de onde veio cada dado.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-som"/></svg><h3>Ouça o conteúdo</h3><p>O botão Ouvir lê a teoria em voz alta: para estudar no ônibus ou descansar os olhos.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-lapis"/></svg><h3>Discursiva e redação</h3><p>Escreva, ou fotografe a folha, e receba uma correção comentada. No tablet, dá para rascunhar à mão.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-play"/></svg><h3>Vídeos escolhidos para o assunto</h3><p>Aulas curtas e bem avaliadas, que tratam do tópico, assistidas sem sair da plataforma.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-chama"/></svg><h3>Sequência e marcos</h3><p>Dias seguidos de estudo, meta do dia e marcos de 10% a 100% do conteúdo coberto.</p></div>
+      <div class="card"><svg class="ico"><use href="#i-cel"/></svg><h3>No celular e no computador</h3><p>Comece no computador e continue no celular, do ponto onde parou.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO ============ -->
+<section class="metodo" id="metodo" aria-labelledby="t-metodo">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">O método</p>
+      <h2 class="titulo" id="t-metodo">Não é só uma agenda. É como a memória funciona.</h2>
+      <p class="sub">O SIPC nasceu de uma pesquisa sobre aprendizagem autodirigida e junta quatro ideias com base na ciência da aprendizagem.</p>
+    </div>
+    <div class="pilares">
+      <div><b>Repetição espaçada</b><p>Revisar em intervalos crescentes fixa o conteúdo por mais tempo do que reler tudo de uma vez.</p></div>
+      <div><b>Prioridade por peso</b><p>Seu tempo vai primeiro para o que mais pesa na prova.</p></div>
+      <div><b>Prática ativa</b><p>Responder questões ensina mais do que só ler. Por isso todo assunto termina em prática.</p></div>
+      <div><b>Autorregulação</b><p>Você vê o que já cobriu, o que falta e onde erra, e decide com dados.</p></div>
+    </div>
+    <div class="regua" aria-label="Ciclo de revisão de um assunto">
+      <span>Estudou</span><i></i><span>24 h</span><i></i><span>7 dias</span><i></i><span>30 dias</span><i></i><span class="fim">Consolidado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TELAS ============ -->
+<section aria-labelledby="t-telas">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Por dentro</p>
+      <h2 class="titulo" id="t-telas">Veja as telas.</h2>
+      <p class="sub">Exemplos com um concurso fictício.</p>
+    </div>
+    <div class="galeria-nav"><button type="button" data-g="-1" aria-label="Tela anterior"><svg class="ico"><use href="#i-esq"/></svg></button><button type="button" data-g="1" aria-label="Próxima tela"><svg class="ico"><use href="#i-dir"/></svg></button></div>
+    <div class="galeria" id="galeria" tabindex="0" aria-label="Galeria de telas, role para o lado">
+      <figure><div class="janela"><img src="telas/08-estudo-teoria.jpg" width="1280" height="800" alt="Teoria de um assunto, com resumos" loading="lazy"></div><figcaption><b>Teoria</b><span class="dim">Resumo de 1 e de 5 minutos, com exemplos do dia a dia.</span></figcaption></figure>
+      <figure><div class="janela"><img src="telas/09-estudo-mapa.jpg" width="1280" height="800" alt="Mapa visual do assunto" loading="lazy"></div><figcaption><b>Mapa visual</b><span class="dim">A cola rápida para revisar em minutos.</span></figcaption></figure>
+      <figure><div class="janela"><img src="telas/10-estudo-questoes.jpg" width="1280" height="800" alt="Questões no estilo da banca" loading="lazy"></div><figcaption><b>Questões</b><span class="dim">No estilo da banca, com gabarito comentado.</span></figcaption></figure>
+      <figure><div class="janela"><img src="telas/11-estudo-revisao.jpg" width="1280" height="800" alt="Revisão com flashcards e checklist" loading="lazy"></div><figcaption><b>Revisão</b><span class="dim">Checklist de 30 segundos e flashcards.</span></figcaption></figure>
+      <figure><div class="janela"><img src="telas/13-trilha.jpg" width="1280" height="800" alt="Trilha com os próximos dias de estudo" loading="lazy"></div><figcaption><b>Trilha</b><span class="dim">O caminho inteiro até a prova.</span></figcaption></figure>
+      <figure><div class="janela"><img src="telas/15-painel.jpg" width="1280" height="2212" alt="Painel de evolução" loading="lazy"></div><figcaption><b>Painel</b><span class="dim">Conteúdo coberto, acertos e ritmo.</span></figcaption></figure>
+      <figure><div class="janela"><img src="telas/19-datas.jpg" width="1280" height="800" alt="Datas do concurso" loading="lazy"></div><figcaption><b>Datas</b><span class="dim">Inscrição, isenção e prova, direto na sua agenda.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRANSPARÊNCIA ============ -->
+<section style="padding-top:0" aria-labelledby="t-claro">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Sem letra miúda</p>
+      <h2 class="titulo" id="t-claro">O que você precisa saber antes de começar.</h2>
+    </div>
+    <div class="claro">
+      <div><svg class="ico"><use href="#i-ia"/></svg><div><b>O conteúdo é gerado por IA</b><p>A IA erra às vezes. Por isso o SIPC mostra a fonte quando ela existe, não inventa dado sem fonte e marca o que é estimativa. Achou um erro? O botão Reportar fica em toda tela.</p></div></div>
+      <div><svg class="ico"><use href="#i-escudo"/></svg><div><b>Seus dados são seus</b><p>Guardamos o necessário para o seu plano funcionar. O que é coletado, para quê e como pedir a exclusão está no <a href="../privacidade.html">aviso de privacidade</a>.</p></div></div>
+      <div><svg class="ico"><use href="#i-balao"/></svg><div><b>Versão beta</b><p>O SIPC está sendo construído junto com quem estuda. Cada sugestão enviada entra na lista do que vamos melhorar.</p></div></div>
+      <div><svg class="ico"><use href="#i-doc"/></svg><div><b>Gratuito na beta</b><p>Nesta fase não há cobrança nem cartão de crédito. Se isso mudar, avisamos antes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREATORS ============ -->
+<section style="padding-top:0" aria-labelledby="t-banda">
+  <div class="wrap">
+    <div class="banda">
+      <div><p class="olho">Para quem ensina</p><h2 id="t-banda">Professor, aprovado ou creator? Leve o SIPC para os seus alunos.</h2><p class="dim">Suas trilhas e seu conteúdo autoral, com plano diário, questões e revisão para cada aluno.</p></div>
+      <a class="btn" href="creators.html">Quero saber mais</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERGUNTAS ============ -->
+<section id="perguntas" style="padding-top:0" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="cab centro">
+      <p class="olho">Perguntas</p>
+      <h2 class="titulo" id="t-faq">Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Preciso pagar alguma coisa?</summary><p>Não. Durante a versão beta o SIPC é gratuito e não pede cartão.</p></details>
+      <details><summary>Funciona para qualquer prova?</summary><p>Funciona para provas que têm um documento oficial com o conteúdo: edital de concurso, edital de vestibular, programa de disciplina ou guia de certificação. Concursos públicos são o caminho mais testado até agora.</p></details>
+      <details><summary>E se eu faltar alguns dias?</summary><p>O plano se reorganiza a partir de hoje. Nada de matéria acumulada nem cronograma para refazer.</p></details>
+      <details><summary>As questões são copiadas de sites de questões?</summary><p>Não. As questões são inéditas, criadas no estilo da banca. Questão real só aparece quando vem de prova oficial publicada, sempre com a fonte.</p></details>
+      <details><summary>Posso estudar para mais de uma prova?</summary><p>Sim. Cada prova vira uma trilha com o seu edital, a sua banca e o seu ritmo, e você troca entre elas no menu.</p></details>
+      <details><summary>Posso testar sem criar conta?</summary><p>Pode. Na entrada, escolha "Só quero conhecer, sem conta". Nada fica salvo; para guardar sua trilha, crie a conta depois.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAMADA FINAL ============ -->
+<section class="final publicos" aria-labelledby="t-final">
+  <div class="wrap">
+    <h2 class="titulo" id="t-final">Pegue o seu edital. O resto a gente organiza.</h2>
+    <p class="sub">Em 3 minutos sua trilha fica pronta e você já sabe o que estudar hoje.</p>
+    <a class="btn" href="../?entrar">Começar minha jornada</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SIPC · versão beta</span>
+    <span><a href="creators.html">Para creators</a> · <a href="../privacidade.html">Aviso de privacidade</a> · <a href="../?entrar">Entrar</a></span>
+  </div>
+</footer>
+
+<script>
+// Topo ganha uma linha quando a página rola.
+const topo = document.getElementById('topo');
+addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 8), {passive:true});
+
+// Abas "Qual é a sua prova?" (teclado: setas, Home e End). O hash #concurso etc. abre a aba certa.
+const abas = [...document.querySelectorAll('.aba')];
+function abrir(aba, foco){
+  abas.forEach(a => {
+    const on = a === aba;
+    a.setAttribute('aria-selected', on);
+    a.tabIndex = on ? 0 : -1;
+    document.getElementById(a.getAttribute('aria-controls')).hidden = !on;
+  });
+  if(foco) aba.focus();
+}
+abas.forEach((a, i) => {
+  a.addEventListener('click', () => abrir(a));
+  a.addEventListener('keydown', e => {
+    const n = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:abas.length-1}[e.key];
+    if(n === undefined) return;
+    e.preventDefault();
+    abrir(abas[(n + abas.length) % abas.length], true);
+  });
+});
+const doHash = abas.find(a => '#' + a.id.slice(2) === location.hash);
+if(doHash){ abrir(doHash); addEventListener('load', () => document.getElementById('para-quem').scrollIntoView()); }
+
+// Galeria: setas rolam uma tela por vez.
+const gal = document.getElementById('galeria');
+document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
+  const passo = gal.querySelector('figure').offsetWidth + 18;
+  gal.scrollBy({left: passo * Number(b.dataset.g), behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
