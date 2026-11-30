@@ -48,125 +48,13 @@ service cloud.firestore {
       allow update, delete: if admin();
     }
 
-    // Panorama do concurso a partir do site oficial do órgão (v1.13),
-    // compartilhado por órgão e cargo: a varredura acontece uma vez só.
     // Contato de creators (site/creators.html): qualquer pessoa só CRIA; ler,
     // mudar e apagar só o admin. Campos e tamanhos fechados contra lixo.
     match /contatosCreators/{id} {
       allow create: if request.resource.data.keys().hasOnly(['nome', 'email', 'whatsapp', 'perfil', 'area', 'audiencia',
                                                              'link', 'mensagem', 'aceite', 'origem', 'status', 'criadoEm'])
         && texto(request.resource.data.nome, 120) && request.resource.data.nome.size() >= 2
-        && texto(request.resource.data.email, 160) && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}
-      allow read: if logado();
-      allow create: if logado()
-        && request.resource.data.keys().hasOnly(['json', 'orgao', 'cargo', 'site', 'uid', 'criadoEm'])
-        && request.resource.data.uid == request.auth.uid
-        && texto(request.resource.data.json, 60000)
-        && texto(request.resource.data.orgao, 200)
-        && texto(request.resource.data.cargo, 200)
-        && texto(request.resource.data.site, 200);
-      allow update, delete: if admin();
-    }
-
-    // Vídeos por tópico (busca no YouTube), compartilhados como o conteúdo.
-    match /videos/{id} {
-      allow read: if logado();
-      allow create: if logado()
-        && request.resource.data.keys().hasOnly(['itens', 'materia', 'topico', 'uid', 'criadoEm'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.itens is list && request.resource.data.itens.size() <= 8
-        && texto(request.resource.data.materia, 300)
-        && texto(request.resource.data.topico, 300);
-      allow update, delete: if admin();
-    }
-
-    // Reportes de bug e melhoria: o aluno cria em seu nome e lê/apaga só os
-    // próprios (v1.9: "Meus reportes"); o admin lê, altera e apaga todos.
-    // Cada campo é conferido porque o admin vê tudo isto na tela: o e-mail tem
-    // de ser o do login (ninguém reporta em nome de outro) e o print só pode
-    // ser a imagem JPEG que o próprio app gera.
-    // Campos da v1.9 (impacto, versao, rastro, erros, auto) são opcionais, para
-    // uma página antiga ainda aberta continuar conseguindo reportar.
-    match /feedback/{id} {
-      allow create: if logado()
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'nome', 'tipo', 'texto', 'tela', 'disp', 'trilha', 'print',
-                                                  'sev', 'area', 'valor', 'esforco', 'status', 'modoTeste', 'criadoEm',
-                                                  'impacto', 'versao', 'rastro', 'erros', 'auto'])
-        && request.resource.data.get('impacto', null) in [null, 'bloqueia', 'atrapalha', 'incomoda']
-        && texto(request.resource.data.get('versao', ''), 20)
-        && request.resource.data.get('rastro', []) is list && request.resource.data.get('rastro', []).size() <= 20
-        && request.resource.data.get('erros', []) is list && request.resource.data.get('erros', []).size() <= 5
-        && request.resource.data.get('auto', {}) is map && request.resource.data.get('auto', {}).keys().hasOnly(['valor', 'esforco', 'area'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.email == request.auth.token.email
-        && request.resource.data.tipo in ['bug', 'melhoria']
-        && texto(request.resource.data.texto, 4000) && request.resource.data.texto.size() > 0
-        && texto(request.resource.data.nome, 120)
-        && texto(request.resource.data.tela, 120)
-        && texto(request.resource.data.disp, 40)
-        && texto(request.resource.data.trilha, 200)
-        && texto(request.resource.data.area, 60)
-        && (request.resource.data.print == null
-            || (texto(request.resource.data.print, 640000)
-                && request.resource.data.print.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')))
-        && (request.resource.data.sev == null || request.resource.data.sev in ['alta', 'media', 'baixa'])
-        && request.resource.data.valor is int && request.resource.data.valor >= 1 && request.resource.data.valor <= 5
-        && request.resource.data.esforco is int && request.resource.data.esforco >= 1 && request.resource.data.esforco <= 3
-        && request.resource.data.status == 'novo'
-        && request.resource.data.modoTeste is bool
-        && request.resource.data.criadoEm == request.time;
-      // O aluno só lê e apaga os próprios. A consulta do app filtra por uid;
-      // uma consulta sem esse filtro é recusada inteira.
-      allow read, delete: if admin() || (logado() && resource.data.uid == request.auth.uid);
-      // Só o admin altera, e só a gestão da fila: status, prioridade, resposta e
-      // a retirada do print. O que o aluno mandou (texto, print, rastro) não muda.
-      allow update: if admin()
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'motivo', 'resposta', 'valor', 'esforco', 'area', 'print', 'resolvidoEm', 'atualizadoEm'])
-        && request.resource.data.status in ['novo', 'triado', 'andamento', 'resolvido', 'nao-vamos']
-        && texto(request.resource.data.get('motivo', ''), 300)
-        && texto(request.resource.data.get('resposta', ''), 500)
-        && request.resource.data.valor is int && request.resource.data.valor >= 1 && request.resource.data.valor <= 5
-        && request.resource.data.esforco is int && request.resource.data.esforco >= 1 && request.resource.data.esforco <= 3
-        && texto(request.resource.data.area, 60)
-        && (!('print' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.print == null);
-    }
-
-    // v1.10: indicadores de desenvolvimento (horas, tokens e custo de construir o
-    // SIPC). Só o admin lê e grava, e só este documento; nenhum aluno vê.
-    // Só totais: o app confere o arquivo antes (js/nucleo/metricasdev.js).
-    // v1.12: além do admin, grava quem tem a chave de envio, guardada só no PC do
-    // Victor (%USERPROFILE%\.sipc\indicadores.json). Aqui fica só o SHA-256 dela,
-    // que não permite descobrir a chave. A chave não dá leitura de nada: ler
-    // continua só com o login do Victor. Para trocar a chave, gerar outra e
-    // colar o novo hash aqui.
-    function metricasValidas() {
-      let d = request.resource.data;
-      return d.keys().hasOnly(['geradoEm', 'inicio', 'fim', 'sessoes', 'diasAtivos', 'horasClaude', 'horasManuais',
-                               'horasPorCategoria', 'pedidos', 'tokens', 'tokensTotal', 'custoUsd', 'linhasMais',
-                               'linhasMenos', 'ferramentas', 'commits', 'indicadores', 'semanas', 'salvoEm',
-                               'horasParalelas', 'commitsMais', 'commitsMenos', 'cotacaoDolar', 'valorHora', 'chave'])
-        && texto(d.geradoEm, 40)
-        && d.semanas is map && d.semanas.size() <= 104
-        && d.salvoEm == request.time;
-    }
-    function chaveDeEnvio() {
-      return request.resource.data.get('chave', '') is string
-        && hashing.sha256(request.resource.data.get('chave', ''))
-           == b'\x60\x53\xd4\x81\x37\x15\x0a\x85\xe5\x16\xf0\x53\x84\x41\xff\xda\x1e\xca\xf1\x03\x17\xae\xc8\x03\x78\x81\x39\x9b\x33\xb7\x54\x24';
-    }
-    match /admin/{id} {
-      allow read: if admin() && id == 'metricas-dev';
-      allow create, update: if id == 'metricas-dev' && metricasValidas() && (admin() || chaveDeEnvio());
-    }
-
-    // Tudo o mais fica bloqueado: uma coleção criada por engano não nasce aberta.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
-)
+        && texto(request.resource.data.email, 160) && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
         && texto(request.resource.data.whatsapp, 30)
         && request.resource.data.perfil in ['professor', 'aprovado', 'creator', 'cursinho', 'outro']
         && texto(request.resource.data.area, 160) && request.resource.data.area.size() >= 2
@@ -180,6 +68,8 @@ service cloud.firestore {
       allow read, update, delete: if admin();
     }
 
+    // Panorama do concurso a partir do site oficial do órgão (v1.13),
+    // compartilhado por órgão e cargo: a varredura acontece uma vez só.
     match /panoramas/{id} {
       allow read: if logado();
       allow create: if logado()
