@@ -136,7 +136,7 @@ function htmlPanorama(onde){
   // Link da inscrição: o endereço do próprio edital (página do concurso na banca).
   const insc = ed.inscricao ? `<a class="btn pinscricao" href="${escHtml(ed.inscricao)}" target="_blank" rel="noopener noreferrer" onclick="ev('panorama-inscricao', this.href)">Fazer a inscrição ${PAN_ICO_LINK}</a>` : '';
   const kpis = PAN_KPIS.map(c => { const it = um(c);
-    if(!it) return c === 'taxa' && insc ? `<div class="pkpi"><small>Inscrição</small><b>Site da banca</b><span class="pdet">endereço indicado no edital</span>${insc}</div>` : '';
+    if(!it) return c === 'taxa' && insc ? `<div class="pkpi"><small>Inscrição</small><b>Pela internet</b><span class="pdet">no endereço indicado no edital</span>${insc}</div>` : '';
     return `<div class="pkpi ${c === 'salario' ? 'destaque' : ''}"><small>${escHtml(SIPC.panorama.CAMPOS[c])}</small><b>${escHtml(it.valor)}</b>${it.detalhe ? `<span class="pdet">${escHtml(it.detalhe)}</span>` : ''}
       <span class="pref-l">${panSelo(P, it)}</span>${panConferir(P, it)}${c === 'taxa' ? insc : ''}</div>`; }).join('');
 
