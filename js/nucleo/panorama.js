@@ -86,12 +86,13 @@ export function siteOficial(url) {
 // Varredura: dos links de uma página do órgão, os que provavelmente falam de
 // carreira, salário e regras do servidor. Só do mesmo site, sem repetir.
 const BOAS = [
-  [/tabela.{0,20}(venciment|remunera|salari|subsidio)/, 6], [/plano.{0,15}(cargo|carreira)/, 6], [/(venciment|remunera|subsidio)/, 4],
-  [/carreira|progress|promoc/, 4], [/estatuto|regime juridico/, 3], [/teletrabalho|home ?office|trabalho remoto/, 4],
-  [/previdenc|rpps|aposentad/, 3], [/servidor|recursos humanos|gestao de pessoas|\brh\b/, 2], [/concurso/, 2],
-  [/legislac|lei |leis|resoluc|portaria/, 1], [/transparenc/, 1], [/beneficio|auxilio/, 3],
+  [/tabela.{0,20}(venciment|remunera|salari|subsidio)/, 6], [/plano.{0,15}(cargo|carreira)/, 6], [/estrutura.{0,5}remunerat/, 6],
+  [/(venciment|remunera|subsidio)/, 4], [/cargos? efetivos?/, 4], [/carreira|progressao|promocao funcional/, 3], [/estatuto|regime juridico/, 3],
+  [/teletrabalho|home ?office|trabalho remoto/, 4], [/previdenc|rpps|aposentad/, 3], [/beneficio|auxilio/, 3],
+  [/servidor|recursos humanos|gestao de pessoas|\brh\b|quadro de pessoal|\bpessoal\b/, 2], [/concurso/, 2],
+  [/transparenc/, 2], [/legislac|\blei\b|\bleis\b|resoluc|portaria/, 1],
 ];
-const RUINS = /noticia|evento|galeria|foto|video|login|entrar|facebook|instagram|twitter|youtube|whatsapp|mailto:|tel:|javascript:|\.(jpg|png|gif|zip|docx?|xlsx?)$/;
+const RUINS = /noticia|evento|galeria|foto|video|login|entrar|facebook|instagram|twitter|youtube|whatsapp|mailto:|tel:|javascript:|\b(jpg|png|gif|zip|docx?|xlsx?)$/;
 
 export function linksRelevantes(links, base, max = 12) {
   let host;
@@ -102,13 +103,22 @@ export function linksRelevantes(links, base, max = 12) {
     try { u = new URL(l.href, base); } catch { continue; }
     if (!/^https?:$/.test(u.protocol) || u.hostname.replace(/^www\./, '') !== host) continue;
     u.hash = '';
-    const alvo = normalizar((l.texto || '') + ' ' + decodeURIComponent(u.pathname));
+    // No endereço, "-", "_" e "/" separam palavras ("/gestao-de-pessoas").
+    let caminho = u.pathname; try { caminho = decodeURIComponent(caminho); } catch (e) {}
+    const alvo = normalizar((l.texto || '') + ' ' + caminho.replace(/[-_/.+]+/g, ' ') + (/\.pdf$/i.test(u.pathname) ? ' .pdf' : ''));
     if (RUINS.test(alvo) || vistos.has(u.href)) continue;
     const nota = BOAS.reduce((n, [re, p]) => n + (re.test(alvo) ? p : 0), 0) + (/\.pdf$/i.test(u.pathname) ? 1 : 0);
     if (nota < 2) continue;
     vistos.add(u.href); saida.push({ url: u.href, nota, pdf: /\.pdf$/i.test(u.pathname) });
   }
   return saida.sort((a, b) => b.nota - a.nota).slice(0, max);
+}
+
+// Endereços do mapa do site (sitemap.xml): páginas e, num índice, outros mapas.
+export function lerSitemap(xml) {
+  const locs = [...String(xml || '').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map(m => m[1].replace(/&amp;/g, '&'));
+  const indice = /<sitemapindex/i.test(xml || '');
+  return { mapas: indice ? locs : [], paginas: indice ? [] : locs };
 }
 
 // Trechos de uma página longa que interessam ao panorama, para caber na IA.
@@ -132,5 +142,21 @@ export function dataDaFonte(ultimaModificacao, texto) {
   const anos = (String(texto || '').match(/\b20[0-3]\d\b/g) || []).map(Number).filter(a => a <= new Date().getFullYear());
   return anos.length ? `${Math.max(...anos)}-01-01` : '';
 }
+
+// Site do órgão citado no edital: o domínio público que mais aparece, fora
+// os das bancas (o edital fala muito do site da banca).
+const DOMINIO_BANCA = /(fgv|vunesp|fcc|ibfc|cesgranrio|cebraspe|cespe|idecan|aocp|consulplan|fundatec|quadrix|ibade|objetiva|selecon|ibam|fepese|cetro|iades|institutoaocp)\./;
+export function sitesNoEdital(texto) {
+  const contagem = new Map();
+  for (const m of String(texto || '').matchAll(/(?:https?:\/\/)?((?:[a-z0-9-]+\.)+(?:gov|jus|leg|mp|def|mil|edu|org)\.br)\b/gi)) {
+    const host = m[1].toLowerCase().replace(/^www\./, '');
+    if (DOMINIO_BANCA.test(host)) continue;
+    contagem.set(host, (contagem.get(host) || 0) + 1);
+  }
+  return [...contagem.entries()].sort((a, b) => b[1] - a[1]).map(([h]) => 'https://' + h);
+}
+
+// Campos que o edital não trouxe: a varredura do site do órgão procura só eles e a carreira.
+export const faltando = itens => Object.keys(CAMPOS).filter(c => c !== 'beneficio' && !(itens || []).some(i => i.campo === c));
 
 export const idPanorama = (orgao, cargo) => ('p__' + normalizar(orgao + '__' + cargo).replace(/[^a-z0-9_]+/g, '-')).slice(0, 140);

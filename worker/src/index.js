@@ -85,7 +85,7 @@ export default {
     if (!corpo) return erro(413, 'arquivo grande demais', origem);
 
     const resposta = new Response(corpo, { headers: {
-      'Content-Type': tipo === 'pdf' ? 'application/pdf' : 'text/html; charset=' + ((/charset=([\w-]+)/i.exec(r.headers.get('Content-Type') || '') || [])[1] || 'utf-8'),
+      'Content-Type': tipo === 'pdf' ? 'application/pdf' : tipo === 'xml' ? 'application/xml' : 'text/html; charset=' + ((/charset=([\w-]+)/i.exec(r.headers.get('Content-Type') || '') || [])[1] || 'utf-8'),
       'X-Url-Final': r.url, 'X-Modificado': r.headers.get('Last-Modified') || '', 'X-Tipo': tipo,
       'Cache-Control': 'max-age=604800', // 7 dias
     } });

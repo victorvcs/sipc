@@ -48,6 +48,20 @@ service cloud.firestore {
       allow update, delete: if admin();
     }
 
+    // Panorama do concurso a partir do site oficial do órgão (v1.13),
+    // compartilhado por órgão e cargo: a varredura acontece uma vez só.
+    match /panoramas/{id} {
+      allow read: if logado();
+      allow create: if logado()
+        && request.resource.data.keys().hasOnly(['json', 'orgao', 'cargo', 'site', 'uid', 'criadoEm'])
+        && request.resource.data.uid == request.auth.uid
+        && texto(request.resource.data.json, 60000)
+        && texto(request.resource.data.orgao, 200)
+        && texto(request.resource.data.cargo, 200)
+        && texto(request.resource.data.site, 200);
+      allow update, delete: if admin();
+    }
+
     // Vídeos por tópico (busca no YouTube), compartilhados como o conteúdo.
     match /videos/{id} {
       allow read: if logado();

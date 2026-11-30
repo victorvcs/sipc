@@ -6,6 +6,7 @@ import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralha
 import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js';
 import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js';
 import { lerConteudo, gravarConteudo } from './store.js';
+import { validarPanorama } from './nucleo/panorama.js';
 
 export { resumoErro, erroAppCheck } from './nucleo/iautil.js';
 
@@ -73,6 +74,30 @@ export async function extrairCronograma(texto) {
     validar: o => validarCronograma(o.cronograma),
     user: 'Você recebe um edital, uma retificação ou um cronograma de concurso (às vezes em mais de um arquivo; junte as datas de todos e, se houver conflito, vale a do arquivo mais recente, como a retificação). Devolva "cronograma": ' + PEDIDO_CRONOGRAMA +
       '\nResponda SOMENTE com JSON: {"cronograma":[{"evento":"","inicio":"","fim":""}]}\n\nTEXTO:\n' + trecho,
+  });
+}
+
+/* ---------- panorama do concurso (v1.13) ---------- */
+
+const CAMPOS_PANORAMA = 'salario (salário ou vencimento inicial), beneficio (auxílios, um por item), vagas, carga (carga horária), taxa (taxa de inscrição), ' +
+  'requisito (escolaridade e formação exigidas, por extenso: ex. "Bacharelado em Direito", e registro em conselho se houver), regime (estatutário, CLT…), ' +
+  'previdencia, teletrabalho, lotacao (onde pode trabalhar), atribuicoes (o que faz, em uma frase), prova (etapas e formato), probatorio (estágio probatório)';
+
+// fontes: [{ id, rotulo, texto }]. Devolve só o que tiver trecho conferido (validarPanorama).
+export async function extrairPanorama({ fontes, cargo, campos }) {
+  const blocos = fontes.map(f => `### FONTE ${f.id} (${f.rotulo})\n${f.texto}`).join('\n\n');
+  return gerarJSON({
+    maxTokens: 4000,
+    validar: o => validarPanorama(o, fontes),
+    user:
+      'Você monta o panorama de um concurso para o candidato decidir se vale a pena. Cargo: "' + cargo + '".\n' +
+      'Use SOMENTE as fontes abaixo. Para cada dado, copie em "trecho" as palavras EXATAS da fonte (20 a 300 caracteres), sem resumir nem corrigir, ' +
+      'e diga a "fonte" (o id). Dado que não está nas fontes fica de fora: nunca estime, calcule nem complete com conhecimento próprio. ' +
+      'Considere só o cargo pedido; ignore os outros cargos.\n' +
+      '- "orgao": nome do órgão ou instituição que contrata; "site": endereço do site oficial do órgão se aparecer escrito;\n' +
+      '- "itens": campos ' + (campos ? campos.join(', ') : CAMPOS_PANORAMA) + '. Cada item: {"campo","valor" (curto, até 80 caracteres, ex. "R$ 6.200,00"),"detalhe" (opcional),"trecho","ref" (item ou anexo, ex. "item 2.3", se houver),"fonte"};\n' +
+      '- "carreira": a progressão do cargo, do nível inicial ao final, se alguma fonte trouxer a tabela: [{"nivel","quando" (tempo ou requisito para chegar, se constar),"valor","trecho","fonte"}].\n' +
+      'Responda SOMENTE com JSON: {"orgao":"","site":"","itens":[],"carreira":[]}\n\n' + blocos,
   });
 }
 

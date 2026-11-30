@@ -108,6 +108,13 @@ export async function apagarVideosVencidos(vencido) {
 export const lerConteudo = id => ler(doc(db, 'conteudos', id));
 export const gravarConteudo = (id, dados) => gravar(doc(db, 'conteudos', id), dados);
 
+/* panorama do concurso (v1.13): o do edital fica na trilha do aluno; o que
+   veio do site do órgão é compartilhado por órgão e cargo, como o conteúdo. */
+export const lerPanoramaTrilha = (uid, tid) => ler(doc(db, 'users', uid, 'trilhas', tid, 'panorama', 'atual'));
+export const salvarPanoramaTrilha = (uid, tid, dados) => gravar(doc(db, 'users', uid, 'trilhas', tid, 'panorama', 'atual'), { ...dados, salvoEm: agora() }, true);
+export const lerPanoramaOrgao = id => ler(doc(db, 'panoramas', id));
+export const gravarPanoramaOrgao = (id, dados) => gravar(doc(db, 'panoramas', id), dados, true);
+
 /* feedback: sempre chega ao Victor, inclusive em modo teste (é para isso que o modo existe) */
 export async function enviarFeedback(dados) {
   await addDoc(collection(db, 'feedback'), { ...dados, modoTeste: teste, criadoEm: serverTimestamp() });

@@ -77,10 +77,14 @@ test('varredura: links do mesmo site que falam de carreira e salário', () => {
     { href: 'https://www.facebook.com/orgao', texto: 'Facebook' },
     { href: '/teletrabalho', texto: 'Portaria de teletrabalho' },
     { href: '/rh/plano-de-cargos#topo', texto: 'Plano de cargos' },
+    { href: '/foto-do-servidor.jpg', texto: 'Servidor do mês' },
   ];
   const r = linksRelevantes(links, 'https://www.orgao.gov.br/');
   assert.deepEqual(r.map(x => new URL(x.url).pathname), ['/servidor/tabela-de-vencimentos.pdf', '/rh/plano-de-cargos', '/teletrabalho']);
   assert.ok(r[0].pdf);
+  // Link sem texto: o endereço basta.
+  assert.equal(linksRelevantes([{ href: '/gestao-de-pessoas', texto: '' }], 'https://www.tjrj.jus.br/').length, 1);
+  assert.equal(linksRelevantes([{ href: '/web/comites-de-promocao-de-igualdade', texto: 'Comitê de promoção da igualdade' }], 'https://www.tjrj.jus.br/').length, 0);
 });
 
 test('trechos úteis: o que fala de salário e do cargo, dentro do limite', () => {
@@ -95,6 +99,15 @@ test('data da fonte: cabeçalho do site, data no texto ou ano', () => {
   assert.equal(dataDaFonte('', 'Publicada em 12/03/2025.'), '2025-03-12');
   assert.equal(dataDaFonte('', 'Tabela 2023 e reajuste 2024'), '2024-01-01');
   assert.equal(dataDaFonte('', 'sem data'), '');
+});
+
+test('site do órgão no edital: o mais citado, sem o da banca', async () => {
+  const { sitesNoEdital, faltando } = await import('../js/nucleo/panorama.js');
+  const t = 'Inscrições em https://conhecimento.fgv.br/concursos/x. Publicações em www.italva.rj.gov.br e no Diário (www.italva.rj.gov.br/diario). Recursos: conhecimento.fgv.br. Lei em www.alerj.rj.gov.br.';
+  assert.deepEqual(sitesNoEdital(t), ['https://italva.rj.gov.br', 'https://alerj.rj.gov.br']);
+  assert.deepEqual(sitesNoEdital('sem site'), []);
+  assert.ok(faltando([{ campo: 'salario' }]).includes('previdencia'));
+  assert.ok(!faltando([{ campo: 'salario' }]).includes('salario'));
 });
 
 test('id do panorama por órgão e cargo, estável', () => {

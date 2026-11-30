@@ -47,5 +47,6 @@ export function robotsPermite(robots, caminho, agente = 'sipc-panorama') {
   return !melhor || melhor.permite;
 }
 
-export const LIMITES = { html: 2 * 1024 * 1024, pdf: 15 * 1024 * 1024, tempoMs: 12000 };
-export const tipoAceito = ct => /text\/html|application\/xhtml|text\/plain/.test(ct || '') ? 'html' : /application\/pdf/.test(ct || '') ? 'pdf' : null;
+export const LIMITES = { html: 2 * 1024 * 1024, xml: 3 * 1024 * 1024, pdf: 15 * 1024 * 1024, tempoMs: 12000 };
+// xml: o mapa do site (sitemap.xml), que lista as páginas sem precisar navegar.
+export const tipoAceito = ct => /text\/html|application\/xhtml|text\/plain/.test(ct || '') ? 'html' : /application\/pdf/.test(ct || '') ? 'pdf' : /(application|text)\/xml/.test(ct || '') ? 'xml' : null;

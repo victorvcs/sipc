@@ -41,3 +41,8 @@ test('tipos aceitos', () => {
   assert.equal(tipoAceito('application/pdf'), 'pdf');
   assert.equal(tipoAceito('image/png'), null);
 });
+
+test('mapa do site (xml) é aceito', () => {
+  assert.equal(tipoAceito('application/xml'), 'xml');
+  assert.equal(tipoAceito('text/xml; charset=utf-8'), 'xml');
+});
