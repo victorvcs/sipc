@@ -8,12 +8,30 @@
    Script comum, carregado depois do app.js. */
 let SIM = null; // {status:'gerando'|'fazendo'|'pausado'|'resultado'|'erro', ...}
 let SIM_RELOGIO = null;
-const SIM_LOCAL = () => 'sipc::simulado::' + (S.trilhaAtual || 'sem');
-const simGuardar = () => { try{ if(SIM && SIM.status !== 'gerando') localStorage.setItem(SIM_LOCAL(), JSON.stringify(SIM)); else localStorage.removeItem(SIM_LOCAL()); }catch(e){} };
-const simApagarLocal = () => { try{ localStorage.removeItem(SIM_LOCAL()); }catch(e){} };
+// v1.18.1: cada simulado pertence a uma trilha (SIM.trilha). Ao trocar de
+// trilha, o da outra fica guardado no aparelho com a chave dela e a tela
+// mostra o simulado da trilha aberta.
+const trilhaDoSim = () => S.trilhaAtual || 'sem';
+const SIM_LOCAL = (tid = trilhaDoSim()) => 'sipc::simulado::' + tid;
+const simGuardar = () => { if(!SIM) return; const k = SIM_LOCAL(SIM.trilha || trilhaDoSim());
+  try{ if(SIM.status === 'fazendo' || SIM.status === 'pausado') localStorage.setItem(k, JSON.stringify(SIM)); else localStorage.removeItem(k); }catch(e){} };
+const simApagarLocal = (tid) => { try{ localStorage.removeItem(SIM_LOCAL(tid || (SIM && SIM.trilha) || trilhaDoSim())); }catch(e){} };
 function simRecuperar(){
+  simDaTrilha();
   if(SIM) return;
-  try{ const s = JSON.parse(localStorage.getItem(SIM_LOCAL())); if(s && (s.status === 'fazendo' || s.status === 'pausado')) SIM = s; }catch(e){}
+  try{ const s = JSON.parse(localStorage.getItem(SIM_LOCAL())); if(s && (s.status === 'fazendo' || s.status === 'pausado')){
+    SIM = { ...s, trilha: trilhaDoSim() };
+    if(SIM.parado){ SIM.parado = false; SIM.desde = Date.now(); } // o relógio não correu enquanto estava em outra trilha
+    if(SIM.status === 'fazendo') iniciarRelogioSimulado();
+  } }catch(e){}
+}
+// Se o simulado na memória é de outra trilha, guarda o tempo dele e sai da tela.
+function simDaTrilha(){
+  if(!SIM || SIM.trilha === trilhaDoSim()) return;
+  if(SIM.status === 'fazendo'){ SIM.gasto = simGasto(); SIM.desde = Date.now(); SIM.parado = true; }
+  simGuardar(); clearInterval(SIM_RELOGIO);
+  SIM = null; S.simCorteEd = false; S.simCorteErro = null;
+  if(S.vista === 'simulado') S.vista = null;
 }
 
 // Questões e tempo da prova real, do panorama (lido do edital).
@@ -92,7 +110,8 @@ async function comecarSimulado(total){
   const pct = {}; Object.entries(acerto).forEach(([c, [a, t]]) => { pct[c] = t ? Math.round(a/t*100) : 100; });
   const plano = SIPC.simulado.distribuir(S.materias, total, { feito: S.E.feito, acerto: pct, chave });
   const pr = provaReal();
-  SIM = { status: 'gerando', total, plano, prontas: 0, partes: {}, falhas: 0, desde: Date.now(), minutos: SIPC.simulado.tempoDoSimulado(total, pr) };
+  const tid = trilhaDoSim();
+  SIM = { trilha: tid, status: 'gerando', total, plano, prontas: 0, partes: {}, falhas: 0, desde: Date.now(), minutos: SIPC.simulado.tempoDoSimulado(total, pr) };
   S.vista = 'simulado'; window.scrollTo(0,0); render();
   ev('simulado-inicio', total + ' questões');
   const id = SIM.desde;
@@ -114,12 +133,15 @@ async function comecarSimulado(total){
   if(!SIM || SIM.desde !== id) return;
   const questoes = plano.flatMap((_, k) => SIM.partes[k] || []);
   if(questoes.length < Math.ceil(total / 2)){
-    SIM = { status: 'erro', total, erro: SIM.ultimoErro || 'A IA não respondeu agora.', vieram: questoes.length };
+    SIM = { trilha: tid, status: 'erro', total, erro: SIM.ultimoErro || 'A IA não respondeu agora.', vieram: questoes.length };
     render(); return;
   }
-  SIM = { status: 'fazendo', total, questoes, resp: questoes.map(() => null), i: 0, minutos: Math.max(5, Math.round(SIM.minutos * questoes.length / total)),
+  SIM = { trilha: tid, status: 'fazendo', total, questoes, resp: questoes.map(() => null), i: 0, minutos: Math.max(5, Math.round(SIM.minutos * questoes.length / total)),
           gasto: 0, desde: Date.now(), pausaUsada: false, faltaram: total - questoes.length };
-  simGuardar(); render(); iniciarRelogioSimulado();
+  simGuardar();
+  // Trocou de trilha enquanto preparava: o simulado fica guardado para a trilha dele, parado.
+  if(tid !== trilhaDoSim()){ SIM.parado = true; simGuardar(); SIM = null; avisar('O simulado da outra trilha ficou pronto. Ele espera por você lá, na aba Simulado.'); return; }
+  render(); iniciarRelogioSimulado();
 }
 function atualizarPreparo(){
   const el = document.querySelector('.sim-preparo'); if(!el){ render(true); return; }
@@ -134,6 +156,7 @@ function iniciarRelogioSimulado(){
   clearInterval(SIM_RELOGIO);
   SIM_RELOGIO = setInterval(() => {
     if(!SIM || SIM.status !== 'fazendo'){ clearInterval(SIM_RELOGIO); return; }
+    if(SIM.trilha !== trilhaDoSim()){ simDaTrilha(); return; }
     const resta = SIM.minutos * 60 - simGasto();
     const el = document.querySelector('.sim-relogio b'); if(el) el.textContent = relogioTxt(resta);
     const box = document.querySelector('.sim-relogio'); if(box) box.classList.toggle('pouco', resta < 300);
@@ -201,6 +224,7 @@ function vistaSimulado(){
 /* ---------- correção ---------- */
 function entregarSimulado(acabouTempo){
   if(!SIM || (SIM.status !== 'fazendo' && SIM.status !== 'pausado')) return;
+  if(SIM.trilha !== trilhaDoSim()){ simDaTrilha(); return; } // nunca grava o resultado na trilha errada
   clearInterval(SIM_RELOGIO);
   const seg = Math.min(SIM.minutos * 60, simGasto());
   const res = SIPC.simulado.corrigir(SIM.questoes, SIM.resp, seg), hoje = hojeISO();

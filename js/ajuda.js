@@ -3,6 +3,9 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.18.1', data:'30/11/2026', itens:[
+    ['Simulado de cada trilha', 'Cada trilha tem o seu simulado: ao trocar de trilha, a aba Simulado mostra o simulado, a evolução e a nota de corte daquela trilha. Um simulado em andamento fica guardado na trilha dele, com o relógio parado até você voltar.'],
+  ]},
   {versao:'1.18', data:'30/11/2026', itens:[
     ['Simulado', 'Nova aba Simulado: escolha 10, 20 ou 30 questões, ou a prova completa do edital. As questões cobrem o edital todo, pelo peso de cada matéria, e o tempo corre como na prova. No fim, você vê a nota, o acerto por matéria, o gabarito comentado dos erros e a sua evolução. Os tópicos que você errou voltam para revisão.'],
     ['Nota de corte com fonte', 'Sabe a nota de corte de um concurso anterior? Informe com a fonte, e cada resultado mostra a distância até ela. O SIPC não calcula "chance de aprovação": sem as notas reais dos candidatos, seria um número inventado.'],
