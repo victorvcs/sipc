@@ -28,7 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.13.1 | pronta na branch `feature/v1.13.1` | — | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
+| 1.13.1 | publicada, em uso | tag `v1.13.1` | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
 | 1.13 | publicada | tag `v1.13` | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
 | 1.12 | publicada, em uso | tag `v1.12` | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
 
