@@ -166,11 +166,11 @@ function htmlPanorama(onde){
     <p class="pan-aviso">${ico('info')} <span>Cada dado saiu de uma fonte oficial, com o trecho. A leitura pode errar e as regras mudam: o que vale é o edital, as retificações e o próprio órgão. Confira antes de decidir.</span></p>
     ${varrendo}${avisoOrgao}
     ${kpis ? `<section class="pkpis" aria-label="Números principais">${kpis}</section>` : ''}
-    ${carreira}
     ${(() => { const h = por('historico');
       return `<section class="secao phist"><h2>Histórico do concurso</h2>
         ${h.length ? `<ul class="pitens">${h.map(it => panItem(P, it)).join('')}</ul>`
           : `<p class="dim" style="margin:0">${og.status === 'lendo' ? 'Procurando concursos anteriores, convocações e nomeações no site do órgão…' : 'Não encontrei no site do órgão publicações de concursos anteriores para este cargo (convocações, nomeações, cadastro de reserva).'}</p>`}</section>`; })()}
+    ${carreira}
     <div class="pgrade">
       ${grupo('Requisito', ['requisito'])}
       ${grupo('Gratificação por formação', ['gratificacao'])}
@@ -263,4 +263,76 @@ async function conferirNoEdital(k){
     visor.innerHTML = ''; visor.appendChild(canvas);
     if(primeiroY != null) visor.scrollTop = Math.max(0, primeiroY - 120);
   }catch(e){ soTrecho('Não consegui desenhar a página do PDF (' + (e.message || e) + '). Este é o trecho exato usado:'); }
+}
+
+/* ---------- modo demonstração (só no localhost) ----------
+   http://localhost:5502/?demo=panorama abre o app sem conta, numa trilha de
+   exemplo, na aba Concurso, com um concurso FICTÍCIO completo e um PDF de
+   edital gerado aqui mesmo. Serve para ver a tela sem gastar a IA (que o App
+   Check bloqueia no localhost). Fora do localhost não faz nada. */
+function pdfDeExemplo(paginas){
+  const objs = [], add = s => { objs.push(s); return objs.length; };
+  const fonte = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  const conts = paginas.map(linhas => { const c = 'BT /F1 11 Tf 50 780 Td 15 TL ' + linhas.map(l => '(' + l + ') Tj T*').join(' ') + ' ET'; return add('<< /Length ' + c.length + ' >>\nstream\n' + c + '\nendstream'); });
+  const pai = objs.length + conts.length + 1;
+  const kids = conts.map(c => add('<< /Type /Page /Parent ' + pai + ' 0 R /MediaBox [0 0 595 842] /Contents ' + c + ' 0 R /Resources << /Font << /F1 ' + fonte + ' 0 R >> >> >>'));
+  add('<< /Type /Pages /Kids [' + kids.map(k => k + ' 0 R').join(' ') + '] /Count ' + kids.length + ' >>');
+  const cat = add('<< /Type /Catalog /Pages ' + pai + ' 0 R >>');
+  let out = '%PDF-1.4\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  const x = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root ' + cat + ' 0 R >>\nstartxref\n' + x + '\n%%' + 'EOF';
+  return new File([out], 'edital-exemplo-ficticio.pdf', { type: 'application/pdf' });
+}
+async function demoPanorama(){
+  const pdf = pdfDeExemplo([
+    ['PREFEITURA DE EXEMPLO - EDITAL 01/2026 - DOCUMENTO FICTICIO', '1. DAS DISPOSICOES PRELIMINARES', '1.1 O concurso sera regido por este edital e executado pela banca FGV.', '1.2 Publicacoes oficiais: www.exemplo.rj.gov.br', '4.2 O valor da taxa de inscricao e de R$ 95,00.'],
+    ['2. DO CARGO E DA REMUNERACAO', '2.1 O concurso destina-se ao provimento de cargos efetivos.', '2.3 A remuneracao inicial do cargo de Analista Administrativo', 'e de R$ 6.200,00, acrescida de auxilio-alimentacao de R$ 900,00.', '2.4 O regime juridico dos cargos e o estatutario municipal.', '2.5 O servidor cumprira estagio probatorio de 3 anos.'],
+    ['ANEXO I - VAGAS E REQUISITOS', 'Analista Administrativo: 12 vagas, sendo 1 para PcD e 3 para negros.', 'Jornada de trabalho: 40 horas semanais.', 'Requisito: bacharelado em Administracao, Ciencias Contabeis ou Economia,', 'com registro no conselho de classe.'],
+    ['ANEXO II - ATRIBUICOES E LOTACAO', 'Analista Administrativo: elaborar e conferir documentos, acompanhar', 'processos e contratos e apoiar o planejamento do setor.', 'Lotacao: Secretaria de Fazenda, Secretaria de Saude e Gabinete do Prefeito.', '7.1 Prova objetiva com 60 questoes de 5 alternativas e prova discursiva.'],
+  ]);
+  const lido = await SIPC.lerArquivo(pdf);
+  const R = SIPC.panorama;
+  const it = (campo, valor, trecho, ref, detalhe) => ({ campo, valor, trecho, ref, detalhe: detalhe || '', fonte: 'edital' });
+  const ed = R.validarPanorama({ orgao: 'Prefeitura de Exemplo', cargo: 'Analista Administrativo', itens: [
+    it('salario', 'R$ 6.200,00', 'A remuneracao inicial do cargo de Analista Administrativo e de R$ 6.200,00', 'item 2.3', '+ auxílio-alimentação de R$ 900,00'),
+    it('vagas', '12', 'Analista Administrativo: 12 vagas, sendo 1 para PcD e 3 para negros', 'Anexo I', '1 PcD · 3 negros'),
+    it('carga', '40 h por semana', 'Jornada de trabalho: 40 horas semanais', 'Anexo I'),
+    it('taxa', 'R$ 95,00', 'O valor da taxa de inscricao e de R$ 95,00', 'item 4.2'),
+    it('requisito', 'Bacharelado em Administração, Ciências Contábeis ou Economia', 'Requisito: bacharelado em Administracao, Ciencias Contabeis ou Economia, com registro no conselho de classe', 'Anexo I', 'Com registro no conselho de classe.'),
+    it('beneficio', 'Auxílio-alimentação · R$ 900,00', 'acrescida de auxilio-alimentacao de R$ 900,00', 'item 2.3'),
+    it('regime', 'Estatutário (servidor público municipal)', 'O regime juridico dos cargos e o estatutario municipal', 'item 2.4'),
+    it('probatorio', 'Estágio probatório de 3 anos', 'O servidor cumprira estagio probatorio de 3 anos', 'item 2.5'),
+    it('atribuicoes', 'Elabora e confere documentos, acompanha processos e contratos e apoia o planejamento do setor', 'elaborar e conferir documentos, acompanhar processos e contratos e apoiar o planejamento do setor', 'Anexo II'),
+    it('lotacao', 'Secretaria de Fazenda · Secretaria de Saúde · Gabinete do Prefeito', 'Lotacao: Secretaria de Fazenda, Secretaria de Saude e Gabinete do Prefeito', 'Anexo II'),
+    it('prova', 'Objetiva (60 questões, 5 alternativas) e discursiva', 'Prova objetiva com 60 questoes de 5 alternativas e prova discursiva', 'item 7.1'),
+  ] }, [{ id: 'edital', texto: lido.completo }]);
+  ed.itens.forEach(i => { i.pagina = R.paginaDoTrecho(i.trecho, lido.paginasTexto); });
+  ed.site = 'https://exemplo.rj.gov.br';
+  const o = (campo, valor, fonte, detalhe) => ({ campo, valor, fonte, detalhe: detalhe || '', trecho: '' });
+  const og = { status: 'pronto', site: ed.site, varridas: 9,
+    fontes: [{ id: 's1', url: 'https://exemplo.rj.gov.br/rh/tabela-de-vencimentos-2026.pdf', titulo: 'Tabela de vencimentos 2026', data: '2026-03-10' },
+             { id: 's2', url: 'https://exemplo.rj.gov.br/rh/adicional-de-qualificacao', titulo: 'Adicional de qualificação', data: '2022-05-01' },
+             { id: 's3', url: 'https://exemplo.rj.gov.br/concursos/anteriores', titulo: 'Concursos anteriores', data: '2024-08-01' },
+             { id: 's4', url: 'https://exemplo.rj.gov.br/rh/teletrabalho', titulo: 'Portaria de teletrabalho', data: '2025-09-15' }],
+    itens: [o('historico', 'Concurso de 2019: 87 nomeados para 30 vagas', 's3', 'O cadastro de reserva foi chamado até o 87º colocado (190% a mais que as vagas).'),
+            o('historico', 'Concurso de 2015: 25 nomeados para 25 vagas', 's3', 'O cadastro de reserva não foi chamado.'),
+            o('gratificacao', 'Especialização: +7,5% sobre o vencimento', 's2'), o('gratificacao', 'Mestrado: +12,5%', 's2'), o('gratificacao', 'Doutorado: +20%', 's2'),
+            o('previdencia', 'Regime próprio do município, com previdência complementar', 's2'),
+            o('teletrabalho', 'Até 2 dias por semana, a critério da chefia', 's4')],
+    carreira: [{ nivel: 'Nível I · entrada', quando: 'após a posse', valor: 'R$ 6.200,00', fonte: 's1' }, { nivel: 'Nível II', quando: 'após o estágio probatório (3º ano)', valor: 'R$ 7.450,00', fonte: 's1' },
+               { nivel: 'Nível III', quando: 'a partir do 8º ano', valor: 'R$ 9.300,00', fonte: 's1' }, { nivel: 'Nível IV', quando: 'a partir do 15º ano', valor: 'R$ 11.900,00', fonte: 's1' },
+               { nivel: 'Nível V · topo da carreira', quando: 'a partir do 22º ano', valor: 'R$ 14.800,00', fonte: 's1' }] };
+  usarSemConta();
+  await new Promise(r => setTimeout(r, 300));
+  await panGuardarPdf('demo', pdf);
+  S.prova = { ...S.prova, nome: 'Prefeitura de Exemplo (fictício)', cargo: 'Analista Administrativo', bancaEdital: 'FGV' };
+  S.bancas = ['FGV']; S.materias = [{ nome: 'Língua Portuguesa', peso: 10, topicos: ['Crase'] }]; S.filtroCargo = 'Analista Administrativo';
+  S.trilhaAtual = 'demo'; S.tela = 'app'; S.aba = 'concurso'; S.vista = null;
+  S.panorama = { status: 'pronto', edital: ed, orgao: og, temPdf: true };
+  render();
+}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo') === 'panorama'){
+  const esperar = () => (window.SIPC && typeof S !== 'undefined' && S && S.tela !== 'carregando') ? demoPanorama().catch(e => console.error(e)) : setTimeout(esperar, 200);
+  addEventListener('load', () => setTimeout(esperar, 300));
 }

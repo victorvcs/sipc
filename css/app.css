@@ -1122,3 +1122,5 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .pdf-pagina mark{background:#ffe58a;box-shadow:0 0 0 3px #ffe58a;border-radius:2px;}
 .pdf-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--text-dim);}
 .phist{border-left:4px solid var(--accent);}
+/* A animação de entrada da .tela usa transform, e transform faz o "fixed" valer dentro dela: sem isso o botão fixo ia para o fim da página. */
+.tela:has(.pan-cta),.tela:has(.cab-acoes){transform:none !important;animation:none !important;}
