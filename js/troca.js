@@ -7,7 +7,7 @@
 function trocaPermitida(){ return ED && ED.id === S.trilhaAtual && S.estadoOk; }
 
 function abrirTroca(){
-  if(!trocaPermitida()) { ED.erro = 'Abra esta trilha (em Minhas trilhas) para trocar o edital ou o cargo.'; return renderEditar(); }
+  if(!trocaPermitida()) { ED.erro = 'Abra esta trilha (em Trilhas) para trocar o edital ou o cargo.'; return renderEditar(); }
   ED.troca = { etapa: 'escolher', modo: 'arquivo', cargo: S.prova.cargo || '', erro: null };
   renderEditar();
 }

@@ -17,7 +17,7 @@ function passosDoTour(){
     { alvo: '.plano', titulo: 'Nas revisões, diga como foi', texto: 'Quando um tópico voltar para revisão, marque <b>Lembrei</b>, <b>Difícil</b> ou <b>Esqueci</b>. O SIPC usa a sua resposta para decidir quando ele volta de novo.' },
     { alvo: '.menu-lateral, .menu-inferior', titulo: 'O menu', texto: '<b>Painel</b> mostra o seu domínio em cada matéria. <b>Trilha</b> mostra os próximos dias. <b>Revisões</b> mostra o que vai voltar. Em <b>Conta</b> ficam seus dados e o lembrete diário. No celular, o resto fica em <b>Mais</b>.' },
     ...(semConta ? [{ alvo: '.contagem .mt-chave', titulo: 'Você está sem conta', texto: 'Sem conta, dá para usar tudo, mas nada fica salvo ao fechar a página. Toque aqui quando quiser criar a sua conta e guardar a trilha.' }] : []),
-    { alvo: '.troca-trilha', titulo: 'Minhas trilhas', texto: 'Vai fazer mais de uma prova? Cada trilha tem o seu edital, o seu ritmo e o seu progresso. Toque no nome da prova para trocar de trilha ou criar uma nova.' },
+    { alvo: '.troca-trilha', titulo: 'Suas trilhas', texto: 'Vai fazer mais de uma prova? Cada trilha tem o seu edital, o seu ritmo e o seu progresso. Toque no nome da prova para trocar de trilha ou criar uma nova.' },
     { alvo: '.reportar', titulo: 'Estamos em beta: conte com você', texto: 'Viu algo errado ou teve uma ideia? Toque em <b>Reportar</b>, em qualquer tela. O print da tela vai junto, e cada retorno entra na lista do que vamos melhorar.' },
   ];
 }

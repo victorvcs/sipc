@@ -1142,3 +1142,11 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .troca-data{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0 0;}
 .troca-data input{margin-top:4px;}
 @media (max-width:520px){ .troca-resumo{grid-template-columns:1fr;} }
+
+/* v1.15: próximos dias no fim do Hoje; aba Trilhas com os concursos */
+.proximos{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+.proximos h2{font-size:20px;margin:0 0 4px;}
+.trilhas-aba{max-width:760px;}
+.trilhas-aba .trilha-card{margin-bottom:12px;}
+.tr-sec{font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 8px;}
+.tc-acoes .btn .ico{width:18px;height:18px;}

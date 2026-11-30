@@ -570,11 +570,11 @@ const ROTULO = {rev:['Revisão','rev'], est:['Estudar','est'], q:['Questões','q
 
 // Grupos do menu. No celular, os itens de MENU_INFERIOR ficam na barra e o resto em Mais.
 const MENU = [
-  ['Estudar', [['hoje','Hoje','hoje'],['trilha','Trilha','trilha'],['revisoes','Revisões','revisao'],['discursiva','Discursiva','caneta']]],
+  ['Estudar', [['hoje','Hoje','hoje'],['trilhas','Trilhas','trilha'],['revisoes','Revisões','revisao'],['discursiva','Discursiva','caneta']]],
   ['Acompanhar', [['painel','Painel','painel'],['concurso','Concurso','concurso'],['datas','Datas','datas']]],
   ['Geral', [['novidades','Novidades','spark'],['ajuda','Ajuda','ajuda'],['conta','Conta','conta']]],
 ];
-const MENU_INFERIOR = ['hoje','trilha','revisoes','painel'];
+const MENU_INFERIOR = ['hoje','trilhas','revisoes','painel'];
 function itensDoMenu(){
   const grupos = MENU.map(([g,itens])=>[g, itens.slice()]);
   if(ehAdmin()) grupos[2][1].push(['admin','Admin','admin']);
@@ -589,7 +589,7 @@ function itemMenu([k,n,i]){
   return `<button class="menu-item ${S.aba===k?'on':''}" data-aba="${k}" ${S.aba===k?'aria-current="page"':''} onclick="irAba('${k}')">${ico(i)}<span>${n}</span>${selosDoItem(k)}</button>`;
 }
 function trocaTrilha(c=''){
-  return `<button class="troca-trilha ${c}" onclick="irAba('trilhas')" title="${escHtml(S.prova.nome)}" aria-label="Minhas trilhas. Trilha aberta: ${escHtml(S.prova.nome)}"><span><b>${escHtml(S.prova.nome)}</b><small>Banca ${escHtml(bancasTxt())}</small></span>${ico('troca')}</button>`;
+  return `<button class="troca-trilha ${c}" onclick="irAba('trilhas')" title="${escHtml(S.prova.nome)}" aria-label="Trilhas. Trilha aberta: ${escHtml(S.prova.nome)}"><span><b>${escHtml(S.prova.nome)}</b><small>Banca ${escHtml(bancasTxt())}</small></span>${ico('troca')}</button>`;
 }
 function menuLateral(grupos){
   return `<aside class="lateral"><span class="marca">SIPC</span>${trocaTrilha()}
@@ -600,8 +600,7 @@ function menuInferior(grupos){
   const todos = grupos.flatMap(([,itens])=>itens), naBarra = MENU_INFERIOR.map(k=>todos.find(x=>x[0]===k));
   const emMais = todos.filter(x=>!MENU_INFERIOR.includes(x[0])), maisOn = emMais.some(x=>x[0]===S.aba);
   return `<div class="mais-folha" id="maisFolha" data-sem-print hidden onclick="if(event.target===this)alternarMais()">
-      <nav class="mais-in" aria-label="Mais seções">${emMais.map(itemMenu).join('')}
-        <button class="menu-item" onclick="irAba('trilhas')">${ico('troca')}<span>Minhas trilhas</span></button></nav>
+      <nav class="mais-in" aria-label="Mais seções">${emMais.map(itemMenu).join('')}</nav>
     </div>
     <nav class="menu-inferior" data-sem-print aria-label="Seções">${naBarra.map(itemMenu).join('')}
       <button class="menu-item ${maisOn?'on':''}" id="maisBtn" aria-expanded="false" aria-controls="maisFolha" onclick="alternarMais()">${ico('mais')}<span>Mais</span>${novidadeNaoVista()?'<i class="nov-ponto" title="Tem novidade"></i>':''}</button></nav>`;
@@ -620,7 +619,8 @@ function telaApp(){
   if(S.vista==='estudo') corpo = vistaEstudo();
   else if(S.vista==='quiz') corpo = vistaQuiz();
   else if(S.aba==='hoje') corpo = abaHoje();
-  else if(S.aba==='trilha') corpo = abaTrilha();
+  else if(S.aba==='trilhas') corpo = abaTrilhas();
+  else if(S.aba==='trilha') corpo = abaHoje(); // v1.15: os próximos dias foram para o fim do Hoje
   else if(S.aba==='revisoes') corpo = abaRevisoes();
   else if(S.aba==='discursiva') corpo = abaDiscursiva();
   else if(S.aba==='datas') corpo = abaDatas();
@@ -643,7 +643,7 @@ function telaApp(){
     ${S.vista ? '' : menuInferior(grupos)}
   </div>`;
 }
-function irAba(k){ if(k==='trilhas') return irTrilhas(); S.aba = k; if(k==='admin') carregarAdmin(); render(); }
+function irAba(k){ if(k==='trilhas'){ if(S.tela==='app' && S.trilhaAtual){ S.aba='trilhas'; S.vista=null; S.estudo=null; window.scrollTo(0,0); render(); carregarResumos(); return; } return irTrilhas(); } S.aba = k; if(k==='admin') carregarAdmin(); render(); }
 
 function semanaAtual(){
   const hoje = hojeISO(), seg = somar(hoje, -dowDe(hoje));
@@ -699,6 +699,7 @@ function abaHoje(){
       ${tudo ? `<div class="nota" style="background:var(--seal-soft);color:#155f37">${ico('check')}<div><b>Plano de hoje concluído.</b> Amanhã já tem o próximo.${proximoTopico() ? ' <button class="btn link" onclick="adiantarTopico()">Adiantar o próximo tópico</button>' : ''}</div></div>` : ''}
       ${!itens.length ? `<div class="nota">${ico('check')}<div><b>Edital todo estudado.</b> Agora é revisão: os tópicos voltam no dia certo.</div></div>` : ''}
       <ul class="plano">${lista}</ul>
+      ${proximosDias()}
     </div>
     <aside class="lado">
       ${blocoEvolucao()}
@@ -1223,7 +1224,8 @@ function placar(){
 }
 
 /* ------------------------- outras abas ------------------------- */
-function abaTrilha(){
+// v1.15: era a aba "Trilha"; agora é a seção "Seus próximos dias", no fim do Hoje.
+function proximosDias(){
   const porDia = ritmo().topDia, hoje = hojeISO();
   const fila = SIPC.trilha.filaDeTopicos(S.materias).filter(x=>!S.E.feito[chave(x.materia,x.topico)]).map(x=>({t:x.topico, m:x.materia}));
   // simula 40 dias: o que se estuda no dia d volta em d+1, d+7 e d+30
@@ -1250,11 +1252,53 @@ function abaTrilha(){
       else if(i<=1) dias.push([rot, sub, null, []]);
     }
   }
-  return `<p class="dim" style="margin:0 0 14px;font-size:14px">Todo tópico estudado volta em 24 horas, em 7 dias e em 30 dias. As revisões que caem na sua folga passam para o próximo dia de estudo.</p>
-    ${dias.map(([dd,sub,novos,revs])=>`<div class="trilha-dia"><div class="d">${dd}<span>${sub}</span></div><div>
+  // No Hoje, o dia de hoje já é a lista acima: a seção começa amanhã.
+  const seguintes = dias.filter(d => d[0] !== 'Hoje');
+  if(!seguintes.length) return '';
+  return `<section class="proximos" aria-labelledby="proxTit"><h2 id="proxTit">Seus próximos dias</h2>
+    <p class="dim" style="margin:0 0 12px;font-size:14px">Todo tópico estudado volta em 24 horas, em 7 dias e em 30 dias. As revisões que caem na sua folga passam para o próximo dia de estudo.</p>
+    ${seguintes.map(([dd,sub,novos,revs])=>`<div class="trilha-dia"><div class="d">${dd}<span>${sub}</span></div><div>
       ${novos ? (novos.length ? `<ul>${novos.map(x=>`<li>${escHtml(x.t)} <span class="dim">· ${escHtml(x.m)}</span></li>`).join('')}</ul>` : '<p class="dim" style="margin:0">Só revisão</p>') : '<p class="dim" style="margin:0">Folga: fora do seu ritmo</p>'}
       ${revs.length ? `<p class="trilha-rev"><b>Revisar:</b> ${revs.map(r=>`${escHtml(r.t)} <span class="tag rev">${ETAPAS[r.e].curto}</span>`).join(' ')}</p>` : ''}
-    </div></div>`).join('')}`;
+    </div></div>`).join('')}</section>`;
+}
+
+/* v1.15: aba Trilhas = os concursos. A aberta em destaque, com os atalhos do
+   que se faz com ela (panorama, editar, trocar o edital); as outras embaixo. */
+async function carregarResumos(){
+  try{ S.trilhas = await SIPC.store.listarTrilhas(uid()); }catch(e){}
+  await Promise.all(S.trilhas.map(async t => {
+    if(t.id === S.trilhaAtual){ S.resumos[t.id] = S.E; return; }
+    if(S.resumos[t.id]) return;
+    try{ S.resumos[t.id] = (await SIPC.store.carregarEstado(uid(), t.id)) || estadoVazio(); }catch(e){ S.resumos[t.id] = estadoVazio(); }
+  }));
+  if(S.tela==='app' && S.aba==='trilhas' && !S.vista) render(true);
+}
+function abaTrilhas(){
+  if(S.trilhaAtual) S.resumos[S.trilhaAtual] = S.E;
+  const lista = S.trilhas.length ? S.trilhas : (S.trilhaAtual ? [trilhaAbertaDados()] : []);
+  const card = (t, i, atual) => { const r = resumoTrilha(t);
+    return `<article class="trilha-card ${atual?'atual':''}">
+      <div class="tc-topo"><div><h2>${escHtml(t.prova.nome)}</h2><span class="dim">${t.prova.cargo ? escHtml(t.prova.cargo) + ' · ' : ''}${(t.bancas||[]).length ? 'Banca '+escHtml(t.bancas.join(' ou ')) : 'Banca a definir'} · ${(t.materias||[]).length} matérias · ${r.top} tópicos</span></div></div>
+      <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}" aria-label="Progresso"><i style="width:${Math.max(r.pct,1)}%"></i></div>
+      <div class="tc-dados"><span><b class="num">${r.carregado?r.pct+'%':'…'}</b> concluído</span><span><b class="num">${r.dias}</b> dias até a prova</span></div>
+      ${r.parcial ? `<p class="tc-parou">${ico('info')}<span><b>${escHtml((r.parcial.estudo && r.parcial.estudo.topico) || 'Questões do dia')}</b> · ${escHtml(r.parcial.rot)}</span></p>` : ''}
+      <div class="fim-estudo tc-acoes" style="margin-top:12px">${atual
+        ? `<button class="btn" onclick="irAba('concurso')">${ico('concurso')} Panorama do concurso</button>
+           <button class="btn sec" onclick="abrirEditarTrilha(${i})">Editar trilha</button>
+           <button class="btn link" onclick="abrirEditarTrilha(${i});abrirTroca()">Trocar o edital ou o cargo</button>`
+        : `<button class="btn" onclick="abrirTrilhaIdx(${i})">${r.parcial ? 'Continuar de onde parou' : 'Abrir trilha'}</button>
+           <button class="btn sec" onclick="abrirEditarTrilha(${i})">Editar trilha</button>
+           <button class="btn link ruim-txt" onclick="excluirTrilha(${i})">Excluir</button>`}</div>
+    </article>`; };
+  const iAtual = lista.findIndex(t => t.id === S.trilhaAtual);
+  const outras = lista.map((t,i)=>({t,i})).filter(x => x.i !== iAtual);
+  return `<div class="trilhas-aba">
+    <p class="dim" style="margin:0 0 14px;font-size:14px">Cada trilha é um edital, com o seu ritmo, a sua banca e o seu progresso. Dá para estudar para mais de uma prova ao mesmo tempo.</p>
+    ${iAtual >= 0 ? `<h3 class="tr-sec">Aberta agora</h3>${card(lista[iAtual], iAtual, true)}` : ''}
+    ${outras.length ? `<h3 class="tr-sec">Outras trilhas</h3>${outras.map(x => card(x.t, x.i, false)).join('')}` : ''}
+    <button class="trilha-nova" onclick="novaTrilha()"><span>+</span><b>Nova trilha</b><span class="dim">Outro concurso, vestibular ou certificação</span></button>
+  </div>`;
 }
 function abaRevisoes(){
   const itens = S._itens = planoDoDia();
@@ -1509,7 +1553,7 @@ function abaConta(){
       <div class="fim-estudo" style="margin-top:6px"><button class="btn link" onclick="testarLembrete()">Testar o lembrete agora</button></div>
     </section>` : ''}
     ${blocoMeusReportes()}
-    <section class="bloco"><h3>Minhas trilhas</h3><p class="dim" style="font-size:14px;margin:0 0 12px">${S.trilhas.length} ${S.trilhas.length===1?'trilha':'trilhas'} nesta conta.</p><button class="btn sec" onclick="irTrilhas()">Ver minhas trilhas</button></section>
+    <section class="bloco"><h3>Suas trilhas</h3><p class="dim" style="font-size:14px;margin:0 0 12px">${S.trilhas.length} ${S.trilhas.length===1?'trilha':'trilhas'} nesta conta.</p><button class="btn sec" onclick="irAba('trilhas')">Ver as trilhas</button></section>
     <section class="bloco"><h3>Como usar o SIPC</h3><p class="dim" style="font-size:14px;margin:0 0 12px">Reveja o tour rápido pelas partes do app: plano do dia, como estudar, revisões, modo teste e Reportar.</p><button class="btn sec" onclick="iniciarTour()">Ver o tour de novo</button></section>
     <section class="bloco"><h3>Privacidade</h3><p class="dim" style="font-size:14px;margin:0 0 12px">O que guardamos, para quê e como pedir a exclusão.</p><a class="btn sec" href="privacidade.html" target="_blank" rel="noopener">Ler o aviso de privacidade</a></section>
     ${c ? `<section class="bloco"><h3>Sessão</h3><button class="btn sec ruim-txt" onclick="sairConta()">Sair da conta</button></section>` : ''}

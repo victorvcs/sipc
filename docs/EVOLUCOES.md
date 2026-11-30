@@ -28,7 +28,8 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.14 | publicada, em uso | tag `v1.14` | Trocar o edital ou o cargo sem perder o progresso; retificação com data nova da prova |
+| 1.15 | pronta na branch `feature/v1.15` | — | "Trilhas" são os concursos; os próximos dias foram para o fim do Hoje |
+| 1.14 | publicada | tag `v1.14` | Trocar o edital ou o cargo sem perder o progresso; retificação com data nova da prova |
 | 1.13.1 | publicada | tag `v1.13.1` | Varredura: endereços de costume, subdomínios do órgão e aviso para site montado por JavaScript |
 | 1.13 | publicada | tag `v1.13` | Panorama do concurso, ouvir o conteúdo, foco no topo, vídeos coerentes, barra única no celular |
 | 1.12 | publicada, em uso | tag `v1.12` | Admin › Desenvolvimento sempre preenchido: envio automático do PC com chave só de gravação; tela no formato da Área da D2 Loop |
@@ -481,3 +482,15 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 - Nada é gravado antes da confirmação; a trilha é gravada antes do progresso (se falhar, nada muda). O panorama é refeito com o edital novo.
 
 **Testes.** `tests/troca.test.js` (6 testes): 229 passando. Testado em localhost com IA simulada: troca com matéria renomeada, tópicos renomeados, um que sai e dois que entram (progresso e revisão migrados, data nova aplicada); retificação com data nova (pergunta, "Usar a nova data" aplica). **Não testado:** IA real lendo o edital novo (bloqueada no localhost).
+
+## v1.15 — "Trilhas" são os concursos; próximos dias no Hoje (backlog 5)
+
+**Pedido.** O Victor achou confusas a aba "Trilha" (os próximos dias) e "Minhas trilhas" (os concursos), com o mesmo nome. Entre três opções (`prototipo/trilhas-opcoes.html`), escolheu a C em 29/11/2026.
+
+**O que muda.**
+- A aba **Trilhas** (menu de baixo e lateral) mostra os concursos: a trilha aberta em destaque, com Panorama do concurso, Editar trilha e Trocar o edital ou o cargo; as outras trilhas com Abrir, Editar e Excluir; e Nova trilha.
+- A antiga aba "Trilha" vira a seção **Seus próximos dias**, no fim do Hoje, a partir de amanhã (o dia de hoje já é a lista de cima).
+- "Minhas trilhas" sai do Mais (já está na barra). O nome da prova no topo continua levando às trilhas. A tela "Minhas trilhas" de antes continua só quando não há trilha aberta.
+- Quem tinha a aba antiga guardada cai no Hoje.
+
+**Testes.** 229 passando. Testado em localhost (sem conta, duas trilhas simuladas): aba Trilhas com a aberta e a outra, progresso das duas, atalhos; próximos dias no Hoje; barra do celular (Hoje, Trilhas, Revisões, Painel), sem rolagem lateral.
