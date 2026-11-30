@@ -130,3 +130,27 @@ export function comparaCorte(notaPct, corte) {
   const dif = Math.round((notaPct - c.pct) * 10) / 10;
   return { ...c, dif, acima: dif >= 0 };
 }
+
+// v1.18.2: o aluno configura o simulado. Tamanho livre (5 a 120 questões) e a
+// prova real (questões e duração) informada por ele quando o edital não diz.
+export const TAMANHO_MIN = 5, TAMANHO_MAX = 120;
+export function tamanhoValido(n) {
+  const x = Math.round(Number(n));
+  return Number.isFinite(x) && x >= TAMANHO_MIN && x <= TAMANHO_MAX ? x : null;
+}
+// Prova informada pelo aluno: questões (5 a 200) e duração em horas e minutos (10 min a 10 h).
+export function validarProva(p) {
+  if (!p) return null;
+  const questoes = Math.round(Number(p.questoes));
+  const minutos = Math.round(Number(p.horas || 0) * 60 + Number(p.minutos || 0));
+  if (!(questoes >= 5 && questoes <= 200)) return null;
+  if (!(minutos >= 10 && minutos <= 600)) return null;
+  return { questoes, minutos };
+}
+// A prova que vale: a do aluno (ele pode corrigir o edital) ou a do edital.
+export function provaQueVale(doEdital, doAluno) {
+  const a = validarProva(doAluno && { questoes: doAluno.questoes, minutos: doAluno.minutos });
+  if (a) return { ...a, origem: 'aluno' };
+  if (doEdital && doEdital.questoes) return { questoes: doEdital.questoes, minutos: doEdital.minutos || null, origem: 'edital' };
+  return { questoes: null, minutos: null, origem: null };
+}

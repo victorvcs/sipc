@@ -1234,3 +1234,10 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .sim-mbar i{display:block;height:100%;background:var(--seal);border-radius:8px;} .sim-mbar i.fraco{background:var(--warn);}
 .sim-alts{list-style:none;padding:0;margin:8px 0;font-size:14px;display:grid;gap:4px;}
 .sim-alts li{padding:6px 10px;border-radius:8px;} .sim-alts li.certa{background:var(--seal-soft);} .sim-alts li.errada{background:var(--danger-soft);}
+.sim-passo{padding:12px 0;border-top:1px solid var(--line);}
+.sim-passo h3{font-size:15px;font-family:Inter,sans-serif;font-weight:700;margin:0 0 8px;}
+.sim-prova-f{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;}
+.sim-prova-f .campo-f{width:110px;margin:0;} .sim-prova-f input{width:100%;}
+.sim-outro{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:4px 0 6px;}
+.sim-outro label{width:100%;margin:0;} .sim-outro input{width:110px;}
+.selo-edital{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--seal-soft);color:var(--seal);}

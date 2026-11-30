@@ -544,3 +544,9 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **O que corrige.** Reporte do Victor (30/11/2026): o simulado não acompanhava a troca de trilha. O histórico e a nota de corte já eram da trilha (`S.E`), mas o simulado em andamento e o resultado na tela ficavam na memória do app. Agora cada simulado guarda a trilha dele (`SIM.trilha`); ao trocar, o da outra trilha fica guardado no aparelho com a chave dela, com o relógio parado, e volta quando o aluno abre aquela trilha. Entregar só grava na trilha do simulado; um simulado que termina de ser preparado depois da troca fica esperando na trilha dele.
 
 **Testes.** 248 passando. Testado no localhost: começar na trilha A, trocar para B (nada aparece nem é gravado em B), voltar para A (simulado e resposta preservados) e entregar (histórico só em A).
+
+## v1.18.2 — Configurar o simulado
+
+**O que faz.** Pedido do Victor (30/11/2026, print de uma trilha sem "Prova completa"): o aluno configura o simulado. "1. Sua prova": questões e duração da prova real, do edital (panorama) ou informadas/corrigidas pelo aluno (selo "Informado por você"; a do aluno vale mais). "2. Quantas questões": 10, 20, 30, a prova completa ou outro número (5 a 120). "3. Tempo": no ritmo da prova real; sem a duração, 3 min por questão. Configuração e prova guardadas na trilha (`S.E.simConfig`, `S.E.provaSim`).
+
+**Testes.** `tests/simulado.test.js` (12 testes): 251 passando. Testado no localhost: duração informada, prova completa, outro número (45 → 3h), número inválido recusado, trilha sem panorama mostra o formulário, cada trilha com a sua configuração.

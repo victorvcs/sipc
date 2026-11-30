@@ -75,3 +75,21 @@ test('nota de corte só com fonte', () => {
   assert.equal(c.dif, 5); assert.equal(c.acima, true);
   assert.equal(comparaCorte(75, null), null);
 });
+
+import { tamanhoValido, validarProva, provaQueVale } from '../js/nucleo/simulado.js';
+test('tamanho livre de 5 a 120', () => {
+  assert.equal(tamanhoValido('60'), 60);
+  assert.equal(tamanhoValido(4), null);
+  assert.equal(tamanhoValido(121), null);
+  assert.equal(tamanhoValido('abc'), null);
+});
+test('prova informada pelo aluno', () => {
+  assert.deepEqual(validarProva({ questoes: '60', horas: '4', minutos: '30' }), { questoes: 60, minutos: 270 });
+  assert.equal(validarProva({ questoes: 60, horas: 0, minutos: 5 }), null);
+  assert.equal(validarProva({ questoes: 2, horas: 3 }), null);
+});
+test('a prova do aluno vale mais que a do edital', () => {
+  assert.deepEqual(provaQueVale({ questoes: 60, minutos: 240 }, { questoes: 70, minutos: 270 }), { questoes: 70, minutos: 270, origem: 'aluno' });
+  assert.deepEqual(provaQueVale({ questoes: 60, minutos: null }, null), { questoes: 60, minutos: null, origem: 'edital' });
+  assert.deepEqual(provaQueVale({ questoes: null, minutos: null }, null), { questoes: null, minutos: null, origem: null });
+});

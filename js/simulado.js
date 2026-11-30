@@ -30,15 +30,46 @@ function simDaTrilha(){
   if(!SIM || SIM.trilha === trilhaDoSim()) return;
   if(SIM.status === 'fazendo'){ SIM.gasto = simGasto(); SIM.desde = Date.now(); SIM.parado = true; }
   simGuardar(); clearInterval(SIM_RELOGIO);
-  SIM = null; S.simCorteEd = false; S.simCorteErro = null;
+  SIM = null; S.simCorteEd = false; S.simCorteErro = null; S.simOutro = false; S.simProvaEd = false; S.simErro = null;
   if(S.vista === 'simulado') S.vista = null;
 }
 
 // Questões e tempo da prova real, do panorama (lido do edital).
-function provaReal(){
+function provaDoPanorama(){
   const P = S.panorama && S.panorama.edital;
   const it = P && (P.itens || []).find(i => i.campo === 'prova');
   return SIPC.simulado.provaDoEdital(it ? (it.valor + ' ' + (it.detalhe || '') + ' ' + (it.trecho || '')) : '');
+}
+// v1.18.2: a prova que vale é a informada pelo aluno (ele pode corrigir) ou a do edital.
+const provaReal = () => SIPC.simulado.provaQueVale(provaDoPanorama(), S.E.provaSim);
+// Tamanho escolhido, guardado na trilha (cada trilha com a sua configuração).
+const tamanhoSim = () => (S.E.simConfig && SIPC.simulado.tamanhoValido(S.E.simConfig.tam)) || 20;
+function escolherTamanho(n){
+  const t = SIPC.simulado.tamanhoValido(n);
+  if(!t){ S.simErro = 'Escolha de ' + SIPC.simulado.TAMANHO_MIN + ' a ' + SIPC.simulado.TAMANHO_MAX + ' questões.'; render(true); return; }
+  S.E.simConfig = { ...(S.E.simConfig || {}), tam: t }; S.simErro = null; S.simOutro = false; salvarE(); render(true);
+}
+function guardarProvaSim(){
+  const v = id => (document.getElementById(id) || {}).value || '';
+  const p = SIPC.simulado.validarProva({ questoes: v('spQ'), horas: v('spH'), minutos: v('spM') });
+  if(!p){ S.simErro = 'Informe de 5 a 200 questões e a duração da prova (de 10 minutos a 10 horas).'; render(true); return; }
+  S.E.provaSim = p; S.simProvaEd = false; S.simErro = null;
+  S.E.simConfig = { ...(S.E.simConfig || {}), tam: Math.min(p.questoes, SIPC.simulado.TAMANHO_MAX) };
+  salvarE(); ev('simulado-prova', p.questoes + ' questões · ' + p.minutos + ' min'); render(true);
+}
+function blocoSuaProva(pr){
+  const ed = S.simProvaEd || !pr.questoes || !pr.minutos;
+  const atual = pr.questoes ? `<p style="margin:0"><b class="num">${pr.questoes}</b> questões${pr.minutos ? ` em <b class="num">${minTxt(pr.minutos)}</b>` : ''} ·
+      ${pr.origem === 'edital' ? '<span class="selo selo-edital">Do edital</span>' : '<span class="selo selo-aluno">Informado por você</span>'}
+      ${!ed ? ` <button class="btn link" onclick="S.simProvaEd=true;render(true)">Corrigir</button>` : ''}</p>` : '';
+  const form = ed ? `<p class="dim" style="font-size:13px;margin:6px 0 8px">${pr.questoes && !pr.minutos ? 'O edital não diz a duração. ' : !pr.questoes ? 'O edital desta trilha não diz quantas questões tem a prova. ' : ''}Informe como é a prova (está no edital, na parte da prova objetiva):</p>
+      <div class="sim-prova-f">
+        <div class="campo-f"><label class="f" for="spQ">Questões</label><input type="text" id="spQ" inputmode="numeric" value="${pr.questoes || ''}" placeholder="ex.: 60"></div>
+        <div class="campo-f"><label class="f" for="spH">Horas</label><input type="text" id="spH" inputmode="numeric" value="${pr.minutos ? Math.floor(pr.minutos/60) : ''}" placeholder="ex.: 4"></div>
+        <div class="campo-f"><label class="f" for="spM">Minutos</label><input type="text" id="spM" inputmode="numeric" value="${pr.minutos ? pr.minutos % 60 : ''}" placeholder="ex.: 30"></div>
+        <button class="btn sec" onclick="guardarProvaSim()">Guardar</button>${S.simProvaEd ? `<button class="btn link" onclick="S.simProvaEd=false;S.simErro=null;render(true)">Cancelar</button>` : ''}
+      </div>` : '';
+  return `<div class="sim-passo"><h3>1. Sua prova</h3>${atual}${form}${S.E.provaSim && !ed ? '' : ''}</div>`;
 }
 const minTxt = m => m >= 60 ? Math.floor(m/60) + 'h' + (m%60 ? String(m%60).padStart(2,'0') : '') : m + ' min';
 const relogioTxt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
@@ -47,17 +78,34 @@ const relogioTxt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s
 function abaSimulado(){
   simRecuperar();
   const pr = provaReal(), hist = S.E.simulados || [], evo = SIPC.simulado.evolucao(hist);
-  const tam = S.simTam || 20;
-  const opcoes = [...SIPC.simulado.TAMANHOS.map(n => [n, n + ' questões']), ...(pr.questoes ? [[pr.questoes, 'Prova completa (' + pr.questoes + ')']] : [])];
+  const tam = tamanhoSim();
+  const completa = pr.questoes ? Math.min(pr.questoes, SIPC.simulado.TAMANHO_MAX) : null;
+  const fixos = SIPC.simulado.TAMANHOS.filter(n => n !== completa);
+  const outro = S.simOutro || (![...fixos, completa].includes(tam));
+  const chip = (n, rot, marcado) => `<label><input type="radio" name="simTam" ${marcado?'checked':''} onchange="escolherTamanho(${n})"><span>${rot}</span></label>`;
   const emAndamento = SIM && (SIM.status === 'fazendo' || SIM.status === 'pausado');
   const semTopicos = !(S.materias || []).some(m => (m.topicos || []).length);
+  const porQ = pr.questoes && pr.minutos ? pr.minutos / pr.questoes : SIPC.simulado.MIN_POR_QUESTAO;
   return `<div class="simulado">
     ${emAndamento ? `<div class="nota" role="status">${ico('info')}<div><b>Você tem um simulado em andamento</b> (${SIM.questoes.length} questões, ${SIM.resp.filter(r => r !== null).length} respondidas). <button class="btn" onclick="S.vista='simulado';render()">Voltar ao simulado</button> <button class="btn link" onclick="descartarSimulado()">Descartar</button></div></div>` : ''}
-    <section class="bloco"><h2>Novo simulado</h2>
-      <p class="dim" style="font-size:14px;margin:0 0 12px">Questões inéditas do edital todo, com cada matéria na proporção do peso. O tempo corre como na prova${pr.minutos && pr.questoes ? ` (${minTxt(pr.minutos)} para ${pr.questoes} questões, pelo edital)` : ' (3 minutos por questão)'} e, no fim, o SIPC corrige e mostra onde você errou.</p>
-      <div class="sim-chips" role="radiogroup" aria-label="Tamanho do simulado">${opcoes.map(([n, r]) => `<label><input type="radio" name="simTam" value="${n}" ${n===tam?'checked':''} onchange="S.simTam=${n};render(true)"><span>${r}</span></label>`).join('')}</div>
+    <section class="bloco"><h2>Configurar o simulado</h2>
+      <p class="dim" style="font-size:14px;margin:0 0 14px">Questões inéditas do edital todo, com cada matéria na proporção do peso. No fim, o SIPC corrige e mostra onde você errou. A configuração fica guardada nesta trilha.</p>
+      ${blocoSuaProva(pr)}
+      <div class="sim-passo"><h3>2. Quantas questões</h3>
+        <div class="sim-chips" role="radiogroup" aria-label="Quantas questões">
+          ${fixos.map(n => chip(n, n + ' questões', !outro && n === tam)).join('')}
+          ${completa ? chip(completa, 'Prova completa (' + completa + ')', !outro && tam === completa) : ''}
+          <label><input type="radio" name="simTam" ${outro?'checked':''} onchange="S.simOutro=true;render(true)"><span>Outro número</span></label>
+        </div>
+        ${outro ? `<div class="sim-outro"><label class="f" for="simN">Quantas questões (${SIPC.simulado.TAMANHO_MIN} a ${SIPC.simulado.TAMANHO_MAX})</label><input type="text" id="simN" inputmode="numeric" value="${tam}" onkeydown="if(event.key==='Enter')escolherTamanho(this.value)"><button class="btn sec" onclick="escolherTamanho(document.getElementById('simN').value)">Usar</button></div>` : ''}
+        ${pr.questoes > SIPC.simulado.TAMANHO_MAX ? `<p class="dim" style="font-size:13px">A sua prova tem ${pr.questoes} questões; o simulado vai até ${SIPC.simulado.TAMANHO_MAX}.</p>` : ''}
+      </div>
+      <div class="sim-passo"><h3>3. Tempo</h3>
+        <p style="margin:0"><b class="num">${minTxt(SIPC.simulado.tempoDoSimulado(tam, pr))}</b> para <b class="num">${tam}</b> questões, no ritmo da ${pr.minutos ? 'sua prova' : 'maioria das provas'} (${String(Math.round(porQ*10)/10).replace('.',',')} min por questão).</p>
+        ${S.simErro ? `<p class="erro-f" role="alert">${escHtml(S.simErro)}</p>` : ''}
+      </div>
+      <ul class="sim-regras dim"><li>O tempo para quando você pausar, e dá para pausar uma vez.</li><li>Quando o tempo acaba, o simulado é entregue sozinho.</li><li>Tópico que você ainda não estudou também cai, como na prova.</li><li>Preparar as questões leva de ${Math.max(1, Math.round(tam/10))} a ${Math.max(2, Math.round(tam/5))} minutos${tam >= 40 ? '. Deixe a página aberta enquanto prepara' : ''}.</li></ul>
       <p class="sim-resumo"><b class="num">${tam}</b> questões · <b class="num">${minTxt(SIPC.simulado.tempoDoSimulado(tam, pr))}</b> · ${escHtml(bancasTxt())}${S.perfilBanca ? ' · no estilo do seu material de apoio' : ''}</p>
-      <ul class="sim-regras dim"><li>O tempo para quando você pausar, e dá para pausar uma vez.</li><li>Quando o tempo acaba, o simulado é entregue sozinho.</li><li>Tópico que você ainda não estudou também cai, como na prova.</li><li>Preparar as questões leva de ${Math.max(1, Math.round(tam/10))} a ${Math.max(2, Math.round(tam/5))} minutos.</li></ul>
       ${semTopicos ? '<p class="erro-f">Esta trilha ainda não tem matérias e tópicos.</p>' : `<button class="btn" onclick="comecarSimulado(${tam})" ${emAndamento?'disabled':''}>${ico('simulado')} Começar o simulado</button>`}
     </section>
     ${evo ? blocoEvolucaoSimulado(hist, evo) : ''}
@@ -85,10 +133,10 @@ function blocoNotaCorte(){
   return `<section class="bloco"><h2>Nota de corte de referência <span class="dim">(opcional)</span></h2>
     <p class="dim" style="font-size:14px;margin:0 0 12px">O SIPC não calcula "chance de aprovação": sem as notas reais dos candidatos, seria um número inventado. Se você souber a nota de corte de um concurso anterior deste cargo, informe com a fonte, e cada resultado mostra a distância até ela.</p>
     <div class="sim-corte">
-      <div class="campo-f"><label class="f" for="scNota">Nota de corte</label><input id="scNota" inputmode="decimal" value="${c ? c.nota : ''}" placeholder="ex.: 42,5"></div>
-      <div class="campo-f"><label class="f" for="scMax">De quantos pontos</label><input id="scMax" inputmode="decimal" value="${c ? c.maximo : '100'}"></div>
-      <div class="campo-f"><label class="f" for="scAno">Ano do concurso</label><input id="scAno" inputmode="numeric" maxlength="4" value="${c ? c.ano : ''}" placeholder="ex.: 2019"></div>
-      <div class="campo-f sim-corte-fonte"><label class="f" for="scFonte">De onde veio (obrigatório)</label><input id="scFonte" maxlength="140" value="${c ? escHtml(c.fonte) : ''}" placeholder="ex.: Resultado final publicado no site da banca"></div>
+      <div class="campo-f"><label class="f" for="scNota">Nota de corte</label><input type="text" id="scNota" inputmode="decimal" value="${c ? c.nota : ''}" placeholder="ex.: 42,5"></div>
+      <div class="campo-f"><label class="f" for="scMax">De quantos pontos</label><input type="text" id="scMax" inputmode="decimal" value="${c ? c.maximo : '100'}"></div>
+      <div class="campo-f"><label class="f" for="scAno">Ano do concurso</label><input type="text" id="scAno" inputmode="numeric" maxlength="4" value="${c ? c.ano : ''}" placeholder="ex.: 2019"></div>
+      <div class="campo-f sim-corte-fonte"><label class="f" for="scFonte">De onde veio (obrigatório)</label><input type="text" id="scFonte" maxlength="140" value="${c ? escHtml(c.fonte) : ''}" placeholder="ex.: Resultado final publicado no site da banca"></div>
     </div>
     ${S.simCorteErro ? `<p class="erro-f" role="alert">${escHtml(S.simCorteErro)}</p>` : ''}
     <button class="btn sec" onclick="salvarNotaCorte()">Guardar a nota de corte</button>${ed ? ' <button class="btn link" onclick="S.simCorteEd=false;render(true)">Cancelar</button>' : ''}</section>`;
