@@ -133,3 +133,12 @@ test('histórico do concurso: campo com vários itens e links de convocação', 
   assert.ok(!faltando([]).includes('historico'));
   assert.equal(linksRelevantes([{ href: '/concursos/2019/convocacoes', texto: 'Convocações do concurso de 2019' }], 'https://www.orgao.gov.br/').length, 1);
 });
+
+test('link da inscrição: o endereço do edital perto de "inscrição"', async () => {
+  const { linkInscricao } = await import('../js/nucleo/panorama.js');
+  const t = 'Publicações em www.italva.rj.gov.br. 4.1 As inscrições serão feitas exclusivamente pela internet, no endereço https://conhecimento.fgv.br/concursos/italva26, de 10/01 a 10/02. Dúvidas: concursoitalva@fgv.br.';
+  assert.equal(linkInscricao(t), 'https://conhecimento.fgv.br/concursos/italva26');
+  assert.equal(linkInscricao('Inscrições no site www.vunesp.com.br.'), 'https://www.vunesp.com.br');
+  assert.equal(linkInscricao('Sem endereço nenhum aqui.'), '');
+  assert.equal(linkInscricao('Leia em www.italva.rj.gov.br a lei municipal.'), '');
+});

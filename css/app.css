@@ -1124,3 +1124,6 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .phist{border-left:4px solid var(--accent);}
 /* A animação de entrada da .tela usa transform, e transform faz o "fixed" valer dentro dela: sem isso o botão fixo ia para o fim da página. */
 .tela:has(.pan-cta),.tela:has(.cab-acoes){transform:none !important;animation:none !important;}
+.pinscricao{margin-top:8px;min-height:40px;padding:8px 14px;font-size:13.5px;gap:6px;white-space:nowrap;text-decoration:none;color:var(--accent-ink);align-self:flex-start;}
+.pinscricao:hover{color:var(--accent-ink);}
+.pinscricao .ico{width:14px;height:14px;}

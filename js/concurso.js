@@ -133,9 +133,12 @@ function htmlPanorama(onde){
   const um = c => por(c)[0];
   const ed = P.edital || {}, og = P.orgao || {};
 
-  const kpis = PAN_KPIS.map(c => { const it = um(c); if(!it) return '';
+  // Link da inscrição: o endereço do próprio edital (página do concurso na banca).
+  const insc = ed.inscricao ? `<a class="btn pinscricao" href="${escHtml(ed.inscricao)}" target="_blank" rel="noopener noreferrer" onclick="ev('panorama-inscricao', this.href)">Fazer a inscrição ${PAN_ICO_LINK}</a>` : '';
+  const kpis = PAN_KPIS.map(c => { const it = um(c);
+    if(!it) return c === 'taxa' && insc ? `<div class="pkpi"><small>Inscrição</small><b>Site da banca</b><span class="pdet">endereço indicado no edital</span>${insc}</div>` : '';
     return `<div class="pkpi ${c === 'salario' ? 'destaque' : ''}"><small>${escHtml(SIPC.panorama.CAMPOS[c])}</small><b>${escHtml(it.valor)}</b>${it.detalhe ? `<span class="pdet">${escHtml(it.detalhe)}</span>` : ''}
-      <span class="pref-l">${panSelo(P, it)}</span>${panConferir(P, it)}</div>`; }).join('');
+      <span class="pref-l">${panSelo(P, it)}</span>${panConferir(P, it)}${c === 'taxa' ? insc : ''}</div>`; }).join('');
 
   const carreira = (og.status === 'pronto' && og.carreira && og.carreira.length) ? (() => {
     const f = panFonte(P, og.carreira[0].fonte) || {}, s = SIPC.panorama.selo({ tipo: 'site', data: f.data });
@@ -160,7 +163,7 @@ function htmlPanorama(onde){
   return `<header class="pan-cab">
       <p class="pan-sup">Panorama do concurso</p>
       <h1 class="pan-tit">${escHtml(ed.cargo || S.prova.cargo || S.filtroCargo || 'Seu cargo')}</h1>
-      <p class="pan-sub">${escHtml([ed.orgao, S.prova.bancaEdital ? 'banca ' + S.prova.bancaEdital : ''].filter(Boolean).join(' · '))}${ed.site ? ` · <a href="${escHtml(ed.site)}" target="_blank" rel="noopener noreferrer">site do órgão</a>` : ''}</p>
+      <p class="pan-sub">${escHtml([ed.orgao, S.prova.bancaEdital ? 'banca ' + S.prova.bancaEdital : ''].filter(Boolean).join(' · '))}${ed.site ? ` · <a href="${escHtml(ed.site)}" target="_blank" rel="noopener noreferrer">site do órgão</a>` : ''}${ed.inscricao ? ` · <a href="${escHtml(ed.inscricao)}" target="_blank" rel="noopener noreferrer">página do concurso</a>` : ''}</p>
     </header>
     <div class="pan-legenda"><b>De onde vem cada dado:</b> <span class="pselo edital">Edital</span> <span class="pselo orgao">Site oficial do órgão</span> <span class="pselo antigo">Publicação antiga · estimativa</span></div>
     <p class="pan-aviso">${ico('info')} <span>Cada dado saiu de uma fonte oficial, com o trecho. A leitura pode errar e as regras mudam: o que vale é o edital, as retificações e o próprio órgão. Confira antes de decidir.</span></p>
@@ -286,7 +289,7 @@ function pdfDeExemplo(paginas){
 }
 async function demoPanorama(){
   const pdf = pdfDeExemplo([
-    ['PREFEITURA DE EXEMPLO - EDITAL 01/2026 - DOCUMENTO FICTICIO', '1. DAS DISPOSICOES PRELIMINARES', '1.1 O concurso sera regido por este edital e executado pela banca FGV.', '1.2 Publicacoes oficiais: www.exemplo.rj.gov.br', '4.2 O valor da taxa de inscricao e de R$ 95,00.'],
+    ['PREFEITURA DE EXEMPLO - EDITAL 01/2026 - DOCUMENTO FICTICIO', '1. DAS DISPOSICOES PRELIMINARES', '1.1 O concurso sera regido por este edital e executado pela banca FGV.', '1.2 Publicacoes oficiais: www.exemplo.rj.gov.br', '4.1 As inscricoes serao feitas em conhecimento.fgv.br/concursos/exemplo2026', '4.2 O valor da taxa de inscricao e de R$ 95,00.'],
     ['2. DO CARGO E DA REMUNERACAO', '2.1 O concurso destina-se ao provimento de cargos efetivos.', '2.3 A remuneracao inicial do cargo de Analista Administrativo', 'e de R$ 6.200,00, acrescida de auxilio-alimentacao de R$ 900,00.', '2.4 O regime juridico dos cargos e o estatutario municipal.', '2.5 O servidor cumprira estagio probatorio de 3 anos.'],
     ['ANEXO I - VAGAS E REQUISITOS', 'Analista Administrativo: 12 vagas, sendo 1 para PcD e 3 para negros.', 'Jornada de trabalho: 40 horas semanais.', 'Requisito: bacharelado em Administracao, Ciencias Contabeis ou Economia,', 'com registro no conselho de classe.'],
     ['ANEXO II - ATRIBUICOES E LOTACAO', 'Analista Administrativo: elaborar e conferir documentos, acompanhar', 'processos e contratos e apoiar o planejamento do setor.', 'Lotacao: Secretaria de Fazenda, Secretaria de Saude e Gabinete do Prefeito.', '7.1 Prova objetiva com 60 questoes de 5 alternativas e prova discursiva.'],
@@ -309,6 +312,7 @@ async function demoPanorama(){
   ] }, [{ id: 'edital', texto: lido.completo }]);
   ed.itens.forEach(i => { i.pagina = R.paginaDoTrecho(i.trecho, lido.paginasTexto); });
   ed.site = 'https://exemplo.rj.gov.br';
+  ed.inscricao = R.linkInscricao(lido.completo);
   const o = (campo, valor, fonte, detalhe) => ({ campo, valor, fonte, detalhe: detalhe || '', trecho: '' });
   const og = { status: 'pronto', site: ed.site, varridas: 9,
     fontes: [{ id: 's1', url: 'https://exemplo.rj.gov.br/rh/tabela-de-vencimentos-2026.pdf', titulo: 'Tabela de vencimentos 2026', data: '2026-03-10' },

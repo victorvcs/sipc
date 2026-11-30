@@ -8,7 +8,7 @@
 import * as ia from './ia.js';
 import { lerArquivo } from './leitura.js';
 import { lerPanoramaOrgao, gravarPanoramaOrgao } from './store.js';
-import { trechosUteis, linksRelevantes, dataDaFonte, sitesNoEdital, faltando, idPanorama, siteOficial, paginaDoTrecho, lerSitemap } from './nucleo/panorama.js';
+import { trechosUteis, linksRelevantes, dataDaFonte, sitesNoEdital, faltando, idPanorama, siteOficial, paginaDoTrecho, lerSitemap, linkInscricao } from './nucleo/panorama.js';
 
 export const PROXY = 'https://sipc-panorama.victorvcs-bf1.workers.dev/buscar?url=';
 const MAX_PAGINAS = 10, MAX_PDFS = 3, MAX_TEXTO_FONTE = 9000, MAX_TEXTO_TOTAL = 36000;
@@ -26,6 +26,7 @@ export async function doEdital({ texto, paginas, cargo }) {
   // A IA lê uma parte; a página e a conferência usam o edital inteiro.
   p.itens.forEach(i => { i.pagina = paginas && paginas.length ? paginaDoTrecho(i.trecho, paginas) : null; });
   p.site = p.site || sitesNoEdital(corpo)[0] || '';
+  p.inscricao = linkInscricao(corpo);
   return p;
 }
 

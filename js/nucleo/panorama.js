@@ -171,6 +171,24 @@ export function sitesNoEdital(texto) {
   return [...contagem.entries()].sort((a, b) => b[1] - a[1]).map(([h]) => 'https://' + h);
 }
 
+// Link para a inscrição: o endereço escrito no edital mais perto da palavra
+// "inscrição" (normalmente a página do concurso no site da banca).
+export function linkInscricao(texto) {
+  const t = String(texto || ''), achados = [];
+  for (const m of t.matchAll(/\b(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:br|com|org|net)(?:\/[^\s)"'<>,;]*)?/gi)) {
+    const url = m[0].replace(/[.)]+$/, '');
+    const perto = normalizar(t.slice(Math.max(0, m.index - 250), m.index + url.length + 120));
+    let nota = 0;
+    if (/inscri/.test(perto)) nota += 3;
+    if (DOMINIO_BANCA.test(url.toLowerCase())) nota += 2;
+    if (/concurso|selecao|processo/.test(url.toLowerCase())) nota += 1;
+    if (/@/.test(t.slice(Math.max(0, m.index - 1), m.index))) continue; // e-mail
+    if (nota >= 3) achados.push({ url: /^https?:\/\//i.test(url) ? url : 'https://' + url, nota, i: m.index });
+  }
+  achados.sort((a, b) => b.nota - a.nota || a.i - b.i);
+  return achados.length ? achados[0].url : '';
+}
+
 // Campos que o edital não trouxe: a varredura do site do órgão procura só eles e a carreira.
 // Benefício e gratificação têm vários itens: o site do órgão sempre pode completar.
 export const faltando = itens => Object.keys(CAMPOS).filter(c => !VARIOS.includes(c) && !(itens || []).some(i => i.campo === c));
