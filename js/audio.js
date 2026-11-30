@@ -1,6 +1,9 @@
 /* ------------------------- ouvir o conteúdo (v1.13) -------------------------
-   Lê em voz alta a teoria, as questões e a revisão com a voz do próprio
-   aparelho (Web Speech API): grátis, sem limite e o texto não sai do aparelho.
+   Lê em voz alta a teoria, as questões e a revisão com as vozes do navegador
+   (Web Speech API): grátis e sem limite. As vozes do aparelho rodam nele; as
+   melhores (Google no Chrome, "Natural" no Edge) são do serviço de voz do
+   navegador, que recebe o texto lido. Só o conteúdo do tópico é lido, nunca
+   dado pessoal do aluno.
    O texto falado sai de js/nucleo/fala.js (SIPC.fala).
 
    A barra fica fora do #app, como o cronômetro de foco, para o render não
@@ -150,8 +153,9 @@ function desenharOuvir(){
       <button class="ouvir-b principal" onclick="alternarOuvir()" aria-label="${OUV.tocando ? 'Pausar' : 'Continuar'}">${OUV.tocando ? ICO_OUV.pausa : ICO_OUV.play}</button>
       <button class="ouvir-b" onclick="pularSecaoOuvir(1)" aria-label="Pular para a próxima seção">${ICO_OUV.prox}</button>
       <button class="ouvir-b vel num" onclick="velocidadeOuvir()" aria-label="Velocidade ${SIPC.fala.velocidadeTxt(p.vel)}. Tocar para mudar">${SIPC.fala.velocidadeTxt(p.vel)}</button>
-      ${vozes.length > 1 ? `<label class="ouvir-voz"><select onchange="vozOuvir(this.value)" aria-label="Voz da leitura">${vozes.map(v => `<option value="${escHtml(v.name)}" ${atual && v.name === atual.name ? 'selected' : ''}>${escHtml(SIPC.fala.nomeDaVoz(v))}</option>`).join('')}</select></label>` : ''}
-    </div>`;
+      ${vozes.length > 1 ? `<label class="ouvir-voz"><select onchange="vozOuvir(this.value)" aria-label="Voz da leitura">${vozes.map(v => `<option value="${escHtml(v.name)}" ${atual && v.name === atual.name ? 'selected' : ''}>${escHtml(SIPC.fala.nomeDaVoz(v))}${SIPC.fala.vozRobotizada(v) ? ' (robotizada)' : ''}</option>`).join('')}</select></label>` : ''}
+    </div>
+    ${SIPC.fala.vozRobotizada(atual) ? `<p class="ouvir-dica">${vozes.some(v => !SIPC.fala.vozRobotizada(v)) ? 'Esta voz soa robotizada. Troque por outra na lista acima.' : 'Este navegador só tem vozes robotizadas. No Edge, no Chrome ou no celular a voz fica bem mais natural.'}</p>` : ''}`;
   marcarSecaoOuvida();
 }
 

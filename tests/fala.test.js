@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { htmlParaTexto, frases, porExtenso, roteiroTeoria, roteiroQuestoes, roteiroRevisao, inicioDaSecao, vozesPtBr, escolherVoz, nomeDaVoz, proximaVelocidade, velocidadeTxt, MAX_TRECHO } from '../js/nucleo/fala.js';
+import { htmlParaTexto, frases, porExtenso, roteiroTeoria, roteiroQuestoes, roteiroRevisao, inicioDaSecao, vozesPtBr, escolherVoz, vozRobotizada, nomeDaVoz, proximaVelocidade, velocidadeTxt, MAX_TRECHO } from '../js/nucleo/fala.js';
 
 test('HTML vira texto com pausa entre blocos', () => {
   const t = htmlParaTexto('<h3>1. Conceito</h3><p>O ato é <b>válido</b> &amp; eficaz.</p><ul><li>um</li><li>dois</li></ul>');
@@ -107,11 +107,24 @@ const VOZES = [
   { name: 'Joana', lang: 'pt-PT' },
 ];
 
-test('vozes do Brasil, feminina e natural primeiro', () => {
+test('vozes do Brasil, a natural antes da robotizada', () => {
   const l = vozesPtBr(VOZES).map(v => v.name);
   assert.equal(l.length, 3);
   assert.equal(l[0], 'Microsoft Francisca Online (Natural) - Portuguese (Brazil)');
+  assert.equal(l[1], 'Google português do Brasil');
   assert.equal(l[2], 'Microsoft Daniel - Portuguese (Brazil)');
+});
+
+test('no Chrome do Windows, a do Google ganha da Maria', () => {
+  const chrome = [
+    { name: 'Microsoft Daniel - Portuguese (Brazil)', lang: 'pt-BR', localService: true },
+    { name: 'Microsoft Maria - Portuguese (Brazil)', lang: 'pt-BR', localService: true },
+    { name: 'Google português do Brasil', lang: 'pt-BR', localService: false },
+  ];
+  assert.equal(escolherVoz(chrome).name, 'Google português do Brasil');
+  assert.equal(vozesPtBr(chrome)[1].name, 'Microsoft Maria - Portuguese (Brazil)');
+  assert.ok(vozRobotizada(chrome[1]));
+  assert.ok(!vozRobotizada(chrome[2]));
 });
 
 test('escolhe a voz salva, senão a melhor, senão qualquer português', () => {

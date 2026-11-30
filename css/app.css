@@ -994,3 +994,4 @@ body.com-ouvir #app{padding-bottom:190px;}
 @media (max-width:1023px){ body.com-menu .ouvir{bottom:calc(var(--sobe) + 64px);} }
 @media (prefers-reduced-motion:reduce){ .ouvir-trilho i{transition:none;} }
 @media print{ .ouvir{display:none !important;} }
+.ouvir-dica{margin:8px 0 0;font-size:12px;color:var(--text-dim);text-align:center;}

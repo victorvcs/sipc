@@ -154,13 +154,25 @@ export function inicioDaSecao(trechos, i, direcao) {
   return j;
 }
 
-// Vozes em português do Brasil, as femininas e mais naturais primeiro.
-const FEMININAS = /francisca|thalita|luciana|maria|vit[óo]ria|leila|yara|brenda|giovanna|leticia|let[íi]cia|manuela|elza|fernanda|camila|raquel|joana|female|feminina/i;
-const NATURAIS = /natural|online|neural|google|premium|enhanced|aprimorad/i;
+// Vozes em português do Brasil: a qualidade vem antes do gênero. As antigas do
+// Windows (Maria, Daniel) soam robotizadas; as "Natural" do Edge, a do Google
+// no Chrome e as aprimoradas do iPhone e do Android soam como gente.
+const FEMININAS = /francisca|thalita|luciana|maria|vit[óo]ria|leila|yara|brenda|giovanna|let[íi]cia|manuela|elza|fernanda|camila|raquel|joana|google portugu[êe]s|female|feminina/i;
+const NEURAIS = /natural|neural|online/i;
+const BOAS = /google|premium|enhanced|aprimorad|siri/i;
+
+export function qualidadeDaVoz(v) {
+  const nome = v?.name || '';
+  if (NEURAIS.test(nome)) return 3;
+  if (BOAS.test(nome)) return 2;
+  if (/^microsoft /i.test(nome)) return 0; // vozes antigas do Windows
+  return 1;
+}
+export const vozRobotizada = v => !!v && qualidadeDaVoz(v) === 0;
 
 export function vozesPtBr(vozes) {
   const br = (vozes || []).filter(v => /^pt[-_]br$/i.test(v.lang || ''));
-  const nota = v => (FEMININAS.test(v.name) ? 2 : 0) + (NATURAIS.test(v.name) ? 1 : 0) + (v.localService === false ? 0.5 : 0);
+  const nota = v => qualidadeDaVoz(v) * 10 + (FEMININAS.test(v.name) ? 1 : 0);
   return br.map((v, i) => ({ v, i, n: nota(v) })).sort((a, b) => b.n - a.n || a.i - b.i).map(x => x.v);
 }
 
