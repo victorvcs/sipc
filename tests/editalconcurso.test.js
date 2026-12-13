@@ -6,12 +6,15 @@ const TEXTO = 'NÍVEL SUPERIOR - CARGO: ANALISTA. Requisito: diploma de curso de
 
 test('dado com trecho do edital fica; sem trecho, cai', () => {
   const { cargos, descartes } = E.validarEdital({ cargos: [
-    { nome: 'Analista Judiciário', escolaridade: 'superior', trechoEscolaridade: 'diploma de curso de graduação de nível superior em Direito', salario: 7526.14, trechoSalario: 'VENCIMENTO: R$ 7.526,14', vagas: 25 },
+    { nome: 'Analista Judiciário', escolaridade: 'superior', trechoEscolaridade: 'diploma de curso de graduação de nível superior em Direito', salario: 7526.14, trechoSalario: 'VENCIMENTO: R$ 7.526,14', vagas: 25, trechoVagas: 'Judiciária 25 vagas' },
     { nome: 'Técnico', escolaridade: 'medio', trechoEscolaridade: 'ensino médio completo', salario: 5000, trechoSalario: 'R$ 5.000,00' },
     { nome: 'Analista TI', escolaridade: 'superior', trechoEscolaridade: 'diploma de curso de graduação de nível superior em Direito', salario: 9000, trechoSalario: 'VENCIMENTO: R$ 7.526,14' },
   ] }, TEXTO);
   assert.deepEqual(cargos.map(c => [c.nome, c.escolaridade, c.salario, c.vagas]), [['Analista Judiciário', 'superior', 7526, 25], ['Técnico', '', null, null], ['Analista TI', 'superior', null, null]]);
   assert.equal(descartes.length, 3);
+  // vagas somadas pela IA (sem o número no trecho) caem
+  const soma = E.validarEdital({ cargos: [{ nome: 'Analista', vagas: 117, trechoVagas: 'Judiciária 25 vagas' }] }, TEXTO);
+  assert.equal(soma.cargos[0].vagas, null);
 });
 
 test('valores em reais e resumo dos cargos', () => {
@@ -31,4 +34,23 @@ test('salário em tabela: trecho só com o valor vale se o valor estiver no text
   assert.equal(ok.cargos[0].salario, 7526);
   const falso = E.validarEdital({ cargos: [{ nome: 'Analista', salario: 9000, trechoSalario: 'R$ 9.000,00' }] }, texto);
   assert.equal(falso.cargos[0].salario, null);
+});
+
+test('edital grande: divide em partes na ordem e junta os cargos sem repetir', async () => {
+  const relevante = n => `DOS CARGOS requisitos vencimento R$ 1.000,00 vagas perfil ${n} ` + 'x'.repeat(900);
+  const pags = ['Capa', relevante(1), relevante(2), 'CONTEÚDO PROGRAMÁTICO conhecimentos básicos', relevante(3)];
+  const partes = E.partesDoEdital(pags, 2000, 3);
+  assert.equal(partes.length, 2);
+  assert.match(partes[0], /página 2[\s\S]*página 3/); assert.match(partes[1], /página 5/);
+  assert.equal(E.partesDoEdital(pags, 2000, 1).length, 1);
+
+  const pedidos = [];
+  const respostas = [
+    { cargos: [{ nome: 'Analista - Perfil 1', escolaridade: 'superior', trechoEscolaridade: 'DOS CARGOS requisitos vencimento', vagas: 1, trechoVagas: 'vagas perfil 1' }] },
+    { cargos: [{ nome: 'Analista - Perfil 1', salario: 1000, trechoSalario: 'R$ 1.000,00' }, { nome: 'Analista - Perfil 3', vagas: 3, trechoVagas: 'vagas perfil 3' }] },
+  ];
+  const r = await E.lerEdital(pags, p => { pedidos.push(p.user); return respostas[pedidos.length - 1]; }, { maxChars: 2000 });
+  assert.equal(r.partes, 2);
+  assert.match(pedidos[1], /já encontrados em outra parte: Analista - Perfil 1/);
+  assert.deepEqual(r.cargos.map(c => [c.nome, c.escolaridade, c.salario, c.vagas]), [['Analista - Perfil 1', 'superior', 1000, 1], ['Analista - Perfil 3', '', null, 3]]);
 });
