@@ -6,8 +6,8 @@
 // totais no Firestore para aparecerem também no celular.
 // Só Chrome e Edge no computador têm essa leitura; nos outros, escolher o arquivo
 // à mão continua funcionando.
-import * as store from './store.js?v=1.19.1';
-import { normalizar, maisNovo, custo, CATEGORIAS, VALOR_HORA_PADRAO } from './nucleo/metricasdev.js?v=1.19.1';
+import * as store from './store.js?v=1.19.2';
+import { normalizar, maisNovo, custo, CATEGORIAS, VALOR_HORA_PADRAO } from './nucleo/metricasdev.js?v=1.19.2';
 
 const BANCO = 'sipc-admin', LOJA = 'arquivos', CHAVE = 'metricas-dev';
 export const leituraAutomatica = () => typeof window !== 'undefined' && 'showOpenFilePicker' in window;

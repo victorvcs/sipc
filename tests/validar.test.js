@@ -49,3 +49,25 @@ test('cargo é obrigatório', () => {
 test('cargo que não está no edital vira erro definitivo, sem repetir a chamada', () => {
   assert.throws(() => validarEdital({ cargoEncontrado: false, materias: [] }), e => e.definitivo === true && /Não encontrei esse cargo/.test(e.message));
 });
+
+// v1.19.2: variações de formato que o Gemini passou a devolver.
+const alt5 = ['a', 'b', 'c', 'd', 'e'];
+test('questões em lista solta, alternativas em campos e gabarito por letra', () => {
+  const r = validarQuestoes([{ enunciado: 'e', alternativa_a: 'a', alternativa_b: 'b', alternativa_c: 'c', alternativa_d: 'd', alternativa_e: 'e', correta: 'D', justificativa: 'j' }],
+    { formato: 'multipla5', qtd: 1 });
+  assert.deepEqual(r[0], { enun: 'e', alts: alt5, c: 3, just: 'j' });
+});
+test('alternativas como objeto e gabarito como texto numérico', () => {
+  const r = validarQuestoes({ questoes: [{ enunciado: 'e', alternativas: { A: 'a', B: 'b', C: 'c', D: 'd' }, correta: '1', justificativa: 'j' }] },
+    { formato: 'multipla4', qtd: 1 });
+  assert.deepEqual([r[0].alts, r[0].c], [['a', 'b', 'c', 'd'], 1]);
+});
+test('uma questão quebrada não derruba as outras', () => {
+  const boa = { enunciado: 'e', alternativas: alt5, correta: 0, justificativa: 'j' };
+  const r = validarQuestoes({ questoes: [boa, { enunciado: 'x', alternativas: ['a'], correta: 0, justificativa: 'j' }, boa] }, { formato: 'multipla5', qtd: 3 });
+  assert.equal(r.length, 2);
+});
+test('C/E em lista solta de itens, gabarito em texto', () => {
+  const r = validarQuestoes([{ afirmacao: 'x', certo: 'Errado', justificativa: 'j' }, { afirmacao: 'y', certo: true, justificativa: 'j' }], { formato: 'certoErrado', qtd: 5 });
+  assert.deepEqual(r.map(i => i.c), [1, 0]);
+});

@@ -1,27 +1,29 @@
 // Tudo que pede algo ao Gemini (Firebase AI Logic). Quem protege a cota é o
 // App Check; não há chave de API do aluno em lugar nenhum.
-import { obterIA, IA_MODELOS } from './firebase.js?v=1.19.1';
-import { validarEdital, validarConteudo, validarQuestoes } from './nucleo/validar.js?v=1.19.1';
-import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralhar } from './nucleo/iautil.js?v=1.19.1';
-import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js?v=1.19.1';
-import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js?v=1.19.1';
-import { lerConteudo, gravarConteudo } from './store.js?v=1.19.1';
-import { validarPanorama } from './nucleo/panorama.js?v=1.19.1';
-import { trechosDoMaterial, validarPerfil, perfilEmTexto } from './nucleo/apoio.js?v=1.19.1';
+import { obterIA, IA_MODELOS } from './firebase.js?v=1.19.2';
+import { validarEdital, validarConteudo, validarQuestoes } from './nucleo/validar.js?v=1.19.2';
+import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralhar, esquemaQuestoes } from './nucleo/iautil.js?v=1.19.2';
+import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js?v=1.19.2';
+import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js?v=1.19.2';
+import { lerConteudo, gravarConteudo } from './store.js?v=1.19.2';
+import { validarPanorama } from './nucleo/panorama.js?v=1.19.2';
+import { trechosDoMaterial, validarPerfil, perfilEmTexto } from './nucleo/apoio.js?v=1.19.2';
 
-export { resumoErro, erroAppCheck } from './nucleo/iautil.js?v=1.19.1';
+export { resumoErro, erroAppCheck } from './nucleo/iautil.js?v=1.19.2';
 
 const naFila = criarFila();
 
 export const gerarJSON = pedido => naFila(() => chamarIA(pedido));
 
 // validar: o que vier fora do formato conta como falha da IA e é pedido de novo.
-async function chamarIA({ system, user, maxTokens, validar = o => o }) {
+// esquema: saída estruturada do Gemini (responseSchema). Obriga o JSON a vir válido
+// e na forma pedida; sem ele o modelo às vezes muda a forma ou quebra o JSON (v1.19.2).
+async function chamarIA({ system, user, maxTokens, validar = o => o, esquema = null }) {
   const { ia, getGenerativeModel } = await obterIA();
   return comTentativas({
     modelos: IA_MODELOS,
     chamar: async model => {
-      const cfg = { model, generationConfig: { maxOutputTokens: orcamento(maxTokens), responseMimeType: 'application/json' } };
+      const cfg = { model, generationConfig: { maxOutputTokens: orcamento(maxTokens), responseMimeType: 'application/json', ...(esquema ? { responseSchema: esquema } : {}) } };
       if (system) cfg.systemInstruction = system;
       const txt = (await getGenerativeModel(ia, cfg).generateContent(user)).response.text();
       try {
@@ -254,6 +256,7 @@ export async function gerarQuestoes({ banca, formato = 'multipla5', materia, top
       'citando cada alternativa pelo conteúdo e NUNCA por letra (A, B, C...): as alternativas são reordenadas depois';
   const lista = await gerarJSON({
     validar: o => validarQuestoes(o, { formato, qtd }),
+    esquema: esquemaQuestoes(formato),
     system: 'Você elabora questões inéditas de concurso em português do Brasil. Nunca copie questões existentes. ' +
       'Nunca invente lei, artigo, súmula ou número. ' + ESTILO_BANCA[estiloDe(banca)] + doAluno + ' Responda SOMENTE com JSON válido.',
     maxTokens: 1200 * qtd,

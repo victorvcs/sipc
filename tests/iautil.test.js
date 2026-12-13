@@ -134,3 +134,20 @@ test('reconhece o bloqueio do App Check (403 e throttled)', async () => {
   assert.equal(erroAppCheck(new Error('Failed to fetch')), false);
   assert.equal(erroAppCheck(undefined), false);
 });
+
+// v1.19.2: o Gemini passou a devolver a lista solta; a regra antiga juntava os objetos e quebrava.
+test('extrai lista solta de objetos', () =>
+  assert.deepEqual(extrairJSON('[\n {"a":1},\n {"a":2}\n]'), [{ a: 1 }, { a: 2 }]));
+test('extrai o primeiro JSON com texto em volta e chaves dentro de textos', () =>
+  assert.deepEqual(extrairJSON('Aqui está: {"t":"usa { e } e \\" no texto","n":[1]} Espero ter ajudado {x}'), { t: 'usa { e } e " no texto', n: [1] }));
+test('resposta cortada no meio continua sendo erro', () =>
+  assert.throws(() => extrairJSON('{"questoes":[{"enunciado":"a"'), SyntaxError));
+test('sem JSON nenhum', () => assert.throws(() => extrairJSON('não sei'), /sem JSON/));
+test('esquema das questões para a saída estruturada', async () => {
+  const { esquemaQuestoes } = await import('../js/nucleo/iautil.js');
+  const m = esquemaQuestoes('multipla5');
+  assert.deepEqual(m.required, ['questoes']);
+  assert.deepEqual(m.properties.questoes.items.required, ['enunciado', 'alternativas', 'correta', 'justificativa']);
+  const ce = esquemaQuestoes('certoErrado');
+  assert.equal(ce.properties.blocos.items.properties.itens.items.properties.certo.type, 'boolean');
+});

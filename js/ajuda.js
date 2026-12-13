@@ -3,6 +3,9 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.19.2', data:'12/12/2026', itens:[
+    ['Questões voltam a carregar', 'A IA passou a responder as questões num formato um pouco diferente, e o SIPC recusava a resposta inteira: a tela ficava em "Criando questões" e depois mostrava erro. Agora o SIPC entende as variações e, se uma questão vier quebrada, mostra as outras em vez de perder todas.'],
+  ]},
   {versao:'1.19.1', data:'12/12/2026', itens:[
     ['Atualizações sem recarregar à força', 'Quando sai uma versão nova, o SIPC passa a abrir com todos os arquivos novos. Antes, o navegador podia misturar arquivos antigos e novos por alguns minutos, e uma novidade (como o Alerta de concursos) não aparecia no menu.'],
   ]},

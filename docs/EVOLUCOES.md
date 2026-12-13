@@ -28,6 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.19.2 | pronta (branch `fix/v1.19.2-questoes`) | — | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
 | 1.19.1 | publicada | tag `v1.19.1` | Versão no endereço de cada arquivo: o navegador não mistura arquivos antigos e novos |
 | 1.19 | publicada | tag `v1.19` | Alerta de concursos: perfil, concursos que combinam com fonte, acompanhar, avisos no app e criar trilha |
 | 1.16 | publicada, em uso | tag `v1.16` | Material de apoio: perfil da banca a partir de provas anteriores e exercícios |
@@ -576,3 +577,13 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **Como.** Cada arquivo do app é pedido com a versão no endereço (`js/app.js?v=1.19.1`), inclusive os módulos que o main.js importa. Versão nova = endereço novo = arquivo novo. Se o index.html ainda estiver no cache, ele pede os arquivos antigos, todos da mesma versão: nada se mistura.
 
 **Regra de trabalho.** A cada versão, rodar `node ferramentas/versao.mjs <versão>` junto com o rodapé e as Novidades. O teste `tests/versao.test.js` falha se algum arquivo ficar sem a versão ou com versão diferente da do rodapé.
+
+## v1.19.2 — Questões voltam a carregar · pronta em 12/12/2026, aguardando o ok para publicar
+
+**O que corrige.** Relato do Victor: conteúdo e questões não carregavam. Reproduzido no Chrome dele em 12/12/2026: a teoria abria, mas as questões ficavam em "Criando 10 questões" por uns 90 s e terminavam em "a IA devolveu uma resposta incompleta". O App Check não era a causa: todas as chamadas voltaram 200 e o painel Falhas da IA mostrava 0 bloqueios.
+
+**Causa.** O Gemini (`gemini-3.5-flash-lite`) passou a devolver a lista solta (`[{...},{...}]`) em vez de `{"questoes":[...]}`, às vezes com as alternativas em `alternativa_a`…`alternativa_e` e o gabarito como letra. Em outra resposta o JSON veio quebrado (faltou uma aspa). O `extrairJSON` pegava do primeiro `{` ao último `}`, juntava os objetos da lista num texto inválido, e as 4 tentativas falhavam igual.
+
+**Como.** As questões são pedidas com saída estruturada do Gemini (`responseSchema`, em `esquemaQuestoes`): o modelo é obrigado a devolver JSON válido na forma pedida. Testado no Chrome do Victor: 2 de 2 respostas válidas, 10 questões com 5 alternativas, em ~12 s (antes, ~90 s até o erro). Como segunda proteção, `extrairJSON` lê o JSON inteiro e, se houver texto em volta, fecha o primeiro objeto ou lista no ponto certo. `validarQuestoes` aceita a lista solta, as alternativas em campos ou como objeto, o gabarito como letra ou número em texto e o Certo/Errado em texto; uma questão quebrada é descartada e as outras aparecem (com o aviso "Vieram X de N"). 9 testes novos (289 passando).
+
+**Não feito aqui.** O conteúdo do tópico (teoria) ainda é pedido sem esquema; nos testes ele carregou, mas pode receber o mesmo tratamento.

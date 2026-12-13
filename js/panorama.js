@@ -5,10 +5,10 @@
 //    vencimentos, plano de cargos, teletrabalho), lido pelo intermediário
 //    grátis (worker/) e guardado por órgão e cargo para todos os alunos.
 // As regras puras estão em js/nucleo/panorama.js.
-import * as ia from './ia.js?v=1.19.1';
-import { lerArquivo } from './leitura.js?v=1.19.1';
-import { lerPanoramaOrgao, gravarPanoramaOrgao } from './store.js?v=1.19.1';
-import { trechosUteis, linksRelevantes, dataDaFonte, sitesNoEdital, faltando, idPanorama, siteOficial, paginaDoTrecho, lerSitemap, linkInscricao, CAMINHOS_COMUNS } from './nucleo/panorama.js?v=1.19.1';
+import * as ia from './ia.js?v=1.19.2';
+import { lerArquivo } from './leitura.js?v=1.19.2';
+import { lerPanoramaOrgao, gravarPanoramaOrgao } from './store.js?v=1.19.2';
+import { trechosUteis, linksRelevantes, dataDaFonte, sitesNoEdital, faltando, idPanorama, siteOficial, paginaDoTrecho, lerSitemap, linkInscricao, CAMINHOS_COMUNS } from './nucleo/panorama.js?v=1.19.2';
 
 export const PROXY = 'https://sipc-panorama.victorvcs-bf1.workers.dev/buscar?url=';
 const MAX_PAGINAS = 10, MAX_PDFS = 3, MAX_TEXTO_FONTE = 9000, MAX_TEXTO_TOTAL = 36000;
