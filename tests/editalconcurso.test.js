@@ -24,3 +24,11 @@ test('trechos do edital: escolhe as páginas de cargos e remuneração, não o c
   const t = E.trechosDoEdital(pags);
   assert.match(t, /página 2/); assert.doesNotMatch(t, /página 3/);
 });
+
+test('salário em tabela: trecho só com o valor vale se o valor estiver no texto (TJPB)', () => {
+  const texto = 'Cargo Vagas Vencimento\nAnalista Judiciário 25 R$ 7.526,14';
+  const ok = E.validarEdital({ cargos: [{ nome: 'Analista', salario: 7526.14, trechoSalario: 'R$ 7.526,14' }] }, texto);
+  assert.equal(ok.cargos[0].salario, 7526);
+  const falso = E.validarEdital({ cargos: [{ nome: 'Analista', salario: 9000, trechoSalario: 'R$ 9.000,00' }] }, texto);
+  assert.equal(falso.cargos[0].salario, null);
+});

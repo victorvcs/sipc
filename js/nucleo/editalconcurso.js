@@ -56,7 +56,10 @@ export function validarEdital(o, texto) {
       item.escolaridade = c.escolaridade; item.requisito = String(c.requisito || '').slice(0, 120); item.provas.escolaridade = c.trechoEscolaridade;
     } else if (c.escolaridade) descartes.push(`${nome}: escolaridade sem trecho no texto`);
     const sal = Number(c.salario);
-    if (sal > 0 && c.trechoSalario && trechoNoTexto(c.trechoSalario, texto) && valoresEmReais(c.trechoSalario).some(v => Math.abs(v - sal) < 1)) {
+    // Em tabela, o trecho costuma ser só o valor ("R$ 7.526,14"): curto demais
+    // para trechoNoTexto, então basta o valor aparecer igual no texto.
+    const curto = /^R\$\s*[\d.]+,\d{2}$/.test(String(c.trechoSalario || '').trim()) && normalizar(texto).includes(normalizar(c.trechoSalario.trim()));
+    if (sal > 0 && c.trechoSalario && (curto || trechoNoTexto(c.trechoSalario, texto)) &&valoresEmReais(c.trechoSalario).some(v => Math.abs(v - sal) < 1)) {
       item.salario = Math.round(sal); item.provas.salario = c.trechoSalario;
     } else if (sal > 0) descartes.push(`${nome}: salário ${sal} sem trecho que o mostre`);
     if (Number.isInteger(c.vagas) && c.vagas >= 0 && c.vagas < 100000) item.vagas = c.vagas;
