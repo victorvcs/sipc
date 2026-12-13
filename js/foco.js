@@ -58,7 +58,7 @@ function desenharFoco(){
 function focoAoRenderizar(){ if(S.tela !== 'app' && focoRodando()) pausarFoco(); desenharFoco(); }
 
 setInterval(()=>{
-  if(!S || !focoRodando()) return;
+  if(!S || !window.SIPC || !focoRodando()) return; // o módulo pode ainda não ter carregado
   if(Date.now() - focoUltimaGravacao >= SIPC.foco.INTERVALO_GRAVACAO_MS){
     const { foco, seg } = SIPC.foco.fecharTrecho(focoEstado(), Date.now());
     FOCO = foco; focoUltimaGravacao = Date.now(); creditarFoco(seg);
