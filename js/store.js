@@ -23,6 +23,15 @@ async function gravar(ref, dados, substituir = false, emTeste = teste) {
   await setDoc(ref, dados, substituir ? {} : { merge: true });
 }
 
+/* alerta de concursos: perfil do alerta e o que o aluno acompanha (um documento só) */
+export const lerAlerta = uid => ler(doc(db, 'users', uid, 'alerta', 'atual'));
+export const salvarAlerta = (uid, dados) => gravar(doc(db, 'users', uid, 'alerta', 'atual'), { ...dados, salvoEm: agora() }, true);
+export async function apagarAlerta(uid) {
+  const ref = doc(db, 'users', uid, 'alerta', 'atual');
+  if (teste) { memoria.delete(ref.path); return; }
+  await deleteDoc(ref);
+}
+
 /* perfil */
 export const carregarPerfil = uid => ler(doc(db, 'users', uid));
 export const salvarPerfil = (uid, dados) => gravar(doc(db, 'users', uid), { ...dados, ultimoAcesso: agora() });

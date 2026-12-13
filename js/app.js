@@ -112,6 +112,8 @@ function telaAssist(){
     <div class="wiz-top"><span class="marca">SIPC</span><span class="dim" style="font-size:13px;display:flex;align-items:center;gap:12px">${chaveTeste()}${S.usuario ? `Olá, ${escHtml(S.usuario.nome)} · ` : ''}Configuração · cerca de 3 min${S.trilhas.length ? ` · <button class="mini" onclick="irTrilhas()">minhas trilhas</button>` : ''}</span></div>
     ${S.visitante ? `<div class="aviso" style="margin-bottom:18px">Sem conta: dá para usar tudo, mas nada é salvo. Crie uma conta quando quiser guardar a trilha.</div>` : ''}
     <div class="passos" role="list" aria-label="Etapas da configuração">${barra}</div>
+    ${window.faixaOrigemAlerta ? faixaOrigemAlerta() : ''}
+    ${p===1 && !S.origemAlerta && !S.edModo && window.abrirAlerta ? `<p class="dim ac-dica-assist">${ico('sino')}<span>Ainda não escolheu o concurso? <button class="mini" onclick="abrirAlerta()">Veja os que combinam com você</button></span></p>` : ''}
     <section class="tela" key="${p}">${corpo}</section>
   </div>
   <div class="acoes"><div class="acoes-in">
@@ -526,6 +528,8 @@ async function comecar(){
   S.ocupado = true; render(true);
   try{
     const id = await SIPC.store.criarTrilha(uid(), dadosDaTrilha());
+    if(S.origemAlerta) ev('alerta-trilha-criada', S.origemAlerta.orgao);
+    S.origemAlerta = null;
     if(window.guardarPanoramaNaTrilha) guardarPanoramaNaTrilha(id);
     ev('trilha-criada', S.prova.nome + ' · ' + S.materias.length + ' matérias · banca ' + bancasTxt());
     S.trilhas = await SIPC.store.listarTrilhas(uid());
@@ -572,7 +576,7 @@ const ROTULO = {rev:['Revisão','rev'], est:['Estudar','est'], q:['Questões','q
 // Grupos do menu. No celular, os itens de MENU_INFERIOR ficam na barra e o resto em Mais.
 const MENU = [
   ['Estudar', [['hoje','Hoje','hoje'],['trilhas','Trilhas','trilha'],['revisoes','Revisões','revisao'],['simulado','Simulado','simulado'],['discursiva','Discursiva','caneta']]],
-  ['Acompanhar', [['painel','Painel','painel'],['concurso','Concurso','concurso'],['datas','Datas','datas']]],
+  ['Acompanhar', [['painel','Painel','painel'],['concurso','Concurso','concurso'],['datas','Datas','datas'],['alerta','Alerta de concursos','sino']]],
   ['Geral', [['novidades','Novidades','spark'],['ajuda','Ajuda','ajuda'],['conta','Conta','conta']]],
 ];
 const MENU_INFERIOR = ['hoje','trilhas','revisoes','painel'];
@@ -583,6 +587,7 @@ function itensDoMenu(){
 }
 function selosDoItem(k){
   if(k==='novidades' && novidadeNaoVista()) return '<i class="nov-ponto" title="Tem novidade"></i>';
+  if(k==='alerta' && window.seloAlerta) return seloAlerta();
   if(k==='revisoes'){ const n = revisoesDeHoje().filter(x=>!x.feita).length; if(n) return `<span class="menu-selo num" title="${n} para hoje">${n}</span>`; }
   return '';
 }
@@ -646,7 +651,7 @@ function telaApp(){
     ${S.vista ? '' : menuInferior(grupos)}
   </div>`;
 }
-function irAba(k){ if(k==='trilhas'){ if(S.tela==='app' && S.trilhaAtual){ S.aba='trilhas'; S.vista=null; S.estudo=null; window.scrollTo(0,0); render(); carregarResumos(); return; } return irTrilhas(); } S.aba = k; if(k==='admin') carregarAdmin(); render(); }
+function irAba(k){ if(k==='alerta' && window.abrirAlerta) return abrirAlerta(); if(k==='trilhas'){ if(S.tela==='app' && S.trilhaAtual){ S.aba='trilhas'; S.vista=null; S.estudo=null; window.scrollTo(0,0); render(); carregarResumos(); return; } return irTrilhas(); } S.aba = k; if(k==='admin') carregarAdmin(); render(); }
 
 function semanaAtual(){
   const hoje = hojeISO(), seg = somar(hoje, -dowDe(hoje));
@@ -1762,6 +1767,7 @@ function telaTrilhas(){
       <div class="contagem">${chaveTeste()}${S.trilhaAtual ? `<button class="btn sec" onclick="voltarTrilhaAberta()">Voltar à trilha aberta</button>` : ''}</div></div>
     <div class="trilhas-lista">${lista || '<p class="vazio">Nenhuma trilha ainda.</p>'}
       <button class="trilha-nova" onclick="novaTrilha()"><span>+</span><b>Nova trilha</b><span class="dim">Outro concurso, vestibular ou certificação</span></button>
+      ${window.abrirAlerta ? `<button class="trilha-nova ac-entrada" onclick="abrirAlerta()">${ico('sino')}<b>Ainda não escolheu o concurso?</b><span class="dim">Veja os que combinam com você no Alerta de concursos</span></button>` : ''}
     </div></div>`;
 }
 function abrirTrilhaIdx(i){ const t = S.trilhas[i]; if(!t) return; if(t.id===S.trilhaAtual) return voltarTrilhaAberta(); abrirTrilha(t.id); }
@@ -2390,7 +2396,7 @@ function marcarLogado(sim){ try{ if(sim) localStorage.setItem('sipc::logado','1'
 
 /* Botão Voltar do navegador (e do Android): cada tela entra no histórico, e
    voltar navega dentro do app em vez de sair dele. */
-const chaveNav = () => S.tela + '/' + (S.tela==='app' ? (S.vista || S.aba) : S.tela==='assist' ? S.passo : S.tela==='entrada' ? S.entrada : '');
+const chaveNav = () => S.tela + '/' + (S.tela==='app' ? (S.vista || S.aba) : S.tela==='assist' ? S.passo : S.tela==='entrada' ? S.entrada : S.tela==='alerta' && window.chaveNavAlerta ? chaveNavAlerta() : '');
 function sincronizarHistorico(){
   if(['carregando','erro'].includes(S.tela)) return;
   const k = chaveNav(), atual = history.state && history.state.sipc;
@@ -2399,6 +2405,7 @@ function sincronizarHistorico(){
 }
 addEventListener('popstate', () => {
   if(REP){ fecharReporte(); return; }
+  if(S.tela==='alerta' && window.alertaVoltar) return alertaVoltar();
   if(S.tela==='app' && S.vista) return sair();
   if(S.tela==='app' && S.aba!=='hoje'){ S.aba='hoje'; return render(); }
   if(S.tela==='trilhas' && S.trilhaAtual) return voltarTrilhaAberta();
@@ -2414,7 +2421,7 @@ function render(semAnimar){
   const foco = document.activeElement && document.activeElement.id;
   const pos = foco && document.activeElement.selectionStart;
   document.body.classList.toggle('teste', !!S.modoTeste);
-  const telas = {carregando:telaCarregando, erro:telaErro, entrada:telaEntrada, aceite:telaAceite, trilhas:telaTrilhas, assist:telaAssist, app:telaApp};
+  const telas = {carregando:telaCarregando, erro:telaErro, entrada:telaEntrada, aceite:telaAceite, trilhas:telaTrilhas, assist:telaAssist, app:telaApp, alerta:()=>window.telaAlerta ? telaAlerta() : telaCarregando()};
   let html;
   try{ html = (telas[S.tela] || telaCarregando)(); }
   catch(e){
