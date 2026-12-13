@@ -18,7 +18,23 @@ export const AREAS = [
 export const ESCOLARIDADES = [['medio', 'Médio'], ['tecnico', 'Técnico'], ['superior', 'Superior']];
 const NIVEL_ESC = { medio: 1, tecnico: 2, superior: 3 };
 export const UFS = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
-export const SALARIOS = [[0, 'Tanto faz'], [3000, 'R$ 3 mil'], [6000, 'R$ 6 mil'], [10000, 'R$ 10 mil']];
+export const SALARIOS = [[0, 'Tanto faz'], [3000, 'R$ 3 mil'], [6000, 'R$ 6 mil'], [10000, 'R$ 10 mil'], [15000, 'R$ 15 mil'], [20000, 'R$ 20 mil']];
+export const SALARIO_LIMITES = [1000, 100000];
+// Salário digitado pelo aluno ("12500", "12.500", "R$ 12.500,00", "12,5 mil",
+// "12k"). Devolve reais inteiros ou null fora de R$ 1 mil a R$ 100 mil.
+export function lerSalario(txt) {
+  let t = norm(txt).replace(/r\$|\s/g, '');
+  if (!t) return null;
+  const mil = /(mil|k)$/.test(t); t = t.replace(/(mil|k)$/, '');
+  if (!/^[\d.,]+$/.test(t)) return null;
+  if (mil) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, '').replace(/,\d{1,2}$/, '');
+  else t = t.replace(/[.,]/g, '');
+  let v = Number(t); if (!Number.isFinite(v)) return null;
+  if (mil) v *= 1000;
+  v = Math.round(v);
+  return v >= SALARIO_LIMITES[0] && v <= SALARIO_LIMITES[1] ? v : null;
+}
 export const REGIMES = [['presencial', 'Presencial'], ['remoto', 'Híbrido ou teletrabalho'], ['militar', 'Militar']];
 
 export function perfilVazio() {

@@ -176,3 +176,13 @@ test('trilha de concurso com vários cargos usa só o órgão e deixa o cargo pa
   assert.equal(d.nome, 'TJRJ'); assert.equal(d.cargo, '');
   assert.equal(R.dadosTrilha(C('b', { orgao: 'MGI', cargo: 'A e B', cargos: ['A', 'B'] })).cargo, '');
 });
+
+test('salário digitado pelo aluno, em vários formatos', () => {
+  for (const [txt, v] of [['12500', 12500], ['12.500', 12500], ['R$ 12.500,00', 12500], ['12,5 mil', 12500], ['12k', 12000], ['15 mil', 15000], ['30000', 30000]])
+    assert.equal(R.lerSalario(txt), v, txt);
+  for (const txt of ['', 'abc', '500', '250000', '12,5,3 mil']) assert.equal(R.lerSalario(txt), null, txt);
+  assert.equal(R.reais(12500), 'R$ 12,5 mil');
+  const p = perfil({ salarioMin: 12500 });
+  assert.equal(R.avaliar(p, C('a', { areas: ['tribunais'], salario: 12000 })).passa, false);
+  assert.equal(R.resumoPerfil(p), 'Tribunais · Superior · Todo o país · a partir de R$ 12,5 mil');
+});

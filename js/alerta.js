@@ -91,7 +91,27 @@ function alAlternar(campo, valor){
   if(i > -1) lista.splice(i, 1); else lista.push(valor);
   render(true);
 }
-function alEscolher(campo, valor){ rascP()[campo] = valor; render(true); }
+function alEscolher(campo, valor){ rascP()[campo] = valor; if(campo === 'salarioMin'){ al().salOutro = false; al().salErro = null; } render(true); }
+/* salário: faixas prontas ou "Outro valor" digitado */
+const salarioPronto = v => R().SALARIOS.some(([x]) => x === v);
+const outroSalarioAberto = () => !!al().salOutro || !salarioPronto(rascP().salarioMin || 0);
+function chipsSalario(){
+  const outro = outroSalarioAberto(), v = rascP().salarioMin || 0;
+  return chipsAlerta('salarioMin', R().SALARIOS.map(([x, r]) => [x, r]), false).replace(/class="chip on" aria-pressed="true"/g, outro ? 'class="chip" aria-pressed="false"' : '$&').replace(/<svg class="ico ico-chip"[\s\S]*?<\/svg>/g, m => outro ? '' : m)
+    + `<button type="button" class="chip ${outro ? 'on' : ''}" aria-pressed="${outro}" onclick="alSalarioOutro()">${outro ? ico('check', 'ico-chip') : ''}${outro && v > 0 && !al().salErro ? 'Outro: ' + escHtml(R().reais(v)) : 'Outro valor'}</button>`;
+}
+function alSalarioOutro(){
+  const A = al(), v = rascP().salarioMin || 0;
+  A.salOutro = true; A.salErro = null; A.salTxt = A.salTxt || (v > 0 && !salarioPronto(v) ? v.toLocaleString('pt-BR') : '');
+  render(true); setTimeout(() => { const i = document.getElementById('acSal'); if(i) i.focus(); }, 20);
+}
+function alSalarioTexto(t){ const A = al(); A.salTxt = t; const v = R().lerSalario(t); if(v){ rascP().salarioMin = v; if(A.salErro){ A.salErro = null; render(true); } } }
+function alSalarioConferir(){
+  const A = al(); if(!A.salOutro && salarioPronto(rascP().salarioMin || 0)) return true;
+  const v = R().lerSalario(A.salTxt || '');
+  if(!v){ A.salErro = (A.salTxt || '').trim() ? 'Não entendi esse valor. Escreva entre R$ 1 mil e R$ 100 mil, por exemplo 12.500.' : 'Escreva o valor ou escolha uma das faixas.'; render(true); return false; }
+  rascP().salarioMin = v; A.salErro = null; render(true); return true;
+}
 function alTexto(campo, valor){ rascP()[campo] = valor.slice(0, 80); }
 function chipsAlerta(campo, opcoes, multi){
   const p = rascP();
@@ -139,7 +159,10 @@ function vistaPerfil2(){
       <p class="dim ac-ajuda">Polícia Militar, Forças Armadas e bombeiros só aparecem se você marcar aqui ou a área Militar.</p>
     </fieldset>
     <fieldset class="ac-campo"><legend>Salário mínimo que você aceita</legend>
-      <div class="qtd">${chipsAlerta('salarioMin', R().SALARIOS, false)}</div>
+      <div class="qtd">${chipsSalario()}</div>
+      ${outroSalarioAberto() ? `<div class="campo-f ac-sal-outro"><label class="f" for="acSal">Salário mínimo, em reais</label>
+        <input type="text" id="acSal" inputmode="numeric" autocomplete="off" maxlength="14" value="${escHtml(al().salTxt || '')}" placeholder="Ex.: 12.500" ${al().salErro ? 'aria-invalid="true" aria-describedby="acSalErro"' : ''} oninput="alSalarioTexto(this.value)" onblur="alSalarioConferir()">
+        ${al().salErro ? `<p class="erro-f" id="acSalErro" role="alert">${escHtml(al().salErro)}</p>` : `<p class="dim ac-ajuda">De R$ 1 mil a R$ 100 mil. Pode escrever 12500, 12.500 ou 12,5 mil.</p>`}</div>` : ''}
       <p class="dim ac-ajuda">Concurso sem salário informado na fonte continua aparecendo, com aviso.</p>
     </fieldset>
     ${editando ? `<fieldset class="ac-campo"><legend>Avisos</legend>
@@ -150,13 +173,15 @@ function vistaPerfil2(){
     <div class="ac-acoes">
       <button class="btn sec" onclick="irVistaAlerta('perfil1')">Voltar</button>
       <button class="btn" onclick="salvarPerfilAlerta()">${editando ? 'Salvar e ver concursos' : 'Ver concursos'}</button>
-      ${editando ? '' : `<button class="btn link" onclick="rascP().ufs=[];rascP().salarioMin=0;salvarPerfilAlerta()">Pular este passo</button>`}
+      ${editando ? '' : `<button class="btn link" onclick="rascP().ufs=[];rascP().salarioMin=0;al().salOutro=false;salvarPerfilAlerta()">Pular este passo</button>`}
     </div>
     ${editando ? `<div class="ac-apagar"><button class="btn link ruim-txt" onclick="apagarPerfilAlerta()">Apagar meu perfil do alerta</button></div>` : ''}`;
 }
 function alAviso(k, v){ const p = rascP(); p.avisos = { ...(p.avisos || { novos: true, prazo: true }), [k]: v }; }
 async function salvarPerfilAlerta(){
+  if(al().salOutro && !alSalarioConferir()){ const i = document.getElementById('acSal'); if(i) i.focus(); return; }
   const A = al(), novo = !R().perfilCompleto(A.perfil);
+  A.salOutro = false; A.salTxt = ''; A.salErro = null;
   A.perfil = { ...rascP(), cargo: (rascP().cargo || '').trim(), curso: (rascP().curso || '').trim() };
   A.rasc = null; A.filtro = 'todos'; A.mostrar = AL_POR_PAGINA;
   ev(novo ? 'alerta-perfil-criado' : 'alerta-perfil-editado', R().resumoPerfil(A.perfil));
