@@ -22,7 +22,8 @@ import { inferirAreas, itemValido, norm } from '../js/nucleo/radar.js';
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = join(RAIZ, 'data', 'concursos.json');
 const UA = 'Mozilla/5.0 (compatible; LousaClubRadar/0.1; coleta semanal de concursos publicos)';
-const hoje = new Date().toISOString().slice(0, 10);
+// Data de Brasília (toISOString é UTC e vira o dia seguinte depois das 21h).
+const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const MESES = ['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const MGI_PAGINA = 'https://www.gov.br/servidor/pt-br/observatorio-de-pessoal-govbr/autorizacoes-e-provimentos-concursos';
 const FGV_LISTA = 'https://conhecimento.fgv.br/concursos';

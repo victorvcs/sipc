@@ -28,6 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.19 | publicada | tag `v1.19` | Alerta de concursos: perfil, concursos que combinam com fonte, acompanhar, avisos no app e criar trilha |
 | 1.16 | publicada, em uso | tag `v1.16` | Material de apoio: perfil da banca a partir de provas anteriores e exercícios |
 | 1.15 | publicada | tag `v1.15` | "Trilhas" são os concursos; os próximos dias foram para o fim do Hoje |
 | 1.14 | publicada | tag `v1.14` | Trocar o edital ou o cargo sem perder o progresso; retificação com data nova da prova |
@@ -550,3 +551,19 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **O que faz.** Pedido do Victor (30/11/2026, print de uma trilha sem "Prova completa"): o aluno configura o simulado. "1. Sua prova": questões e duração da prova real, do edital (panorama) ou informadas/corrigidas pelo aluno (selo "Informado por você"; a do aluno vale mais). "2. Quantas questões": 10, 20, 30, a prova completa ou outro número (5 a 120). "3. Tempo": no ritmo da prova real; sem a duração, 3 min por questão. Configuração e prova guardadas na trilha (`S.E.simConfig`, `S.E.provaSim`).
 
 **Testes.** `tests/simulado.test.js` (12 testes): 251 passando. Testado no localhost: duração informada, prova completa, outro número (45 → 3h), número inválido recusado, trilha sem panorama mostra o formulário, cada trilha com a sua configuração.
+
+## v1.19 — Alerta de concursos (backlog 19, versão inicial) · publicada em 12/12/2026
+
+**O que faz.** Perfil em 2 passos (áreas, escolaridade, curso e cargo opcionais; estados, aceitar mudar, militar, salário mínimo), lista "Para você" com as situações aberto, em andamento, autorizado e previsto, cada cartão com motivos, ressalvas e fonte com data; detalhe com linha do tempo e fonte oficial; Acompanhar; avisos dentro do app (concurso novo que combina, mudança de situação dos acompanhados, inscrição acabando em 7 e 2 dias) com selo no menu; Criar trilha abre a criação de trilha com nome e banca e explica onde pegar o edital. Entradas: Acompanhar › Alerta de concursos, Trilhas e passo 1 da criação de trilha.
+
+**Racional.** Pedido do Victor (10/12/2026), protótipo `prototipo/radar-concursos.html`. Escopo enxuto escolhido por ele; requisitos, jornada e heurísticas de Nielsen em `docs/ALERTA-CONCURSOS-REQUISITOS.md`. Diferencial: perfil → concursos que combinam → trilha.
+
+**Regras de negócio** (`js/nucleo/radar.js`).
+- Só entra concurso com fonte oficial (link https e data). Fontes desta versão: planilha de autorizações do Ministério da Gestão (só "Provimento Originário" e "Contratação Temporária"; provimento adicional ou excepcional é chamar aprovados de concurso antigo) e lista "em andamento" da FGV. Vunesp (403 para robô), Cesgranrio (lista por JavaScript), FCC e IBFC (robots/bloqueio) e Cebraspe ficam fora.
+- "Em andamento": edital publicado, fase não informada pela fonte. Nunca vira "aberto" sem data de inscrição.
+- Barram: escolaridade acima da do aluno; estado fora dos marcados (se não aceita mudar; nacional sempre passa); salário informado abaixo do mínimo; militar sem o aluno pedir; área fora das marcadas, salvo o cargo escrito. O que a fonte não informa vira ressalva, não barreira. Nível em palavras ("Combina muito"/"Combina"), nunca percentual.
+- Primeiro acesso só registra o que o aluno já viu; "novos" valem dali em diante. Aviso visto não volta.
+- Dados do aluno em `users/{uid}/alerta/atual` (regra atual já cobre); visitante no localStorage; nada vai para a IA. "Apagar meu perfil do alerta" apaga tudo.
+- Catálogo `data/concursos.json` gerado por `node ferramentas/coletar-concursos.mjs` (rodar à mão até o Cron do Worker).
+
+**Testes.** `tests/radar.test.js` e `tests/coleta.test.js` (28 testes): 278 passando. Testado no localhost como visitante, no computador e no celular: perfil, lista, detalhe, acompanhar, avisos simulados, criar trilha e persistência. **Não testado:** com conta (o App Check bloqueia o localhost); conferir no ar.
