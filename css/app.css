@@ -1330,3 +1330,11 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
   .ac-card-pe{flex-direction:column;align-items:stretch;}
   .ac-card-acoes{justify-content:space-between;}
 }
+/* Alerta: barra de filtros (v1.20) */
+.ac-filtros{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px;padding:12px;border:1px solid var(--line,#e3e5ea);border-radius:var(--radius,14px);background:var(--surface,#fff)}
+.ac-busca{position:relative}
+.ac-busca .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.6;pointer-events:none}
+.ac-busca input{width:100%;padding:10px 12px 10px 38px;font:inherit;border:1px solid var(--line,#d8dbe2);border-radius:10px;background:var(--bg,#fff)}
+.ac-fgrupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ac-frot{font-size:13px;font-weight:600;margin-right:4px;min-width:52px}
+.ac-limpar{align-self:flex-start}

@@ -183,7 +183,7 @@ async function salvarPerfilAlerta(){
   const A = al(), novo = !R().perfilCompleto(A.perfil);
   A.salOutro = false; A.salTxt = ''; A.salErro = null;
   A.perfil = { ...rascP(), cargo: (rascP().cargo || '').trim(), curso: (rascP().curso || '').trim() };
-  A.rasc = null; A.filtro = 'todos'; A.mostrar = AL_POR_PAGINA;
+  A.rasc = null; A.filtro = 'todos'; A.mostrar = AL_POR_PAGINA; A.fArea = A.fUf = A.busca = '';
   ev(novo ? 'alerta-perfil-criado' : 'alerta-perfil-editado', R().resumoPerfil(A.perfil));
   aoMostrarLista(true);
   irVistaAlerta('lista');
@@ -235,7 +235,9 @@ function botaoAcompanhar(c, classe = 'sec'){
 }
 function cartaoAlerta({ c, a }){
   const motivos = a.motivos.slice(0, 3).map(m => `<li>${ico('check', 'ok-txt')}${escHtml(m)}</li>`).join('');
-  const ressalva = a.ressalvas[0] ? `<li class="ac-ressalva">${ico('alert')}${escHtml(a.ressalvas[0])}</li>` : '';
+  // No cartão, o que falta de escolaridade fica só no detalhe (pedido do Victor, 12/12/2026).
+  const r1 = a.ressalvas.find(r => !/^Escolaridade/.test(r));
+  const ressalva = r1 ? `<li class="ac-ressalva">${ico('alert')}${escHtml(r1)}</li>` : '';
   return `<article class="ac-card ac-borda-${c.situacao}">
     <div class="ac-card-topo">${tagSituacao(c)}${a.nivel === 'muito' ? '<span class="tag est">Combina muito</span>' : ''}</div>
     <h3><button class="ac-abrir" onclick="abrirDetalheAlerta('${escHtml(c.id)}')">${escHtml(c.orgao)}</button></h3>
@@ -273,24 +275,27 @@ function alternarAcompanharAlerta(id){
   avisar(acompanha(id) ? 'Pronto: você vai ver aqui quando este concurso mudar.' : 'Você deixou de acompanhar este concurso.');
 }
 function vistaLista(){
-  const A = al(), todos = listaAlerta(), n = R().contar(todos);
+  const A = al(), base = listaAlerta(), todos = R().filtrarLista(base, { area: A.fArea, uf: A.fUf, busca: A.busca }), n = R().contar(todos);
   const abas = [['todos', 'Todos', todos.length], ['aberto', 'Abertos', n.aberto], ['andamento', 'Em andamento', n.andamento], ['autorizado', 'Autorizados', n.autorizado], ['previsto', 'Previstos', n.previsto], ['acomp', 'Acompanhando', todos.filter(x => acompanha(x.c.id)).length]]
     .filter(([k, , q]) => q > 0 || k === 'todos' || k === A.filtro);
   let lista = A.filtro === 'todos' ? todos : A.filtro === 'acomp' ? todos.filter(x => acompanha(x.c.id))
     : A.filtro === 'novos' ? todos.filter(x => (A.novosIds || []).includes(x.c.id)) : todos.filter(x => x.c.situacao === A.filtro);
   const antiga = ALERTA_CAT.geradoEm && (Date.parse(hojeISO()) - Date.parse(ALERTA_CAT.geradoEm)) / 864e5 > 15;
-  const vazio = !todos.length ? (() => {
+  const filtrando = !!(A.fArea || A.fUf || (A.busca || '').trim());
+  const vazio = !base.length ? (() => {
     const sug = R().afrouxar(A.perfil, ALERTA_CAT.concursos, hojeISO());
     return `<div class="vazio ac-vazio"><p><b>Nenhum concurso combina com tudo o que você marcou.</b><br>Isso muda quando a lista é atualizada. Enquanto isso, dá para ampliar a busca:</p>
       <div class="qtd" style="justify-content:center">${sug.map(s => `<button class="chip" onclick="afrouxarAlerta('${s.campo}')">${escHtml(s.rotulo)} (${s.n})</button>`).join('')}</div>
       <button class="btn sec" style="margin-top:14px" onclick="editarPerfilAlerta()">Editar perfil</button></div>`; })() : '';
-  return `<div class="ac-resumo"><div><h2 id="acTit" tabindex="-1">${todos.length ? `${todos.length} ${todos.length === 1 ? 'concurso' : 'concursos'} para você` : 'Seus concursos'}</h2>
+  return `<div class="ac-resumo"><div><h2 id="acTit" tabindex="-1">${filtrando ? `${todos.length} de ${base.length} concursos` : todos.length ? `${todos.length} ${todos.length === 1 ? 'concurso' : 'concursos'} para você` : 'Seus concursos'}</h2>
       <p class="dim">${escHtml(R().resumoPerfil(A.perfil))}${A.perfil.cargo ? ' · cargo: ' + escHtml(A.perfil.cargo) : ''}</p></div>
       <button class="btn sec" onclick="editarPerfilAlerta()">${ico('caneta')}Editar perfil</button></div>
     <p class="dim ac-atual">Lista atualizada em ${brData(ALERTA_CAT.geradoEm)} · fontes: Ministério da Gestão e FGV · <button class="mini" onclick="irVistaAlerta('como')">Como funciona</button></p>
     ${antiga ? `<div class="aviso" style="margin-bottom:12px">A lista foi atualizada há mais de 15 dias. Confira a data na fonte oficial antes de se inscrever.</div>` : ''}
     ${S.visitante ? `<div class="aviso" style="margin-bottom:12px">Sem conta, o que você marcar fica só neste aparelho.</div>` : ''}
     ${blocoAvisosAlerta()}
+    ${base.length > 4 ? barraFiltrosAlerta(base) : ''}
+    ${filtrando && !todos.length ? `<div class="vazio"><p>Nenhum concurso com esses filtros.</p><button class="btn sec" onclick="limparFiltrosAlerta()">Limpar filtros</button></div>` : ''}
     ${todos.length ? `<div class="ac-abas" role="tablist" aria-label="Filtrar por situação">${abas.map(([k, r, q]) => `<button role="tab" class="chip ${A.filtro === k ? 'on' : ''}" aria-selected="${A.filtro === k}" onclick="filtrarAlerta('${k}')">${r} <span class="num">${q}</span></button>`).join('')}
       ${A.filtro === 'novos' ? `<button role="tab" class="chip on" aria-selected="true">Novos <span class="num">${lista.length}</span></button>` : ''}</div>` : ''}
     ${vazio}
@@ -298,6 +303,28 @@ function vistaLista(){
     <div class="ac-lista">${lista.slice(0, A.mostrar).map(cartaoAlerta).join('')}</div>
     ${lista.length > A.mostrar ? `<div style="text-align:center;margin-top:14px"><button class="btn sec" onclick="al().mostrar+=${AL_POR_PAGINA};render(true)">Mostrar mais ${Math.min(AL_POR_PAGINA, lista.length - A.mostrar)} de ${lista.length - A.mostrar}</button></div>` : ''}`;
 }
+function barraFiltrosAlerta(base){
+  const A = al(), op = R().opcoesFiltro(base, A.perfil);
+  const grupo = (rot, campo, itens) => itens.length > 1 ? `<div class="ac-fgrupo" role="group" aria-label="${rot}"><span class="ac-frot">${rot}</span>
+    <button class="chip ${!A[campo] ? 'on' : ''}" aria-pressed="${!A[campo]}" onclick="filtroAlerta('${campo}','')">Todas</button>
+    ${itens.map(([k, r, q]) => `<button class="chip ${A[campo] === k ? 'on' : ''}" aria-pressed="${A[campo] === k}" onclick="filtroAlerta('${campo}','${escHtml(k)}')">${escHtml(r)} <span class="num">${q}</span></button>`).join('')}</div>` : '';
+  const filtrando = !!(A.fArea || A.fUf || (A.busca || '').trim());
+  return `<div class="ac-filtros">
+    <div class="ac-busca">${ico('search')}<label class="sr" for="acBusca">Buscar por órgão ou cargo</label>
+      <input type="search" id="acBusca" placeholder="Buscar órgão ou cargo (ex.: tribunal, analista)" value="${escHtml(A.busca || '')}" oninput="buscaAlerta(this.value)" autocomplete="off" maxlength="60"></div>
+    ${grupo('Área', 'fArea', op.area).replace('>Todas<', '>Todas as áreas<')}
+    ${grupo('Estado', 'fUf', A.ufsTodas || op.uf.length <= 7 ? op.uf : op.uf.filter((x, i) => i < 6 || x[0] === A.fUf)).replace('>Todas<', '>Todos os estados<').replace(/<\/div>$/, op.uf.length > 7 ? `<button class="btn link" aria-expanded="${!!A.ufsTodas}" onclick="al().ufsTodas=!al().ufsTodas;render(true)">${A.ufsTodas ? 'Menos estados' : `Mais ${op.uf.length - 6} estados`}</button></div>` : '</div>')}
+    ${filtrando ? '<button class="btn link ac-limpar" onclick="limparFiltrosAlerta()">Limpar filtros</button>' : ''}
+  </div>`;
+}
+function filtroAlerta(campo, v){ al()[campo] = v; al().mostrar = AL_POR_PAGINA; ev('alerta-filtro', campo + ':' + v); render(true); }
+let alBuscaT = null;
+function buscaAlerta(v){
+  al().busca = v; clearTimeout(alBuscaT);
+  alBuscaT = setTimeout(() => { al().mostrar = AL_POR_PAGINA; render(true);
+    const i = document.getElementById('acBusca'); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
+}
+function limparFiltrosAlerta(){ Object.assign(al(), { fArea: '', fUf: '', busca: '', mostrar: AL_POR_PAGINA }); render(true); }
 function filtrarAlerta(k){ al().filtro = k; al().mostrar = AL_POR_PAGINA; render(true); }
 function editarPerfilAlerta(){ al().rasc = JSON.parse(JSON.stringify(al().perfil)); irVistaAlerta('perfil1'); }
 function afrouxarAlerta(campo){

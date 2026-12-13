@@ -66,6 +66,16 @@ export function inferirAreas(orgao, cargo) {
   return achadas.length ? achadas : ['administrativa'];
 }
 
+// Escolaridade que a lei exige para o próprio cargo, quando o nome do
+// concurso diz o cargo (juiz, promotor, defensor, delegado…). Só superior e
+// só cargos de carreira jurídica ou policial de nível superior: nada além disso
+// é deduzido. "Defensoria" ou "Tribunal" sozinhos não bastam (contratam médio).
+const CARGO_SUPERIOR = /\b(juiz|juiza|magistratura|defensor publico|defensora publica|promotor|ingresso na (classe inicial da )?carreira do ministerio publico|procurador d[aoe]|delegad[oa] de policia|auditor fiscal|auditor-fiscal|perito criminal|medico|odontolog\w* \(cargo\))\b/;
+export function escolaridadePeloCargo(c) {
+  if (c.escolaridade) return '';
+  return CARGO_SUPERIOR.test(norm(`${c.orgao} ${c.cargo} ${(c.cargos || []).join(' ')}`)) ? 'superior' : '';
+}
+
 // Um item do catálogo só entra com o mínimo e com fonte (a IA não inventa).
 export function itemValido(c) {
   return !!(c && typeof c.id === 'string' && c.id && c.orgao && c.cargo && SITUACOES.concat('encerrado').includes(c.situacao)
@@ -82,10 +92,11 @@ export function avaliar(p, c) {
   const areas = c.areas && c.areas.length ? c.areas : inferirAreas(c.orgao, c.cargo);
   const ufs = c.uf || [], nacional = ufs.includes('BR'), militar = areas.includes('militar') || c.regime === 'militar';
 
-  if (c.escolaridade && NIVEL_ESC[c.escolaridade] > (NIVEL_ESC[p.escolaridade] || 0))
+  const peloCargo = escolaridadePeloCargo(c), esc = c.escolaridade || peloCargo;
+  if (esc && NIVEL_ESC[esc] > (NIVEL_ESC[p.escolaridade] || 0))
     barreiras.push('escolaridade');
-  else if (c.escolaridade) motivos.push(c.escolaridade === 'superior' && p.curso && c.requisito && norm(c.requisito).includes(norm(p.curso))
-    ? `Pede formação em ${p.curso}` : `Exige nível ${rotuloEsc(c.escolaridade)}`);
+  else if (esc) motivos.push(esc === 'superior' && p.curso && c.requisito && norm(c.requisito).includes(norm(p.curso))
+    ? `Pede formação em ${p.curso}` : `Exige nível ${rotuloEsc(esc)}${peloCargo ? ' (pelo cargo)' : ''}`);
   else ressalvas.push('Escolaridade não informada na fonte');
 
   const areaComum = areas.filter(a => (p.areas || []).includes(a));
@@ -120,6 +131,25 @@ function acharCargo(p, c) {
 }
 const rotuloArea = a => (AREAS.find(x => x[0] === a) || [, a])[1];
 const rotuloEsc = e => norm((ESCOLARIDADES.find(x => x[0] === e) || [, e])[1]);
+
+// Filtros da lista (área, estado, busca por órgão ou cargo), por cima do
+// perfil. Estado: concurso nacional entra em qualquer estado.
+export function filtrarLista(lista, f = {}) {
+  const b = norm(f.busca || '');
+  return lista.filter(({ c, a }) => (!f.area || a.areas.includes(f.area))
+    && (!f.uf || (c.uf || []).includes(f.uf) || (c.uf || []).includes('BR'))
+    && (!b || norm(`${c.orgao} ${c.cargo} ${(c.cargos || []).join(' ')}`).includes(b)));
+}
+// Opções de filtro que existem na lista (com quantos tem cada uma).
+export function opcoesFiltro(lista, p) {
+  const area = (p.areas || []).map(k => [k, rotuloArea(k), lista.filter(x => x.a.areas.includes(k)).length]).filter(x => x[2]);
+  // Estados presentes na lista (quem aceita mudar vê outros): os marcados primeiro.
+  const presentes = [...new Set(lista.flatMap(x => x.c.uf || []))].filter(u => u !== 'BR');
+  const marcadas = p.ufs || [];
+  const uf = presentes.map(u => [u, u, lista.filter(x => (x.c.uf || []).includes(u) || (x.c.uf || []).includes('BR')).length])
+    .sort((x, y) => (marcadas.includes(y[0]) - marcadas.includes(x[0])) || y[2] - x[2] || x[0].localeCompare(y[0]));
+  return { area, uf };
+}
 
 // Ainda vale mostrar? Encerrado sai; aberto com inscrição vencida sai.
 export function vigente(c, hoje) {

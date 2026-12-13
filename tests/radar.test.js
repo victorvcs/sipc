@@ -186,3 +186,23 @@ test('salário digitado pelo aluno, em vários formatos', () => {
   assert.equal(R.avaliar(p, C('a', { areas: ['tribunais'], salario: 12000 })).passa, false);
   assert.equal(R.resumoPerfil(p), 'Tribunais · Superior · Todo o país · a partir de R$ 12,5 mil');
 });
+
+test('escolaridade pelo cargo só quando o nome diz o cargo', () => {
+  assert.equal(R.escolaridadePeloCargo(C('a', { orgao: 'Tribunal de Justiça do Estado do Amapá - Juiz de Direito Substituto', cargo: 'Vários cargos (veja o edital)' })), 'superior');
+  assert.equal(R.escolaridadePeloCargo(C('b', { orgao: 'Defensoria Pública do Estado do Rio de Janeiro', cargo: 'Vários cargos (veja o edital)' })), '');
+  assert.equal(R.escolaridadePeloCargo(C('c', { orgao: 'Tribunal de Justiça do Estado da Paraíba', cargo: 'Vários cargos (veja o edital)' })), '');
+  const a = R.avaliar(perfil({ escolaridade: 'medio', areas: ['juridica'] }), C('d', { orgao: 'TJSC - Juiz Substituto', areas: ['juridica'] }));
+  assert.ok(a.barreiras.includes('escolaridade'));
+  const b = R.avaliar(perfil({ areas: ['juridica'] }), C('e', { orgao: 'TJSC - Juiz Substituto', areas: ['juridica'] }));
+  assert.ok(b.motivos.includes('Exige nível superior (pelo cargo)'));
+});
+
+test('filtros da lista: área, estado (nacional entra) e busca', () => {
+  const p = perfil({ areas: ['tribunais', 'ti'], ufs: ['RJ', 'SP'] });
+  const cat = [C('a', { orgao: 'TJRJ', cargo: 'Técnico judiciário', areas: ['tribunais'], uf: ['RJ'] }), C('b', { orgao: 'Dataprev', cargo: 'Analista de TI', areas: ['ti'], uf: ['BR'] }), C('c', { orgao: 'TJSP', cargo: 'Escrevente', areas: ['tribunais'], uf: ['SP'] })];
+  const l = cat.map(c => ({ c, a: R.avaliar(p, c) }));
+  assert.deepEqual(R.filtrarLista(l, { area: 'ti' }).map(x => x.c.id), ['b']);
+  assert.deepEqual(R.filtrarLista(l, { uf: 'RJ' }).map(x => x.c.id), ['a', 'b']);
+  assert.deepEqual(R.filtrarLista(l, { busca: 'analista' }).map(x => x.c.id), ['b']);
+  assert.deepEqual(R.opcoesFiltro(l, p).uf, [['RJ', 'RJ', 2], ['SP', 'SP', 2]]);
+});
