@@ -1,33 +1,33 @@
 // Ponte entre a interface (js/app.js, script comum com as funções chamadas
 // pelos onclick, portado do protótipo) e os módulos de dados, IA e regras.
 // A interface só conhece window.SIPC; quem fala com o Firebase é este módulo.
-import * as fb from './firebase.js';
-import * as store from './store.js';
-import * as ia from './ia.js';
-import { lerArquivo } from './leitura.js';
-import * as videos from './videos.js';
-import { planilhaParaEdital } from './nucleo/planilha.js';
-import { cargoValido } from './nucleo/validar.js';
-import { trechoDoCargo } from './nucleo/trechocargo.js';
-import * as foco from './nucleo/foco.js';
-import * as cronograma from './nucleo/cronograma.js';
-import * as evolucao from './nucleo/evolucao.js';
-import * as dominio from './nucleo/dominio.js';
-import * as discursiva from './nucleo/discursiva.js';
-import * as desenho from './nucleo/desenho.js';
-import { agendar, avaliar, reabrir, vencidas, somarDias, ETAPAS } from './nucleo/revisao.js';
-import { ritmo, filaDeTopicos, planoDoDia, chaveTopico, MIN_TOPICO } from './nucleo/trilha.js';
-import { classificar, quadrante, ordenar } from './nucleo/prioridade.js';
-import * as reporte from './nucleo/reporte.js';
-import * as fala from './nucleo/fala.js';
-import * as panorama from './panorama.js';
-import * as panoramaRegras from './nucleo/panorama.js';
-import * as troca from './nucleo/troca.js';
-import * as apoio from './nucleo/apoio.js';
-import * as mapa from './nucleo/mapa.js';
-import * as simulado from './nucleo/simulado.js';
-import * as metricasDev from './metricasdev.js';
-import * as radar from './nucleo/radar.js';
+import * as fb from './firebase.js?v=1.19.1';
+import * as store from './store.js?v=1.19.1';
+import * as ia from './ia.js?v=1.19.1';
+import { lerArquivo } from './leitura.js?v=1.19.1';
+import * as videos from './videos.js?v=1.19.1';
+import { planilhaParaEdital } from './nucleo/planilha.js?v=1.19.1';
+import { cargoValido } from './nucleo/validar.js?v=1.19.1';
+import { trechoDoCargo } from './nucleo/trechocargo.js?v=1.19.1';
+import * as foco from './nucleo/foco.js?v=1.19.1';
+import * as cronograma from './nucleo/cronograma.js?v=1.19.1';
+import * as evolucao from './nucleo/evolucao.js?v=1.19.1';
+import * as dominio from './nucleo/dominio.js?v=1.19.1';
+import * as discursiva from './nucleo/discursiva.js?v=1.19.1';
+import * as desenho from './nucleo/desenho.js?v=1.19.1';
+import { agendar, avaliar, reabrir, vencidas, somarDias, ETAPAS } from './nucleo/revisao.js?v=1.19.1';
+import { ritmo, filaDeTopicos, planoDoDia, chaveTopico, MIN_TOPICO } from './nucleo/trilha.js?v=1.19.1';
+import { classificar, quadrante, ordenar } from './nucleo/prioridade.js?v=1.19.1';
+import * as reporte from './nucleo/reporte.js?v=1.19.1';
+import * as fala from './nucleo/fala.js?v=1.19.1';
+import * as panorama from './panorama.js?v=1.19.1';
+import * as panoramaRegras from './nucleo/panorama.js?v=1.19.1';
+import * as troca from './nucleo/troca.js?v=1.19.1';
+import * as apoio from './nucleo/apoio.js?v=1.19.1';
+import * as mapa from './nucleo/mapa.js?v=1.19.1';
+import * as simulado from './nucleo/simulado.js?v=1.19.1';
+import * as metricasDev from './metricasdev.js?v=1.19.1';
+import * as radar from './nucleo/radar.js?v=1.19.1';
 
 const { auth } = fb;
 

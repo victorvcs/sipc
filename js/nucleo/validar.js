@@ -1,6 +1,6 @@
 // A IA às vezes erra o formato. O app só aceita o que bate com o esperado e
 // devolve sempre o mesmo formato normalizado para as telas.
-import { listaDeCargos } from './trechocargo.js';
+import { listaDeCargos } from './trechocargo.js?v=1.19.1';
 
 const exigir = (cond, msg) => { if (!cond) throw new Error(msg); };
 const texto = v => typeof v === 'string' && v.trim().length > 0;

@@ -1,4 +1,4 @@
-import { vencidas } from './revisao.js';
+import { vencidas } from './revisao.js?v=1.19.1';
 
 // Cada tópico novo leva uns 40 min (leitura + questões); os vídeos entram na v1.1.
 export const MIN_TOPICO = 40;

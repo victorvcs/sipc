@@ -3,6 +3,9 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.19.1', data:'12/12/2026', itens:[
+    ['Atualizações sem recarregar à força', 'Quando sai uma versão nova, o SIPC passa a abrir com todos os arquivos novos. Antes, o navegador podia misturar arquivos antigos e novos por alguns minutos, e uma novidade (como o Alerta de concursos) não aparecia no menu.'],
+  ]},
   {versao:'1.19', data:'12/12/2026', itens:[
     ['Alerta de concursos', 'Ainda não escolheu o concurso? Em Acompanhar › Alerta de concursos (ou em Trilhas), diga a área, a escolaridade, os estados e o salário que você aceita, e veja os concursos que combinam com você: em andamento, autorizados e previstos, cada um com o motivo e a fonte oficial. Toque em Acompanhar para ser avisado aqui quando o concurso mudar, ou em Criar trilha para começar a estudar.'],
   ]},

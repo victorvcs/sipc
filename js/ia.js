@@ -1,15 +1,15 @@
 // Tudo que pede algo ao Gemini (Firebase AI Logic). Quem protege a cota é o
 // App Check; não há chave de API do aluno em lugar nenhum.
-import { obterIA, IA_MODELOS } from './firebase.js';
-import { validarEdital, validarConteudo, validarQuestoes } from './nucleo/validar.js';
-import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralhar } from './nucleo/iautil.js';
-import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js';
-import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js';
-import { lerConteudo, gravarConteudo } from './store.js';
-import { validarPanorama } from './nucleo/panorama.js';
-import { trechosDoMaterial, validarPerfil, perfilEmTexto } from './nucleo/apoio.js';
+import { obterIA, IA_MODELOS } from './firebase.js?v=1.19.1';
+import { validarEdital, validarConteudo, validarQuestoes } from './nucleo/validar.js?v=1.19.1';
+import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralhar } from './nucleo/iautil.js?v=1.19.1';
+import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js?v=1.19.1';
+import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js?v=1.19.1';
+import { lerConteudo, gravarConteudo } from './store.js?v=1.19.1';
+import { validarPanorama } from './nucleo/panorama.js?v=1.19.1';
+import { trechosDoMaterial, validarPerfil, perfilEmTexto } from './nucleo/apoio.js?v=1.19.1';
 
-export { resumoErro, erroAppCheck } from './nucleo/iautil.js';
+export { resumoErro, erroAppCheck } from './nucleo/iautil.js?v=1.19.1';
 
 const naFila = criarFila();
 

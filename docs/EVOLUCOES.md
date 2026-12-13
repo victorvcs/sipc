@@ -6,7 +6,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 
 - **`main` é o que está no ar.** Todo push na `main` publica no GitHub Pages em cerca de 1 minuto.
 - **Funcionalidade nova nasce numa branch** (`feature/nome`). Nada vai para a `main` sem o ok do Victor. Desde 31/10/2026 ele testa em produção o que depende de login e do banco.
-- **Número da versão:** `1.X` para funcionalidade nova e `1.X.Y` para correção. Fica no rodapé do `index.html`, com a data, e no topo de `NOVIDADES` em `js/ajuda.js`.
+- **Número da versão:** `1.X` para funcionalidade nova e `1.X.Y` para correção. Fica no rodapé do `index.html`, com a data, e no topo de `NOVIDADES` em `js/ajuda.js`. Desde a v1.19.1, também no endereço de cada arquivo: rodar `node ferramentas/versao.mjs 1.X` (o teste `tests/versao.test.js` confere).
 - **Tag por versão publicada** (`v1.3`), para voltar a qualquer ponto.
 - **Voltar uma publicação:** `git revert <commit>` na `main` e `git push origin main`.
 
@@ -28,6 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.19.1 | publicada | tag `v1.19.1` | Versão no endereço de cada arquivo: o navegador não mistura arquivos antigos e novos |
 | 1.19 | publicada | tag `v1.19` | Alerta de concursos: perfil, concursos que combinam com fonte, acompanhar, avisos no app e criar trilha |
 | 1.16 | publicada, em uso | tag `v1.16` | Material de apoio: perfil da banca a partir de provas anteriores e exercícios |
 | 1.15 | publicada | tag `v1.15` | "Trilhas" são os concursos; os próximos dias foram para o fim do Hoje |
@@ -567,3 +568,11 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 - Catálogo `data/concursos.json` gerado por `node ferramentas/coletar-concursos.mjs` (rodar à mão até o Cron do Worker).
 
 **Testes.** `tests/radar.test.js` e `tests/coleta.test.js` (28 testes): 278 passando. Testado no localhost como visitante, no computador e no celular: perfil, lista, detalhe, acompanhar, avisos simulados, criar trilha e persistência. **Não testado:** com conta (o App Check bloqueia o localhost); conferir no ar.
+
+## v1.19.1 — Arquivos sempre da mesma versão · publicada em 12/12/2026
+
+**O que corrige.** Print do Victor (12/12/2026): logo depois da v1.19, o rodapé dizia 1.19, mas o menu não tinha o Alerta de concursos. O GitHub Pages deixa o navegador guardar cada arquivo por 10 minutos; o index.html veio novo e o js/app.js (que monta o menu) veio do cache, antigo.
+
+**Como.** Cada arquivo do app é pedido com a versão no endereço (`js/app.js?v=1.19.1`), inclusive os módulos que o main.js importa. Versão nova = endereço novo = arquivo novo. Se o index.html ainda estiver no cache, ele pede os arquivos antigos, todos da mesma versão: nada se mistura.
+
+**Regra de trabalho.** A cada versão, rodar `node ferramentas/versao.mjs <versão>` junto com o rodapé e as Novidades. O teste `tests/versao.test.js` falha se algum arquivo ficar sem a versão ou com versão diferente da do rodapé.

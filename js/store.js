@@ -1,7 +1,7 @@
 // Tudo que toca o Firestore passa por aqui. Com o modo teste ligado, as
 // escritas vão para a memória e somem ao desligar: o aluno testa a jornada
 // sem mexer no próprio progresso.
-import { db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, addDoc, query, orderBy, limit, serverTimestamp, where } from './firebase.js';
+import { db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, addDoc, query, orderBy, limit, serverTimestamp, where } from './firebase.js?v=1.19.1';
 
 let teste = false;
 const memoria = new Map();
