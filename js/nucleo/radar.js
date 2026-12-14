@@ -130,7 +130,7 @@ function acharCargo(p, c) {
   return [c.cargo, ...(c.cargos || [])].find(x => norm(x).includes(norm(p.cargo))) || '';
 }
 const rotuloArea = a => (AREAS.find(x => x[0] === a) || [, a])[1];
-const rotuloEsc = e => norm((ESCOLARIDADES.find(x => x[0] === e) || [, e])[1]);
+const rotuloEsc = e => String((ESCOLARIDADES.find(x => x[0] === e) || [, e])[1]).toLowerCase();
 
 // Filtros da lista (área, estado, busca por órgão ou cargo), por cima do
 // perfil. Estado: concurso nacional entra em qualquer estado.

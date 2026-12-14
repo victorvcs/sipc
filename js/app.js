@@ -2253,12 +2253,14 @@ function telaCarregando(){
   return `<div class="tela-cheia"><span class="marca">SIPC</span><div class="carregando-etapa" role="status" aria-live="polite"><span class="giro" aria-hidden="true"></span>${escHtml(S.etapa || 'Carregando')}…</div>
     ${seg >= 8 ? `<p class="dim" style="max-width:420px">Está demorando mais que o normal. Se a internet estiver lenta, espere mais um pouco.</p><button class="btn sec" onclick="location.reload()">Tentar de novo</button>` : ''}</div>`;
 }
-// Vigia da tela "Carregando": avisa aos 8 s e, se passar de 25 s, troca por uma
+// Vigia da tela "Carregando": avisa aos 8 s e, se uma etapa passar de 25 s, troca por uma
 // tela de erro com "Tentar de novo" e a etapa onde parou (antes ficava girando para sempre).
+// O relógio recomeça a cada etapa nova: antes somava a abertura inteira e, no celular,
+// mostrava o erro com a trilha quase aberta (v1.19.3).
 const LIMITE_CARREGANDO = 25000;
 setInterval(() => {
   if(!S || S.tela !== 'carregando'){ if(S) S._carregandoDesde = null; return; }
-  if(!S._carregandoDesde){ S._carregandoDesde = Date.now(); return; }
+  if(!S._carregandoDesde || S._etapaVigiada !== S.etapa){ S._carregandoDesde = Date.now(); S._etapaVigiada = S.etapa; return; }
   const passou = Date.now() - S._carregandoDesde;
   if(passou >= LIMITE_CARREGANDO){
     ev('carregamento-travado', S.etapa || 'início');
@@ -2321,8 +2323,11 @@ async function esqueciSenha(){
 async function aceitarPrivacidade(){
   S.ocupado = true; render(true);
   try{
-    await SIPC.store.salvarPerfil(S.usuario.uid, {nome:S.usuario.nome, email:S.usuario.email, criadoEm:(S.perfil && S.perfil.criadoEm) || new Date().toISOString(), consentimento:CONSENTIMENTO()});
-    S.ocupado = false; await aoMudarLogin(SIPC.auth.currentUser);
+    const perfil = {...(S.perfil || {}), nome:S.usuario.nome, email:S.usuario.email, criadoEm:(S.perfil && S.perfil.criadoEm) || new Date().toISOString(), consentimento:CONSENTIMENTO()};
+    await SIPC.store.salvarPerfil(S.usuario.uid, {nome:perfil.nome, email:perfil.email, criadoEm:perfil.criadoEm, consentimento:perfil.consentimento});
+    // Segue com o perfil que acabou de gravar: ler de novo do banco travava em
+    // "Lendo seu perfil" no celular, logo no primeiro acesso (03/12, v1.19.3).
+    S.ocupado = false; await aoMudarLogin(SIPC.auth.currentUser, perfil);
   }catch(e){ erroForm('Não consegui salvar o aceite: ' + SIPC.traduzir(e)); }
 }
 // A tela de entrada aparece antes de o Firebase terminar de carregar.
@@ -2343,7 +2348,7 @@ async function sairConta(){
 }
 
 // Chamado pelo js/main.js a cada mudança de login (e logo ao abrir a página).
-window.aoMudarLogin = async function(u){
+window.aoMudarLogin = async function(u, perfilConhecido){
   if(S.cadastrando) return; // o cadastro grava o perfil e chama de volta
   if(!u){
     marcarLogado(false);
@@ -2364,7 +2369,7 @@ window.aoMudarLogin = async function(u){
                via: (u.providerData||[]).some(p=>p.providerId==='google.com') ? 'Google' : 'e-mail'};
   S.tela = 'carregando'; S.ocupado = false; S._avisouLento = false; S.etapa = 'Lendo seu perfil'; render();
   try{
-    S.perfil = await SIPC.store.carregarPerfil(u.uid);
+    S.perfil = perfilConhecido || await SIPC.store.carregarPerfil(u.uid);
     if(!aceiteEmDia(S.perfil)){ S.aceite = false; S.tela = 'aceite'; render(); return; }
     if(S.perfil.nome) S.usuario.nome = S.perfil.nome;
     ev('login', S.usuario.via);
@@ -2435,7 +2440,7 @@ function render(semAnimar){
   document.body.classList.toggle('em-estudo', S.tela === 'app' && S.vista === 'estudo');
   document.body.classList.toggle('em-concurso', S.tela === 'app' && !S.vista && S.aba === 'concurso');
   document.body.classList.toggle('com-menu', !!app.querySelector('.lateral'));
-  if(S.tela === 'carregando' && !S._carregandoDesde) S._carregandoDesde = Date.now(); // o vigia conta desde a entrada na tela
+  if(S.tela === 'carregando' && (!S._carregandoDesde || S._etapaVigiada !== S.etapa)){ S._carregandoDesde = Date.now(); S._etapaVigiada = S.etapa; } // o vigia conta desde o começo da etapa
   document.querySelector('.reportar').hidden = S.tela === 'carregando' && !S._avisouLento;
   if(semAnimar) app.querySelectorAll('.tela').forEach(el=>el.style.animation='none');
   if(foco){ const el = document.getElementById(foco); if(el){ el.focus(); if(pos!=null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos); }catch(e){} } }

@@ -82,11 +82,36 @@ export function criarFila() {
   };
 }
 
-// Aceita JSON puro ou cercado por texto/markdown.
+// Forma das questões para a saída estruturada do Gemini (responseSchema).
+// O número de alternativas e de itens continua conferido em validarQuestoes.
+const TXT = { type: 'string' };
+const objeto = (props, opcionais = []) => ({ type: 'object', properties: props, required: Object.keys(props).filter(k => !opcionais.includes(k)) });
+export function esquemaQuestoes(formato) {
+  if (formato === 'certoErrado') {
+    const item = objeto({ afirmacao: TXT, certo: { type: 'boolean' }, justificativa: TXT });
+    return objeto({ blocos: { type: 'array', items: objeto({ base: TXT, comando: TXT, itens: { type: 'array', items: item } }) } });
+  }
+  return objeto({ questoes: { type: 'array', items: objeto({ enunciado: TXT, alternativas: { type: 'array', items: TXT }, correta: { type: 'integer' }, justificativa: TXT }) } });
+}
+
+// Aceita JSON puro ou cercado por texto/markdown. A resposta pode ser um objeto
+// ou uma lista: a regra antiga pegava do primeiro "{" ao último "}" e, numa
+// lista solta ([{...},{...}]), juntava os objetos num texto inválido (v1.19.2).
 export function extrairJSON(txt) {
-  const m = String(txt).match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('a IA respondeu sem JSON');
-  return JSON.parse(m[0]);
+  const s = String(txt ?? '').replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+  try { return JSON.parse(s); } catch (e) { /* segue: tem texto em volta */ }
+  const ini = s.search(/[{[]/);
+  if (ini < 0) throw new Error('a IA respondeu sem JSON');
+  // Fecha o primeiro objeto/lista no ponto certo, ignorando chaves dentro de textos.
+  let nivel = 0, str = false, esc = false;
+  for (let k = ini; k < s.length; k++) {
+    const ch = s[k];
+    if (str) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') str = false; continue; }
+    if (ch === '"') str = true;
+    else if (ch === '{' || ch === '[') nivel++;
+    else if ((ch === '}' || ch === ']') && --nivel === 0) return JSON.parse(s.slice(ini, k + 1));
+  }
+  return JSON.parse(s.slice(ini)); // cortada no meio: o erro do JSON.parse diz onde
 }
 
 // O modelo "equilibra" o gabarito do jeito mais literal possível (A,B,C,D,E,A…).

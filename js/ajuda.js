@@ -3,6 +3,16 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.20', data:'14/12/2026', itens:[
+    ['Alerta com cargos e salários do edital', 'Nos concursos da FGV, o alerta agora lê o edital e mostra cada cargo com a escolaridade, o salário inicial e as vagas. Cada número vem com o trecho do edital que o prova; o que não deu para confirmar aparece como "veja no edital". O filtro de salário passa a usar esses valores.'],
+    ['Salário do seu jeito e filtros na lista', 'Além das faixas, você pode digitar o salário mínimo que aceita (12500, 12,5 mil ou 12k). Na lista, filtre por área, estado ou pelo nome do órgão ou do cargo.'],
+  ]},
+  {versao:'1.19.3', data:'14/12/2026', itens:[
+    ['Abertura mais estável no celular', 'Com a internet lenta, o SIPC não mostra mais "Não consegui abrir agora" enquanto a trilha ainda está carregando. E quem acabou de aceitar o aviso de privacidade entra direto, sem esperar a leitura do perfil de novo.'],
+  ]},
+  {versao:'1.19.2', data:'12/12/2026', itens:[
+    ['Questões voltam a carregar', 'A IA passou a responder as questões num formato um pouco diferente, e o SIPC recusava a resposta inteira: a tela ficava em "Criando questões" e depois mostrava erro. Agora o SIPC entende as variações e, se uma questão vier quebrada, mostra as outras em vez de perder todas.'],
+  ]},
   {versao:'1.19.1', data:'12/12/2026', itens:[
     ['Atualizações sem recarregar à força', 'Quando sai uma versão nova, o SIPC passa a abrir com todos os arquivos novos. Antes, o navegador podia misturar arquivos antigos e novos por alguns minutos, e uma novidade (como o Alerta de concursos) não aparecia no menu.'],
   ]},

@@ -28,6 +28,9 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.20 | publicada | tag `v1.20` | Alerta: cargos, escolaridade, salário e vagas lidos do edital pela IA, com trecho como prova; salário digitado; filtros |
+| 1.19.3 | publicada | tag `v1.19.3` | Correções: abertura no celular (vigia por etapa, aceite sem reler o perfil) e erro do cronômetro ao abrir |
+| 1.19.2 | publicada | tag `v1.19.2` | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
 | 1.19.1 | publicada | tag `v1.19.1` | Versão no endereço de cada arquivo: o navegador não mistura arquivos antigos e novos |
 | 1.19 | publicada | tag `v1.19` | Alerta de concursos: perfil, concursos que combinam com fonte, acompanhar, avisos no app e criar trilha |
 | 1.16 | publicada, em uso | tag `v1.16` | Material de apoio: perfil da banca a partir de provas anteriores e exercícios |
@@ -576,3 +579,39 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **Como.** Cada arquivo do app é pedido com a versão no endereço (`js/app.js?v=1.19.1`), inclusive os módulos que o main.js importa. Versão nova = endereço novo = arquivo novo. Se o index.html ainda estiver no cache, ele pede os arquivos antigos, todos da mesma versão: nada se mistura.
 
 **Regra de trabalho.** A cada versão, rodar `node ferramentas/versao.mjs <versão>` junto com o rodapé e as Novidades. O teste `tests/versao.test.js` falha se algum arquivo ficar sem a versão ou com versão diferente da do rodapé.
+
+## v1.19.2 — Questões voltam a carregar · publicada em 14/12/2026
+
+**O que corrige.** Relato do Victor: conteúdo e questões não carregavam. Reproduzido no Chrome dele em 12/12/2026: a teoria abria, mas as questões ficavam em "Criando 10 questões" por uns 90 s e terminavam em "a IA devolveu uma resposta incompleta". O App Check não era a causa: todas as chamadas voltaram 200 e o painel Falhas da IA mostrava 0 bloqueios.
+
+**Causa.** O Gemini (`gemini-3.5-flash-lite`) passou a devolver a lista solta (`[{...},{...}]`) em vez de `{"questoes":[...]}`, às vezes com as alternativas em `alternativa_a`…`alternativa_e` e o gabarito como letra. Em outra resposta o JSON veio quebrado (faltou uma aspa). O `extrairJSON` pegava do primeiro `{` ao último `}`, juntava os objetos da lista num texto inválido, e as 4 tentativas falhavam igual.
+
+**Como.** As questões são pedidas com saída estruturada do Gemini (`responseSchema`, em `esquemaQuestoes`): o modelo é obrigado a devolver JSON válido na forma pedida. Testado no Chrome do Victor: 2 de 2 respostas válidas, 10 questões com 5 alternativas, em ~12 s (antes, ~90 s até o erro). Como segunda proteção, `extrairJSON` lê o JSON inteiro e, se houver texto em volta, fecha o primeiro objeto ou lista no ponto certo. `validarQuestoes` aceita a lista solta, as alternativas em campos ou como objeto, o gabarito como letra ou número em texto e o Certo/Errado em texto; uma questão quebrada é descartada e as outras aparecem (com o aviso "Vieram X de N"). 9 testes novos (289 passando).
+
+**Não feito aqui.** O conteúdo do tópico (teoria) ainda é pedido sem esquema; nos testes ele carregou, mas pode receber o mesmo tratamento.
+
+## v1.20 — Alerta de concursos com os dados do edital · publicada em 14/12/2026
+
+**Origem.** Escopo decidido pelo Victor em 13/12/2026 (plano em `docs/PLANO-V1.20-DADOS-DO-EDITAL.md`): nenhum dos 123 concursos do catálogo tinha salário e só 12 tinham cargo.
+
+**O que muda.**
+- **Coleta lê os editais da FGV** (`ferramentas/editais-coleta.mjs`): acha o edital na página do concurso (o retificado mais novo), lê o PDF no Node (`ferramentas/pdf-node.mjs`) e passa à IA (`ferramentas/gemini-node.mjs`, chave só no PC do Victor em `%USERPROFILE%\.sipc\`). Cada cargo guarda escolaridade, requisito, salário e vagas com o trecho do edital; sem trecho, o dado cai. Resultado completo em `data/editais/<id>.json` (cache: mesmo edital não é lido de novo); o catálogo recebe o resumo. 70 editais lidos em 14/12.
+- **Alerta por cargo** (`js/nucleo/radar.js`, `js/alerta.js`): cartão com faixa de salário e níveis; detalhe com a tabela de cargos e o aviso "Lido do edital com ajuda de IA… Confira sempre no edital oficial".
+- **Salário digitado** pelo aluno e faixas de R$ 15 e 20 mil; **filtros** por área, estado e busca; escolaridade deduzida pelo cargo (juiz, delegado…).
+
+**Não muda.** Regras do Firestore e dados guardados do aluno. Nenhum dado do aluno vai para a IA; a IA lê só os editais, que são públicos. Texto de privacidade atualizado para dizer isso.
+
+**Ficou para depois.** Formação exigida separada por cargo (cursos aceitos, especialização, experiência, registro em conselho), pedido do Victor em 13/12; conferência humana de 10 editais sorteados contra o PDF (etapa 9 do plano), não feita antes de publicar.
+
+## v1.19.3 — Correções da abertura e do cronômetro · publicada em 14/12/2026
+
+**Origem.** Levantamento dos reportes e do registro de uso no Admin em 13/12/2026. Os 14 reportes do Reportar são de 24/10 a 05/11 e continuam todos com status "novo"; nenhum chegou depois disso. Os bugs abaixo vieram do registro de uso (eventos `carregamento-travado`) e do console do site.
+
+**O que corrige.**
+- **Aluno novo travado no primeiro acesso (03/12, celular).** Depois de aceitar o aviso de privacidade, o app gravava o perfil e logo lia de novo do banco. A leitura ficou 27 s em "Lendo seu perfil", o vigia mostrou "Não consegui abrir agora" e o aluno saiu sem criar trilha. Agora o aceite segue com o perfil que acabou de gravar (`aoMudarLogin(u, perfilConhecido)`), sem a segunda leitura.
+- **Erro com a trilha quase aberta (03/12, celular).** O vigia de 25 s somava a abertura inteira (Firebase, login, perfil, trilhas, trilha). No celular lento, a tela de erro apareceu 1 s antes de a trilha abrir. Agora o relógio recomeça a cada etapa (`S._etapaVigiada`): o limite de 25 s e o aviso de 8 s valem por etapa.
+- **Erro no console ao abrir o site.** O cronômetro de foco checava `SIPC.foco` antes de o `js/main.js` carregar (`SIPC is not defined`, `js/foco.js`). O aluno não via, mas o erro entrava nos 5 erros presos a todo reporte. Agora espera o app carregar.
+
+**Não muda.** Regras do Firestore, dados guardados e textos de privacidade.
+
+**Reportes antigos (24/10 a 05/11).** A maioria já foi resolvida por versões seguintes e só falta fechar no Admin: vídeo abrindo no YouTube (v1.7.1), mudar as horas por dia (v1.11, Editar trilha), matérias faltando no edital (v1.11, trecho em volta do cargo), gabarito das questões (questões comentadas e simulado), excluir reportes no Admin (v1.9, status). Continuam abertos: lentidão para carregar conteúdo e questões (IA na cota gratuita; item 17 do BACKLOG) e um conteúdo de Contabilidade dentro de Logística (31/10, modo teste, sem dados para reproduzir).

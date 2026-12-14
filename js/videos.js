@@ -3,10 +3,10 @@
 // do SIPC; o resultado de cada tópico vai para um cache compartilhado no
 // Firestore (videos/{id}), porque a cota gratuita é de ~100 buscas por dia
 // para o projeto inteiro e o mesmo tópico serve para todos os alunos.
-import { YOUTUBE_KEY } from './firebase.js?v=1.19.1';
-import { lerVideos, gravarVideos, apagarVideosVencidos } from './store.js?v=1.19.1';
-import { slug } from './nucleo/iautil.js?v=1.19.1';
-import { tentativasBusca, selecionarVideos, selecionarAberto, periodoVideos, videosVencidos, paraCache } from './nucleo/videobusca.js?v=1.19.1';
+import { YOUTUBE_KEY } from './firebase.js?v=1.20';
+import { lerVideos, gravarVideos, apagarVideosVencidos } from './store.js?v=1.20';
+import { slug } from './nucleo/iautil.js?v=1.20';
+import { tentativasBusca, selecionarVideos, selecionarAberto, periodoVideos, videosVencidos, paraCache } from './nucleo/videobusca.js?v=1.20';
 
 export const temChave = () => !!YOUTUBE_KEY;
 // O período entra na chave: depois de 30 dias a busca é refeita (regra do YouTube).
