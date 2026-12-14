@@ -3,7 +3,7 @@
 // É uma primeira triagem por palavras; o Victor ajusta no backlog.
 // v1.9: no bug, o impacto escolhido pelo aluno manda na gravidade; o texto
 // só decide quando não há impacto (reportes antigos).
-import { IMPACTOS } from './reporte.js?v=1.19.2';
+import { IMPACTOS } from './reporte.js?v=1.19.3';
 export function classificar(tipo, texto, tela, impacto) {
   const t = String(texto).toLowerCase();
   const area = /quest|gabarito|alternativ/.test(t) ? 'Questões' : /revis/.test(t) ? 'Revisão'

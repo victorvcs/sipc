@@ -28,6 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.19.3 | publicada | tag `v1.19.3` | Correções: abertura no celular (vigia por etapa, aceite sem reler o perfil) e erro do cronômetro ao abrir |
 | 1.19.2 | publicada | tag `v1.19.2` | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
 | 1.19.1 | publicada | tag `v1.19.1` | Versão no endereço de cada arquivo: o navegador não mistura arquivos antigos e novos |
 | 1.19 | publicada | tag `v1.19` | Alerta de concursos: perfil, concursos que combinam com fonte, acompanhar, avisos no app e criar trilha |
@@ -587,3 +588,16 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **Como.** As questões são pedidas com saída estruturada do Gemini (`responseSchema`, em `esquemaQuestoes`): o modelo é obrigado a devolver JSON válido na forma pedida. Testado no Chrome do Victor: 2 de 2 respostas válidas, 10 questões com 5 alternativas, em ~12 s (antes, ~90 s até o erro). Como segunda proteção, `extrairJSON` lê o JSON inteiro e, se houver texto em volta, fecha o primeiro objeto ou lista no ponto certo. `validarQuestoes` aceita a lista solta, as alternativas em campos ou como objeto, o gabarito como letra ou número em texto e o Certo/Errado em texto; uma questão quebrada é descartada e as outras aparecem (com o aviso "Vieram X de N"). 9 testes novos (289 passando).
 
 **Não feito aqui.** O conteúdo do tópico (teoria) ainda é pedido sem esquema; nos testes ele carregou, mas pode receber o mesmo tratamento.
+
+## v1.19.3 — Correções da abertura e do cronômetro · publicada em 14/12/2026
+
+**Origem.** Levantamento dos reportes e do registro de uso no Admin em 13/12/2026. Os 14 reportes do Reportar são de 24/10 a 05/11 e continuam todos com status "novo"; nenhum chegou depois disso. Os bugs abaixo vieram do registro de uso (eventos `carregamento-travado`) e do console do site.
+
+**O que corrige.**
+- **Aluno novo travado no primeiro acesso (03/12, celular).** Depois de aceitar o aviso de privacidade, o app gravava o perfil e logo lia de novo do banco. A leitura ficou 27 s em "Lendo seu perfil", o vigia mostrou "Não consegui abrir agora" e o aluno saiu sem criar trilha. Agora o aceite segue com o perfil que acabou de gravar (`aoMudarLogin(u, perfilConhecido)`), sem a segunda leitura.
+- **Erro com a trilha quase aberta (03/12, celular).** O vigia de 25 s somava a abertura inteira (Firebase, login, perfil, trilhas, trilha). No celular lento, a tela de erro apareceu 1 s antes de a trilha abrir. Agora o relógio recomeça a cada etapa (`S._etapaVigiada`): o limite de 25 s e o aviso de 8 s valem por etapa.
+- **Erro no console ao abrir o site.** O cronômetro de foco checava `SIPC.foco` antes de o `js/main.js` carregar (`SIPC is not defined`, `js/foco.js`). O aluno não via, mas o erro entrava nos 5 erros presos a todo reporte. Agora espera o app carregar.
+
+**Não muda.** Regras do Firestore, dados guardados e textos de privacidade.
+
+**Reportes antigos (24/10 a 05/11).** A maioria já foi resolvida por versões seguintes e só falta fechar no Admin: vídeo abrindo no YouTube (v1.7.1), mudar as horas por dia (v1.11, Editar trilha), matérias faltando no edital (v1.11, trecho em volta do cargo), gabarito das questões (questões comentadas e simulado), excluir reportes no Admin (v1.9, status). Continuam abertos: lentidão para carregar conteúdo e questões (IA na cota gratuita; item 17 do BACKLOG) e um conteúdo de Contabilidade dentro de Logística (31/10, modo teste, sem dados para reproduzir).

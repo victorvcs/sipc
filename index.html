@@ -13,7 +13,7 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1.19.2">
+<link rel="stylesheet" href="css/app.css?v=1.19.3">
 <script>
 /* Quem chega sem sessão vê a página de venda (site/). O Entrar do site volta
    com ?entrar; quem já está logado (sessão do Firebase no localStorage) segue
@@ -29,7 +29,7 @@
 <main id="app"></main>
 <footer class="rodape">© 2026 <a href="https://d2loop.com.br" target="_blank" rel="noopener">D2 Loop</a> · Todos os direitos reservados · <a href="https://d2loop.com.br" target="_blank" rel="noopener">d2loop.com.br</a> · <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a>
   <!-- Atualizar a versão e a data a cada publicação. -->
-  <span class="versao">Versão 1.19.2 · Última atualização: 12/12/2026</span></footer>
+  <span class="versao">Versão 1.19.3 · Última atualização: 14/12/2026</span></footer>
 
 <div class="foco" id="focoPill" data-sem-print hidden></div>
 <section class="ouvir" id="ouvirBarra" data-sem-print aria-label="Leitura em voz alta" hidden></section>
@@ -73,23 +73,23 @@
 
 <noscript><p style="padding:24px">O SIPC precisa de JavaScript ligado.</p></noscript>
 <!-- app.js desenha as telas; main.js (módulo) liga o Firebase e chama aoMudarLogin. -->
-<script src="js/app.js?v=1.19.2"></script>
-<script src="js/foco.js?v=1.19.2"></script>
-<script src="js/audio.js?v=1.19.2"></script>
-<script src="js/concurso.js?v=1.19.2"></script>
-<script src="js/troca.js?v=1.19.2"></script>
-<script src="js/apoio.js?v=1.19.2"></script>
-<script src="js/datas.js?v=1.19.2"></script>
-<script src="js/desenho.js?v=1.19.2"></script>
-<script src="js/discursiva.js?v=1.19.2"></script>
-<script src="js/ajuda.js?v=1.19.2"></script>
-<script src="js/tour.js?v=1.19.2"></script>
-<script src="js/atividade.js?v=1.19.2"></script>
-<script src="js/simulado.js?v=1.19.2"></script>
-<script src="js/admin.js?v=1.19.2"></script>
-<script src="js/alerta.js?v=1.19.2"></script>
-<script src="js/demo.js?v=1.19.2"></script>
-<script type="module" src="js/main.js?v=1.19.2"></script>
+<script src="js/app.js?v=1.19.3"></script>
+<script src="js/foco.js?v=1.19.3"></script>
+<script src="js/audio.js?v=1.19.3"></script>
+<script src="js/concurso.js?v=1.19.3"></script>
+<script src="js/troca.js?v=1.19.3"></script>
+<script src="js/apoio.js?v=1.19.3"></script>
+<script src="js/datas.js?v=1.19.3"></script>
+<script src="js/desenho.js?v=1.19.3"></script>
+<script src="js/discursiva.js?v=1.19.3"></script>
+<script src="js/ajuda.js?v=1.19.3"></script>
+<script src="js/tour.js?v=1.19.3"></script>
+<script src="js/atividade.js?v=1.19.3"></script>
+<script src="js/simulado.js?v=1.19.3"></script>
+<script src="js/admin.js?v=1.19.3"></script>
+<script src="js/alerta.js?v=1.19.3"></script>
+<script src="js/demo.js?v=1.19.3"></script>
+<script type="module" src="js/main.js?v=1.19.3"></script>
 <script>
   // Se o Firebase não carregar (sem internet, bloqueador), avisa em vez de ficar em "Carregando…".
   setTimeout(function(){ if(!window.SIPC){ S.erroGeral = "Não consegui carregar os serviços do SIPC. Confira a internet ou desative bloqueadores para este site."; S.tela = "erro"; render(); } }, 20000);
