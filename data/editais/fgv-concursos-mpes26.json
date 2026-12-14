@@ -1,0 +1,499 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpes-edital-atualizado-26.05.2026.pdf",
+ "hash": "38198abe0a3070e26e180d4b6d97e0fb030afa85ff1d3b8c5beab29fa5c8cad2",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Agente de Apoio - Administrativa",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio",
+   "salario": 5073,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Médio\nAgente de\nApoio\nAdministrativa",
+    "salario": "Nível Médio Agente de Apoio Administrativa 5.073,26"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Administrador",
+   "escolaridade": "superior",
+   "requisito": "Superior em Administração",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Antropólogo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Antropologia",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Arquiteto",
+   "escolaridade": "superior",
+   "requisito": "Superior em Arquitetura",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "Superior em Serviço Social",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Atuarial",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Atuariais",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Biólogo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Biologia",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Contador",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Contábeis",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Desenvolvedor",
+   "escolaridade": "superior",
+   "requisito": "Superior na área de TI",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - DevOps",
+   "escolaridade": "superior",
+   "requisito": "Superior na área de TI",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Economista",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Econômicas",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Enfermeiro",
+   "escolaridade": "superior",
+   "requisito": "Superior em Enfermagem",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Engenheiro Agrônomo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Agronomia",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Engenheiro Ambiental",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Ambiental",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Engenheiro Civil",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Civil",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Engenheiro de Produção",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia de Produção",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Engenheiro de Segurança do Trabalho",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia com especialização em Segurança do Trabalho",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Engenheiro Mecânico",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Mecânica",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Estatístico",
+   "escolaridade": "superior",
+   "requisito": "Superior em Estatística",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Fisioterapeuta",
+   "escolaridade": "superior",
+   "requisito": "Superior em Fisioterapia",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Governança em TI",
+   "escolaridade": "superior",
+   "requisito": "Superior na área de TI",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Historiador",
+   "escolaridade": "superior",
+   "requisito": "Superior em História",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Inovação",
+   "escolaridade": "superior",
+   "requisito": "Superior exigido",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Médico-Veterinário",
+   "escolaridade": "superior",
+   "requisito": "Superior em Medicina Veterinária",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Nutricionista",
+   "escolaridade": "superior",
+   "requisito": "Superior em Nutrição",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Operador de Infraestrutura",
+   "escolaridade": "superior",
+   "requisito": "Superior na área",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Operador de Redes e Telecomunicações",
+   "escolaridade": "superior",
+   "requisito": "Superior na área",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Pedagogo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Pedagogia",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Psicologia",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Qualidade e Testes de Software",
+   "escolaridade": "superior",
+   "requisito": "Superior na área",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Técnico - Suporte ao Usuário",
+   "escolaridade": "superior",
+   "requisito": "Superior na área",
+   "salario": 7312,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Nível Superior\nAgente Técnico Todas 7.312,44"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Analista de Experiência do Usuário - UX",
+   "escolaridade": "superior",
+   "requisito": "Superior exigido",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Analista de Infraestrutura",
+   "escolaridade": "superior",
+   "requisito": "Superior exigido",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Analista de Segurança da Informação",
+   "escolaridade": "superior",
+   "requisito": "Superior exigido",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Analista de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Superior exigido",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Cientista de Dados e Inteligência de Negócios",
+   "escolaridade": "superior",
+   "requisito": "Superior exigido",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Engenheiro de Dados",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia ou área afim",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Médico",
+   "escolaridade": "superior",
+   "requisito": "Superior em Medicina",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Médico do Trabalho",
+   "escolaridade": "superior",
+   "requisito": "Superior em Medicina com especialização em Medicina do Trabalho",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  },
+  {
+   "nome": "Agente Especializado - Médico Psiquiatra",
+   "escolaridade": "superior",
+   "requisito": "Superior em Medicina com especialização em Psiquiatria",
+   "salario": 10454,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível\nSuperior\nAgente\nTécnico\nAdministrador",
+    "salario": "Agente Especializado Todas 10.453,81"
+   }
+  }
+ ],
+ "descartes": [
+  "Agente de Apoio - Administrativa: vagas 20 sem trecho que as mostre",
+  "Agente Técnico - Administrador: vagas 2 sem trecho que as mostre",
+  "Agente Técnico - Antropólogo: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Arquiteto: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Assistente Social: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Atuarial: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Biólogo: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Contador: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Desenvolvedor: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - DevOps: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Economista: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Enfermeiro: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Engenheiro Agrônomo: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Engenheiro Ambiental: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Engenheiro Civil: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Engenheiro de Produção: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Engenheiro de Segurança do Trabalho: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Engenheiro Mecânico: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Estatístico: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Fisioterapeuta: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Governança em TI: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Historiador: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Inovação: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Médico-Veterinário: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Nutricionista: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Operador de Infraestrutura: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Operador de Redes e Telecomunicações: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Pedagogo: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Psicólogo: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Qualidade e Testes de Software: vagas 1 sem trecho que as mostre",
+  "Agente Técnico - Suporte ao Usuário: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Analista de Experiência do Usuário - UX: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Analista de Infraestrutura: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Analista de Segurança da Informação: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Analista de Sistemas: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Cientista de Dados e Inteligência de Negócios: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Engenheiro de Dados: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Médico: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Médico do Trabalho: vagas 1 sem trecho que as mostre",
+  "Agente Especializado - Médico Psiquiatra: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 5073,
+  "salarioMax": 10454
+ }
+}

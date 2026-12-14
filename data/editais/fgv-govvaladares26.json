@@ -1,0 +1,114 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-2026-abertura-do-concurso-publico-para-a-camara-municipal-de-governador-valadares_retificado_31_08_2026.pdf",
+ "hash": "7db2b299c25f8f9bd2613aa871347411a2fb5ba4a945fc9540476ecf6ad115f9",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Administrador",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Comunicador Social - Jornalista",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Consultor Legislativo",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Contador",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Técnico Superior em Informática",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Pedagogo",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Designer Gráfico",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "5.135,87"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 4109,
+   "vagas": null,
+   "provas": {
+    "salario": "4.108,68"
+   }
+  }
+ ],
+ "descartes": [
+  "Administrador: vagas 1 sem trecho que as mostre",
+  "Comunicador Social - Jornalista: vagas 1 sem trecho que as mostre",
+  "Consultor Legislativo: vagas 2 sem trecho que as mostre",
+  "Contador: vagas 1 sem trecho que as mostre",
+  "Técnico Superior em Informática: vagas 1 sem trecho que as mostre",
+  "Pedagogo: vagas 1 sem trecho que as mostre",
+  "Designer Gráfico: vagas 1 sem trecho que as mostre",
+  "Assistente Legislativo: escolaridade sem trecho no texto",
+  "Assistente Legislativo: vagas 2 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 4109,
+  "salarioMax": 5136
+ }
+}

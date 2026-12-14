@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/sei_1438979_edital_154_retificado.pdf",
+ "hash": "e6c210d1d01270b785fbc54250ab05d8774e8ccb84e3fcb60dd78d537010f768",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Federal Substituto da 2ª Região",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito com 3 anos de atividade jurídica",
+   "salario": 37757,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 37.756,55 (trinta e sete mil, setecentos e cinquenta e seis reais e cinquenta e cinco centavos)."
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Federal Substituto da 2ª Região: vagas 27 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37757,
+  "salarioMax": 37757
+ }
+}

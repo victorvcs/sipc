@@ -1,0 +1,66 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-concurso-seplag-09.09.2026.pdf",
+ "hash": "801c8ed2ff036b75763117778ff47b2954798bf18d9c336d060091d48967d871",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Especialista em Políticas Públicas e Gestão Governamental (EPPGG) - Gestão e Governança Pública",
+   "escolaridade": "superior",
+   "requisito": "Graduação de nível superior em qualquer área",
+   "salario": 7573,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma devidamente registrado de conclusão de curso de graduação de nível superior em qualquer área",
+    "salario": "1) Vencimento-Base (VB): R$ 7.572,50"
+   }
+  },
+  {
+   "nome": "Especialista em Políticas Públicas e Gestão Governamental (EPPGG) - Políticas Públicas",
+   "escolaridade": "superior",
+   "requisito": "Graduação de nível superior em qualquer área",
+   "salario": 7573,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma devidamente registrado de conclusão de curso de graduação de nível superior em qualquer área",
+    "salario": "1) Vencimento-Base (VB): R$ 7.572,50"
+   }
+  },
+  {
+   "nome": "Analista de Planejamento e Orçamento (APO) - Planejamento e Orçamento",
+   "escolaridade": "superior",
+   "requisito": "Graduação de nível superior em qualquer área",
+   "salario": 7573,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma devidamente registrado de conclusão de curso de graduação de nível superior em qualquer área",
+    "salario": "1) Vencimento-Base (VB): R$ 7.572,50"
+   }
+  },
+  {
+   "nome": "Analista de Planejamento e Orçamento (APO) - Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "Graduação de nível superior em qualquer área",
+   "salario": 7573,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma devidamente registrado de conclusão de curso de graduação de nível superior em qualquer área",
+    "salario": "1) Vencimento-Base (VB): R$ 7.572,50"
+   }
+  }
+ ],
+ "descartes": [
+  "Especialista em Políticas Públicas e Gestão Governamental (EPPGG) - Gestão e Governança Pública: vagas 15 sem trecho que as mostre",
+  "Especialista em Políticas Públicas e Gestão Governamental (EPPGG) - Políticas Públicas: vagas 15 sem trecho que as mostre",
+  "Analista de Planejamento e Orçamento (APO) - Planejamento e Orçamento: vagas 25 sem trecho que as mostre",
+  "Analista de Planejamento e Orçamento (APO) - Tecnologia da Informação: vagas 5 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 7573,
+  "salarioMax": 7573
+ }
+}

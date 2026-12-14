@@ -1,0 +1,842 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-no-02-area-medica-edital-retificado-2-24.02.2026.pdf",
+ "hash": "1153383eae01598147d0093a49541a6ba4dc149045fefa06e7767383ec3c8a86",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Médico - 40 horas",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título de Especialista e CRM",
+   "salario": 19107,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 19.107,31"
+   }
+  },
+  {
+   "nome": "Médico - Acupuntura",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Acupuntura e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Alergia e Imunologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Alergia e Imunologia e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Alergia e Imunologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Alergia e Imunologia ou Pediatria com área de atuação e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Anestesiologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Anestesiologia e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Angiologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Angiologia e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Angiorradiologia e Cirurgia Endovascular",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título na área e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cardiologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cardiologia e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cardiologia - Eletrofisiologia Clínica Invasiva",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cardiologia com área de atuação e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cardiologia - Ergometria",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cardiologia com área de atuação em Ergometria e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cardiologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cardiologia ou Pediatria com área de atuação e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Cardiovascular",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia Cardiovascular e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Crânio - Maxilo - Facial",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título com área de atuação em Cirurgia Crânio-Maxilo-Facial e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia da Mão",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia da Mão e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia de Cabeça e Pescoço",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia de Cabeça e Pescoço e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia do Aparelho Digestivo -Cirurgia Videolaparoscópica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título na área e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia do Aparelho Digestivo",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia do Aparelho Digestivo e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Geral",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia Geral e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Oncológica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cancerologia Cirúrgica e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia Pediátrica e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Plástica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia Plástica e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Torácica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia Torácica e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Cirurgia Vascular",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Cirurgia Vascular e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Clínica Médica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Clínica Médica e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Coloproctologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, Residência ou Título em Coloproctologia e CRM",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Densitometria Óssea",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em área de atuação ou especialidade pertinente",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior\nreconhecida pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Dermatologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Dermatologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Diagnóstico por Imagem - Ultrassonografia Geral",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Radiologia e Diagnóstico por Imagem ou Ultrassonografia Geral",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Dor",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Dor",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Ecocardiografia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Ecocardiografia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Ecografia Vascular com Doppler",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Ecografia Vascular com Doppler",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior\nreconhecida pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Endocrinologia e Metabologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Endocrinologia e Metabologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Endocrinologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Endocrinologia Pediátrica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Endoscopia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Endoscopia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Endoscopia Digestiva",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Endoscopia Digestiva",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Endoscopia Ginecológica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Endoscopia Ginecológica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Endoscopia Respiratória",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Endoscopia Respiratória",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Gastroenterologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Gastroenterologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Gastroenterologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Gastroenterologia Pediátrica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Genética Médica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Genética Médica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Geriatria",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Geriatria",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Ginecologia e Obstetrícia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Ginecologia e Obstetrícia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Hematologia e Hemoterapia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Hematologia e Hemoterapia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Hematologia e Hemoterapia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Hematologia e Hemoterapia Pediátrica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Hemodinâmica e Cardiologia Intervencionista",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Hemodinâmica e Cardiologia Intervencionista",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Hepatologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Hepatologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Infectologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título em Infectologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Infectologia Hospitalar",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e residência ou título com área de atuação em Infectologia Hospitalar",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Mamografia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Ginecologia e Obstetrícia, Mastologia ou Radiologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Mastologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Mastologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Medicina de Emergência",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Medicina Fetal",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Ginecologia e Obstetrícia com área em Medicina Fetal",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Medicina Física e Reabilitação",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Medicina Física e Reabilitação",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Medicina Intensiva",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Medicina Intensiva",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Medicina Intensiva Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Medicina Intensiva ou Pediatria com área em Medicina Intensiva Pediátric",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Medicina Nuclear",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Medicina Nuclear",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Nefrologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Nefrologia ou Pediatria com área em Nefrologia Pediátrica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Neonatologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Pediatria com área em Neonatologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Neurocirurgia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Neurocirurgia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Neurofisiologia Clínica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em especialidades compatíveis com Neurofisiologia Clínica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Neurologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Neurologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Neurologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Neurologia ou Pediatria com área em Neurologia Pediátrica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Neurorradiologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Radiologia, Neurologia ou Neurocirurgia com área em Neurorradiologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Nutrologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Nutrologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico – Nutrição Parenteral e Enteral",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em área compatível com Nutrição Parenteral e Enteral",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Nutrologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Nutrologia ou Pediatria com área em Nutrição Parenteral e Enteral Pediát",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Oftalmologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Oftalmologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Oncologia Clínica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência em Oncologia Clínica",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição\nde ensino superior, reconhecido pelo Ministério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Oncologia Pediátrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Hematologia, Oncologia Clínica ou Pediatria",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Ortopedia e Traumatologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Ortopedia e Traumatologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Otorrinolaringologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Otorrinolaringologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Patologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Patologia com área em Citopatologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior\nreconhecida pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Patologia Clínica/Medicina Laboratorial",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Patologia Clínica/Medicina Laboratorial",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Pediatria",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Pediatria",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  },
+  {
+   "nome": "Médico - Pneumologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e Residência ou Título em Pneumologia",
+   "salario": 11464,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "- Diploma, devidamente registrado, de curso de graduação em Medicina, fornecido por instituição de ensino superior,\nreconhecido pelo\nMinistério da Educação;",
+    "salario": "Remuneração: R$ 11.464,35"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 11464,
+  "salarioMax": 19107
+ }
+}

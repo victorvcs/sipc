@@ -1,0 +1,57 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-40-2025-abertura-do-processo-seletivo-juiz-leigo-e-conciliador-tjrs-retificado-21_01_0.pdf",
+ "hash": "13fe97beac087b47c499fc8c18bcfb9fa1879892204adc081b92a7bdad34d7bc",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Leigo",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior em Direito",
+   "salario": 9226,
+   "vagas": 488,
+   "provas": {
+    "escolaridade": "Nível Superior – Direito",
+    "vagas": "Juiz Leigo 292 49 122 15 10 488",
+    "salario": "Remuneração: 4 URCs por parecer de mérito homologado e 2 URCs por acordo realizado, até o valor máximo de R$ 9.226,01 por mês."
+   }
+  },
+  {
+   "nome": "Conciliador Cível",
+   "escolaridade": "medio",
+   "requisito": "",
+   "salario": 4844,
+   "vagas": 342,
+   "provas": {
+    "vagas": "Conciliador\nCível\n205 34 86 10 7 342",
+    "escolaridade": "Conciliador Cível (Nível Médio)",
+    "salario": "Remuneração do encargo: 2 URCs por acordo realizado, até o valor máximo de R$ 4.843,63 por mês."
+   }
+  },
+  {
+   "nome": "Conciliador Criminal",
+   "escolaridade": "medio",
+   "requisito": "",
+   "salario": 4844,
+   "vagas": 212,
+   "provas": {
+    "vagas": "Conciliador\nCriminal\n128 21 53 6 4 212",
+    "escolaridade": "Conciliador Criminal (Nível Médio)",
+    "salario": "Remuneração do encargo: 0,45 URC por audiência realizada, até o valor máximo de R$ 4.843,63 por mês."
+   }
+  }
+ ],
+ "descartes": [
+  "Conciliador Cível: escolaridade sem trecho no texto",
+  "Conciliador Criminal: escolaridade sem trecho no texto"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 4844,
+  "salarioMax": 9226
+ }
+}

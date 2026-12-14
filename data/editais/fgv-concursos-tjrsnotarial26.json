@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-001-2026-tjrs-notarial-e-registral-retificado-03_12.pdf",
+ "hash": "e8b41fb66ad9bc5134c61d9b9bc88968d6b87346b4e1c9c1f093443c997f6958",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Serventias Notariais e de Registro (Provimento e Remoção)",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito ou 10 anos de função em serviço notarial/registro (provimento); titularidade no RS por mais de 2 ano",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ter concluído o curso superior de graduação em Direito, em instituição de ensino devidamente reconhecida pelo MEC"
+   }
+  }
+ ],
+ "descartes": [
+  "Serventias Notariais e de Registro (Provimento e Remoção): vagas 246 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

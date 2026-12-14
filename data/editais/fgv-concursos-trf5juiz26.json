@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-de-2026-xvi-concurso-juiz-federal-retificado.pdf",
+ "hash": "83c108c35f3299bd36038b6460d8a048b796c130685a52306d318d347aebf225",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Federal Substituto da 5ª Região",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e exercício de atividade jurídica por 3 anos",
+   "salario": 37766,
+   "vagas": 11,
+   "provas": {
+    "escolaridade": "ter concluído o curso de bacharelado em Direito, em instituição pública ou particular reconhecida pelo MEC;",
+    "salario": "O valor do subsídio do cargo de Juiz Federal Substituto da 5ª Região é de R$ 37.765,55 (trinta",
+    "vagas": "11 (onze) vagas para o cargo de Juiz Federal Substituto da 5ª Região"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37766,
+  "salarioMax": 37766
+ }
+}

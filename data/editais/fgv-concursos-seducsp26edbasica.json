@@ -1,0 +1,50 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-abertura-pss-seduc-sp-ed-basica-retificado-03.pdf",
+ "hash": "eaab70fd6f080b2e24c1dfa4e0a83cee1b5fbb8003e066510b8a698f56b04fcb",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Professor de Ensino Fundamental e Médio",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5565,
+   "vagas": 0,
+   "provas": {
+    "salario": "O valor do subsídio correspondente à Jornada Ampliada de Trabalho Docente,\nde 40 (quarenta) horas semanais, é de R$ 5.565,00",
+    "vagas": "O presente Processo Seletivo Simplificado destina-se à formação de cadastro reserva de docentes"
+   }
+  },
+  {
+   "nome": "Professor de Ensino Fundamental e Ensino Médio – Filosofia",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Professor de Ensino Fundamental e Ensino Médio - Anos Iniciais",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Professor de Ensino Fundamental e Ensino Médio – Educação Especial",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [],
+  "salarioMin": 5565,
+  "salarioMax": 5565
+ }
+}

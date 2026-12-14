@@ -1,0 +1,45 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/2a-retificacao-completa-09.05.2025.pdf",
+ "hash": "c4394f2ae6630480f0c41d00c5f3f3b65015a6fa37ec604a48f2f73b80585553",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Professor da Educação Básica",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de curso de Nível Superior",
+   "salario": 3672,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "apresentar diploma, devidamente registrado, de conclusão de curso de Nível Superior, conforme subitem 3.4, fornecido por instituição de ensino, reconhecido pelo Ministério de Educação",
+    "salario": "R$ 3.671,84"
+   }
+  }
+ ],
+ "descartes": [
+  "Professor da Educação Básica: vagas 1500 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 6 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 9 sem trecho que as mostre",
+  "Professor da Educação Básica: escolaridade sem trecho no texto",
+  "Professor da Educação Básica: vagas 8 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 31 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 4 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 11 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 23 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 24 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 41 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 51 sem trecho que as mostre",
+  "Professor da Educação Básica: escolaridade sem trecho no texto",
+  "Professor da Educação Básica: vagas 67 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 6 sem trecho que as mostre",
+  "Professor da Educação Básica: vagas 6 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 3672,
+  "salarioMax": 3672
+ }
+}

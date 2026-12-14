@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital.10.4.pdf",
+ "hash": "b8468537ba49b9e07558790ca7a64d73b0d458d72b4fb08fd6a980e1e8edab10",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Especialista em Políticas Públicas e Gestão Governamental – EPPGG",
+   "escolaridade": "superior",
+   "requisito": "Superior em qualquer área",
+   "salario": 12431,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior em qualquer área, expedido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC).",
+    "salario": "R$ 12.430,69"
+   }
+  }
+ ],
+ "descartes": [
+  "Especialista em Políticas Públicas e Gestão Governamental – EPPGG: vagas 7 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 12431,
+  "salarioMax": 12431
+ }
+}

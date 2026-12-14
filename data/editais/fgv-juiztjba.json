@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-concurso-juiz-substituto-tjba-retificado-2.pdf",
+ "hash": "22fba92863b240de5fc1fc3dc534e4395213f9acd50acf9c334f05bdb408d97d",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e atividade jurídica de 3 anos",
+   "salario": 31976,
+   "vagas": 100,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "O valor do subsídio do cargo de Juiz Substituto do Estado da Bahia é de R$ 31.975,77",
+    "vagas": "provimento de 100 (cem) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 31976,
+  "salarioMax": 31976
+ }
+}

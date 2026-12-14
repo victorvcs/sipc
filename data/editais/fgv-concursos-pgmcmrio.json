@@ -1,0 +1,96 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-pgm-cm-v.27.08.25-apos-retificacao-no-2.pdf",
+ "hash": "5717411f0ae40edc1e564c05aab044532989927fd7d5e816fc21f7b06cb5a8c6",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista de Procuradoria - Especialidade Direito",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito",
+   "salario": 7406,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 7.405,92",
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior em Direito, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)."
+   }
+  },
+  {
+   "nome": "Analista de Procuradoria - Especialidade Gestão",
+   "escolaridade": "superior",
+   "requisito": "Superior em Administração ou Economia",
+   "salario": 7406,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 7.405,92",
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC) nas áreas de Administração ou Economia."
+   }
+  },
+  {
+   "nome": "Analista de Procuradoria - Especialidade Comunicação",
+   "escolaridade": "superior",
+   "requisito": "Superior em Jornalismo, Comunicação, Publicidade e Propaganda, Relações Públicas ou Marketing",
+   "salario": 7406,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 7.405,92",
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC) nas áreas de Jornalismo, Comunicação, Publicidade e Propaganda, Relações Públicas ou Marketing."
+   }
+  },
+  {
+   "nome": "Analista de Procuradoria - Especialidade Administrativa",
+   "escolaridade": "superior",
+   "requisito": "Superior em nível superior",
+   "salario": 7406,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 7.405,92",
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)."
+   }
+  },
+  {
+   "nome": "Analista de Procuradoria",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito",
+   "salario": 10206,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 10.206,07",
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Direito, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)."
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade Direito",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito",
+   "salario": 10206,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 10.206,07",
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior em Direito, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação."
+   }
+  }
+ ],
+ "descartes": [
+  "Analista de Procuradoria - Especialidade Direito: escolaridade sem trecho no texto",
+  "Analista de Procuradoria - Especialidade Direito: vagas 24 sem trecho que as mostre",
+  "Analista de Procuradoria - Especialidade Gestão: escolaridade sem trecho no texto",
+  "Analista de Procuradoria - Especialidade Gestão: vagas 14 sem trecho que as mostre",
+  "Analista de Procuradoria - Especialidade Comunicação: escolaridade sem trecho no texto",
+  "Analista de Procuradoria - Especialidade Comunicação: vagas 1 sem trecho que as mostre",
+  "Analista de Procuradoria - Especialidade Administrativa: escolaridade sem trecho no texto",
+  "Analista de Procuradoria - Especialidade Administrativa: vagas 2 sem trecho que as mostre",
+  "Analista de Procuradoria: escolaridade sem trecho no texto",
+  "Analista de Procuradoria: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade Direito: escolaridade sem trecho no texto",
+  "Analista Legislativo - Especialidade Direito: vagas 2 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 7406,
+  "salarioMax": 10206
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-macae-saude-publicacao_0.pdf",
+ "hash": "6086daa5015ef0052e2cc3b35b81e5de7344d19312726f9594c9e44e4e98681a",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Técnico em Saúde Bucal",
+   "escolaridade": "tecnico",
+   "requisito": "Curso de Técnico em Higiene Bucal e registro no CRO",
+   "salario": 2497,
+   "vagas": null,
+   "provas": {
+    "salario": "R$2.497,34",
+    "escolaridade": "Pré-requisitos: Curso de Técnico em Higiene Bucal e registro no CRO."
+   }
+  },
+  {
+   "nome": "Cirurgião-Dentista Estomatologista",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Odontologia, registro no CRO e especialização em estomatologia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Pré-requisitos: curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em estomatologia."
+   }
+  },
+  {
+   "nome": "Cirurgião-Dentista Protesista",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Odontologia, registro no CRO e especialização em prótese dentária",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Pré-requisitos: Curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em prótese dentária"
+   }
+  },
+  {
+   "nome": "Cirurgião-Dentista – Pacientes com Necessidades Especiais",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Odontologia, registro no CRO e especialização em odonto para pacientes com necessidades especiais",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Pré-requisitos: Curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em odontologia para pacientes com necessidades especiais."
+   }
+  },
+  {
+   "nome": "Cirurgião-Dentista Bucomaxilofacial Diarista",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Odontologia, registro no CRO e especialização em cirurgia e traumatologia bucomaxilofacial",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Pré-requisitos: Curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em cirurgia e traumatologia bucomaxilofacial."
+   }
+  },
+  {
+   "nome": "Cirurgião-Dentista Endodontista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em endodontia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em endodontia."
+   }
+  },
+  {
+   "nome": "Cirurgião-Dentista Odontopediatra",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em odontopediatri",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Instrução - curso de nível superior em Odontologia e registro no respectivo conselho de classe, com especialização em odontopediatria."
+   }
+  },
+  {
+   "nome": "Médico Cirurgião Pediátrico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Medicina, com Formação Específica e Registro Profissional",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Instrução - Ensino Superior Completo em Medicina, acrescido de Formação Específica e Registro Profissional no Órgão de Classe Competente"
+   }
+  },
+  {
+   "nome": "Médico da Estratégia Saúde da Família (ESF)",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe",
+   "salario": 11115,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 11.114,50",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe."
+   }
+  },
+  {
+   "nome": "Médico Diarista Infectologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89"
+   }
+  },
+  {
+   "nome": "Médico I - Diarista Endocrinologista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em endocrinologia e ",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em endocrinologia e metabologia."
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Cardiologista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em cardiologia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em cardiologia."
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Geriátrico",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em geriatria",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em geriatria."
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Mastologista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em mastologia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em mastologia."
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Neurologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89"
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Pneumologista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em pneumologia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em pneumologia."
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Proctologista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em Proctologia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em Proctologia."
+   }
+  },
+  {
+   "nome": "Médico I – Diarista Psiquiatra",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em psiquiatria",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em psiquiatria."
+   }
+  },
+  {
+   "nome": "Médico I – Patologista",
+   "escolaridade": "superior",
+   "requisito": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em patologia",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89",
+    "escolaridade": "Curso de nível superior em Medicina, com registro no respectivo conselho de classe e especialização em patologia."
+   }
+  },
+  {
+   "nome": "Médico I – Reumatologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89"
+   }
+  },
+  {
+   "nome": "Médico Plantonista Endoscopista Digestivo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89"
+   }
+  },
+  {
+   "nome": "Enfermeiro do Trabalho",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89"
+   }
+  },
+  {
+   "nome": "Médico Diarista Pediatra",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3888,
+   "vagas": null,
+   "provas": {
+    "salario": "R$3.887,89"
+   }
+  }
+ ],
+ "descartes": [
+  "Técnico em Saúde Bucal: escolaridade sem trecho no texto",
+  "Técnico em Saúde Bucal: vagas 10 sem trecho que as mostre",
+  "Cirurgião-Dentista Estomatologista: escolaridade sem trecho no texto",
+  "Cirurgião-Dentista Estomatologista: vagas 1 sem trecho que as mostre",
+  "Cirurgião-Dentista Protesista: escolaridade sem trecho no texto",
+  "Cirurgião-Dentista Protesista: vagas 5 sem trecho que as mostre",
+  "Cirurgião-Dentista – Pacientes com Necessidades Especiais: escolaridade sem trecho no texto",
+  "Cirurgião-Dentista – Pacientes com Necessidades Especiais: vagas 5 sem trecho que as mostre",
+  "Cirurgião-Dentista Bucomaxilofacial Diarista: escolaridade sem trecho no texto",
+  "Cirurgião-Dentista Bucomaxilofacial Diarista: vagas 6 sem trecho que as mostre",
+  "Cirurgião-Dentista Endodontista: escolaridade sem trecho no texto",
+  "Cirurgião-Dentista Endodontista: vagas 5 sem trecho que as mostre",
+  "Cirurgião-Dentista Odontopediatra: escolaridade sem trecho no texto",
+  "Cirurgião-Dentista Odontopediatra: vagas 3 sem trecho que as mostre",
+  "Médico Cirurgião Pediátrico: escolaridade sem trecho no texto",
+  "Médico Cirurgião Pediátrico: vagas 18 sem trecho que as mostre",
+  "Médico da Estratégia Saúde da Família (ESF): escolaridade sem trecho no texto",
+  "Médico da Estratégia Saúde da Família (ESF): vagas 29 sem trecho que as mostre",
+  "Médico Diarista Infectologista: escolaridade sem trecho no texto",
+  "Médico Diarista Infectologista: vagas 4 sem trecho que as mostre",
+  "Médico I - Diarista Endocrinologista: escolaridade sem trecho no texto",
+  "Médico I - Diarista Endocrinologista: vagas 6 sem trecho que as mostre",
+  "Médico I – Diarista Cardiologista: escolaridade sem trecho no texto",
+  "Médico I – Diarista Cardiologista: vagas 5 sem trecho que as mostre",
+  "Médico I – Diarista Geriátrico: escolaridade sem trecho no texto",
+  "Médico I – Diarista Geriátrico: vagas 3 sem trecho que as mostre",
+  "Médico I – Diarista Mastologista: escolaridade sem trecho no texto",
+  "Médico I – Diarista Mastologista: vagas 6 sem trecho que as mostre",
+  "Médico I – Diarista Neurologista: escolaridade sem trecho no texto",
+  "Médico I – Diarista Neurologista: vagas 9 sem trecho que as mostre",
+  "Médico I – Diarista Pneumologista: escolaridade sem trecho no texto",
+  "Médico I – Diarista Pneumologista: vagas 6 sem trecho que as mostre",
+  "Médico I – Diarista Proctologista: escolaridade sem trecho no texto",
+  "Médico I – Diarista Proctologista: vagas 3 sem trecho que as mostre",
+  "Médico I – Diarista Psiquiatra: escolaridade sem trecho no texto",
+  "Médico I – Diarista Psiquiatra: vagas 9 sem trecho que as mostre",
+  "Médico I – Patologista: escolaridade sem trecho no texto",
+  "Médico I – Patologista: vagas 6 sem trecho que as mostre",
+  "Médico I – Reumatologista: escolaridade sem trecho no texto",
+  "Médico I – Reumatologista: vagas 6 sem trecho que as mostre",
+  "Médico Plantonista Endoscopista Digestivo: escolaridade sem trecho no texto",
+  "Médico Plantonista Endoscopista Digestivo: vagas 1 sem trecho que as mostre",
+  "Enfermeiro do Trabalho: escolaridade sem trecho no texto",
+  "Enfermeiro do Trabalho: vagas 2 sem trecho que as mostre",
+  "Médico Diarista Pediatra: escolaridade sem trecho no texto",
+  "Médico Diarista Pediatra: vagas 43 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 2497,
+  "salarioMax": 11115
+ }
+}

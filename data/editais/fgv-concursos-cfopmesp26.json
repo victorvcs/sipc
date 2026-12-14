@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/10.-minuta-do-edital-1.321.25-v_final-site-pmesp-e-fgv.pdf",
+ "hash": "0616aab35bc8671fe403223788b21d087c0426bb1bef56b95b42c85e2050bd02",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Aluno-Oficial PM",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo ou equivalente",
+   "salario": 4833,
+   "vagas": 165,
+   "provas": {
+    "escolaridade": "ter concluído o ensino médio ou equivalente;",
+    "salario": "a remuneração básica inicial para o cargo de Aluno-Oficial PM é de R$ 4.833,27",
+    "vagas": "visando ao provimento de 165 (cento e sessenta e cinco) cargos de Aluno-Oficial PM."
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "medio"
+  ],
+  "salarioMin": 4833,
+  "salarioMax": 4833
+ }
+}

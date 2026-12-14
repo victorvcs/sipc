@@ -1,0 +1,157 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/29.10-edital-2-retificacao-dataprev.pdf",
+ "hash": "41b5eeebb73f1251b2c2df55cd18233be8adf6769862d4a49aad34995c15d880",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "ANÁLISE DE NEGÓCIO DE TI",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR"
+   }
+  },
+  {
+   "nome": "ARQUITETURA, ENGENHARIA E SUSTENTAÇÃO TECNOLÓGICA",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR"
+   }
+  },
+  {
+   "nome": "DESENVOLVIMENTO DE SOFTWARE",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR"
+   }
+  },
+  {
+   "nome": "INTELIGÊNCIA DA INFORMAÇÃO",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "SEGURANÇA CIBERNÉTICA E PROTEÇÃO DE DADOS",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "GESTÃO DE SERVIÇOS DE TIC",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "ADVOCACIA",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "CONTABILIDADE",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "COMUNICAÇÃO SOCIAL",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "GESTÃO ECONÔMICO-FINANCEIRA",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "ADMINISTRAÇÃO E GOVERNANÇA",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "ENGENHARIA",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10685,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGO DE NÍVEL SUPERIOR",
+    "salario": "R$ 9.423,30 R$ 1.262,14 R$ 10.685,44"
+   }
+  },
+  {
+   "nome": "ANALISTA DE PROCESSAMENTO",
+   "escolaridade": "superior",
+   "requisito": "Graduação em TI ou outra graduação acrescida de pós-graduação em TI",
+   "salario": 8274,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado ou diploma devidamente registrado de conclusão de curso de graduação de nível",
+    "salario": "R$ 7.011,80 R$ 1.262,14 R$ 8.273,94"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 8274,
+  "salarioMax": 10685
+ }
+}

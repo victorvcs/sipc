@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/mpes-edital_06.10.pdf",
+ "hash": "4ad5bef9829b9afe3909255d9a6c0aeba821ebbd8a6fc3d82d80435a02e682c0",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Promotor de Justiça Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Direito e 3 anos de atividade jurídica",
+   "salario": 37766,
+   "vagas": 5,
+   "provas": {
+    "escolaridade": "Bacharel em\nDireito",
+    "salario": "A remuneração inicial será de R$37.765,55",
+    "vagas": "5 vagas para o cargo de Promotor de Justiça Substituto"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37766,
+  "salarioMax": 37766
+ }
+}

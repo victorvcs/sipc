@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-abertura-dpe-pe-13.05.pdf",
+ "hash": "f3393429007fcc77ed7ea59bc51aacb08d2ed1f58503825fab3ccc903f6030cd",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Defensor Público do Estado de Pernambuco",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e três anos de atividade jurídica",
+   "salario": 25880,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "possuir diploma, devidamente registrado, de conclusão de curso de graduação de nível superior (bacharelado) em Direito, fornecido por instituição de ensino superior reconhecido pelo Ministério da Educação (MEC)",
+    "salario": "R$25.879,50 (vinte e cinco mil oitocentos e setenta e nove reais e cinquenta centavos)",
+    "vagas": "20 (vinte) vagas mais cadastro de reserva"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 25880,
+  "salarioMax": 25880
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-abertura-gestor-de-seguranca-01.04.26.pdf",
+ "hash": "9e81149591ddc7aa58a4a01fe64ef5a7488b50b9f8f3f87ee4a7e63a8407ccad",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Gestor de Segurança Municipal",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em qualquer área de formação",
+   "salario": 19435,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 19.435,08",
+    "escolaridade": "Escolaridade de Nível superior em qualquer área de formação."
+   }
+  }
+ ],
+ "descartes": [
+  "Gestor de Segurança Municipal: escolaridade sem trecho no texto",
+  "Gestor de Segurança Municipal: vagas 5 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 19435,
+  "salarioMax": 19435
+ }
+}

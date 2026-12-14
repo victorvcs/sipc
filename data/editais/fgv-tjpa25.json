@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjpa-juiz-edital-minuta-final-ret2faz_0.pdf",
+ "hash": "6af5a89e5e7a2a567b06c595b9043aae34c00d73f9caa71384e23232a4aee5db",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 35877,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 35.877,26 (trinta e cinco mil, oitocentos e setenta e sete reais e vinte e seis centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 30 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35877,
+  "salarioMax": 35877
+ }
+}

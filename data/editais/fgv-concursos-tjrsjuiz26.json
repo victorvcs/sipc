@@ -1,0 +1,28 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/sei_10421894_edital-2.pdf",
+ "hash": "921a82c5f8436ae62e96621cb1a9b85bd20f85f932f0ed1b35e8b2175c4fa8f1",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz de Direito Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e exercício de atividade jurídica por 3 anos",
+   "salario": 30505,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "c) ter concluído o curso de bacharelado em Direito, em instituição reconhecida pelo Ministério da\nEducação (MEC);",
+    "salario": "O valor do subsídio é de R$ 30.505,36 (trinta mil, quinhentos e cinco reais e trinta e seis centavos), na\ndata de publicação deste Edital."
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 30505,
+  "salarioMax": 30505
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/59_juiz_edital_abertura_consolidado_13-01-2026.pdf",
+ "hash": "fbac0aa877753cb1bd36d10dbb2ce2787d164f53b58015277211024dcceeddf4",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e exercício de atividade jurídica por 3 anos",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito R$ 340,00"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 51 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

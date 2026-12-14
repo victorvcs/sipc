@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-2026-abertura-do-processo-seletivo-juiz-leigo-tjba_retificado-em-26_10.pdf",
+ "hash": "cc068496b6301f4a76a5f8a02a582d5e7c723db23d1be41be530d5c86acbfcf9",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Leigo",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e registro na OAB",
+   "salario": 11136,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior – Direito",
+    "salario": "atualmente no valor de R$ 11.135,67 (onze mil, cento e trinta e cinco reais e sessenta e sete centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Leigo: vagas 831 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 11136,
+  "salarioMax": 11136
+ }
+}

@@ -1,0 +1,656 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-amazul_retificado-em-14.01.v2.pdf",
+ "hash": "ad9bd89cdaf0288da7cab8cd8ec79af75874b394494021bc7566043aa187c348",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "ASSISTENTE ADMINISTRATIVO",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio\ncompleto.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "OPERADOR DE CENTRAL TERMONUCLEAR",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Eletrônica, Eletromecânica, Eletrotécnica, Mecânica, Automação Industrial, Eletroeletrônica, Mec",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nEletrônica ou\nEletromecânica ou\nEletrotécnica ou\nMecânica ou\nAutomação Industrial\nou Eletroeletrônica ou\nMecatrônica ou\nQuímica, com registro\nno conselho\nprofissional\ncompetente (poderá\nocasionalmente atuar\nem turno de\nrevezamento, com\nsalário equivalente à\ncarga horária).",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "OPERADOR DE PROCESSOS",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em áreas correlatas",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nEletrônica ou\nEletromecânica ou\nEletrotécnica ou\nMecânica ou\nAutomação Industrial\nou Eletroeletrônica ou\nMecatrônica ou\nManutenção\nAutomotiva ou\nManutenção de\nMáquinas Industriais\nou Manutenção de\nMáquinas Navais ou\nManutenção de\nMáquinas Pesadas ou\nMecânica de Precisão\nou Refrigeração e\nClimatização (poderá\nocasionalmente atuar\nem turno de\nrevezamento, com\nsalário equivalente à\ncarga horária).",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "OPERADOR DE RAIO X",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Radiologia e registro no conselho",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nRadiologia e registro\nno conselho\nprofissional\ncompetente",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "PROJETISTA DE ELETRICIDADE",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Eletrotécnica e registro",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nEletrotécnica e\nregistro no conselho\nprofissional\ncompetente",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "PROJETISTA CIVIL",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Construção Civil ou Edificações",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nConstrução Civil ou\nEdificações e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "PROJETISTA DE INSTRUMENTAÇÃO E CONTROLE",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Automação Industrial, Mecatrônica, Eletroeletrônica, Eletrônica ou Instrumentação",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nAutomação Industrial\nou Mecatrônica ou\nEletroeletrônica ou\nEletrônica ou\nInstrumentação e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "PROJETISTA MECÂNICO/TUBULAÇÃO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Mecânica",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nMecânica e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "PROJETISTA MECÂNICO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Mecânica",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nMecânica e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO EM CONTABILIDADE",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Contabilidade",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nContabilidade e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE CONTROLE E AUTOMAÇÃO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico de Controle e Automação ou Eletroeletrônica",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\ncompleto de Controle\ne Automação ou\nTécnico completo em\nEletroeletrônica e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE EDIFICAÇÕES",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Edificações",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nEdificações e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE ELETRÔNICA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Eletrônica, Eletroeletrônica ou Instrumentação",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nEletrônica,\nEletroeletrônica ou\nInstrumentação com\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO ELETROTÉCNICA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Eletricidade ou Eletrotécnica",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nEletricidade ou\nEletrotécnica e\nregistro no conselho\nprofissional\ncompetente. (poderá\nocasionalmente atuar\nem turno de\nrevezamento, com\nsalário equivalente à\ncarga horária)",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE ENFERMAGEM DO TRABALHO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio completo, curso técnico de Enfermagem e pós-técnico em Enfermagem do Trabalho",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio\ncompleto e Curso\nTécnico\nProfissionalizante de\nEnfermagem e Pós\nTécnico de\nEnfermagem do\nTrabalho com\ncertificado emitido\npor instituição\nreconhecida pelo MEC\ne registro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO INDUSTRIAL/ESTRUTURAS",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Metalurgia",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante em\nMetalurgia e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE INFORMÁTICA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio profissionalizante em Informática",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio\nprofissionalizante\ncompleto em\nInformática e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE INSTRUMENTAÇÃO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Instrumentação",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nInstrumentação e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE QUÍMICA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio profissionalizante em Química",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio\nprofissionalizante\ncompleto em Química\ne registro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE MECÂNICA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Mecânica",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nMecânica e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE RADIOPROTEÇÃO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Segurança do Trabalho ou Química",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nSegurança do\nTrabalho ou Química e\nregistro no conselho\nprofissional\ncompetente (poderá\nocasionalmente atuar\nem turno de\nrevezamento, com\nsalário equivalente à\ncarga horária).",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE SECRETARIADO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Secretariado",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nSecretariado e cartão\nde registro\nprofissional no\nSIRPWEB.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO EM SEGURANÇA DO TRABALHO",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Segurança do Trabalho",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante\ncompleto em\nSegurança do\nTrabalho ou Ensino\nMédio Completo +\nCurso Técnico em\nSegurança do\nTrabalho e cartão de\nregistro profissional\nno SIRPWEB",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO PROJETISTA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Mecânica e curso de Desenho Técnico",
+   "salario": 3838,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante em\nMecânica e curso\nprofissionalizante de\nDesenho Técnico e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE SOLDAGEM",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino médio técnico em Metalurgia ou Mecânica e curso de solda",
+   "salario": 3838,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio técnico\nprofissionalizante em\nMetalurgia ou\nMecânica, curso\nprofissionalizante em\nsolda e registro no\nconselho profissional\ncompetente.",
+    "salario": "3.838,24"
+   }
+  },
+  {
+   "nome": "ADVOGADO",
+   "escolaridade": "superior",
+   "requisito": "Superior completo em Direito",
+   "salario": 8448,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Superior completo em\nDireito com registro\nna OAB.",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ANALISTA DE ADMINISTRAÇÃO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Administração",
+   "salario": 8448,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Curso Superior em\nAdministração e\nregistro profissional\nno conselho\ncompetente",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ANALISTA DE DESENVOLVIMENTO DE SISTEMAS",
+   "escolaridade": "superior",
+   "requisito": "Superior em TI ou pós-graduação na área",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente\nregistrado, de\ngraduação de nível\nsuperior em Análise\nde Sistemas, Ciência\nda Computação,\nEngenharia de\nSoftware, Sistemas de\nInformação ou áreas\ncorrelatas, ...",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ANALISTA DE INFRAESTRUTURA DE TECNOLOGIA DA INFORMAÇÃO",
+   "escolaridade": "superior",
+   "requisito": "Superior em TI ou pós-graduação na área",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente\nregistrado, de\ngraduação de nível\nsuperior em Análise\nde Sistemas, Ciência\nda Computação, ...",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ANALISTA DE NEGÓCIOS",
+   "escolaridade": "superior",
+   "requisito": "Superior em Administração, Ciências Econômicas, Economia ou Direito",
+   "salario": 8448,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Superior completo em\nAdministração ou\nCiências Econômicas\nou Economia, com\nregistro no conselho\nprofissional\ncompetente ou Direito...",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "AUDITOR",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Contábeis com especialização em Auditoria",
+   "salario": 8448,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Superior completo em\nCiências Contábeis\ncom especialização\nem Auditoria e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ANALISTA DE RECURSOS HUMANOS",
+   "escolaridade": "superior",
+   "requisito": "Superior em Administração, Recursos Humanos, Psicologia ou Pedagogia",
+   "salario": 8448,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Curso Superior\n(Bacharel ou\nTecnólogo) em\nAdministração ou\nRecursos Humanos ou\nPsicologia ou\nPedagogia...",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "CONTADOR",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Contábeis",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nCiências Contábeis e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ESTATÍSTICO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Estatística",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso superior\ncompleto em\nEstatística e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "DESIGNER GRÁFICO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Design ou áreas correlatas",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nDesign, Design\nGráfico, Design Visual,\nProgramação Gráfica,\nArtes & Design ou\nComunicação Visual.",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "MÉDICO DO TRABALHO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Medicina e especialização em Medicina do Trabalho",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Formação superior\ncompleta em\nMedicina, com\nregistro ativo e regular\nno Conselho Regional\nde Medicina (CRM)) e\nEspecialização em\nMedicina do Trabalho...",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "PSICÓLOGO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Psicologia",
+   "salario": 8448,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nPsicologia e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "8.447,97"
+   }
+  },
+  {
+   "nome": "ARQUITETO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Arquitetura",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nArquitetura e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO AMBIENTAL",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Ambiental",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia Ambiental\ne registro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO CIVIL",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Civil",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia Civil e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO CONTROLE E AUTOMAÇÃO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia de Controle e Automação",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia de\nControle e Automação\ne registro no conselho\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO DE COMPUTAÇÃO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia da Computação",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia da\nComputação e registro\nno conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO DE CONTROLE DA QUALIDADE",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia com especialização em Gestão e Engenharia de Qualidade",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia com\nespecialização em\nGestão e Engenharia\nde Qualidade...",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO DE MATERIAIS",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia de Materiais",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia de\nMateriais e registro no\nconselho profissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO DE SEGURANÇA DO TRABALHO",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia e pós-graduação em Engenharia de Segurança do Trabalho",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado de\nconclusão ou diploma,\ndevidamente\nregistrado, de curso\nde graduação de nível\nsuperior, bacharelado\nem Engenharia e\ncurso de\nespecialização...",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO DE PRODUÇÃO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia de Produção",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia de\nProdução e registro no\nconselho profissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO QUÍMICO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Química",
+   "salario": 9739,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Superior completo em\nEngenharia Química e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ENGENHEIRO DE TELECOMUNICAÇÕES",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia de Telecomunicações",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso superior\ncompleto em\nEngenharia de\nTelecomunicações e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "ESPECIALISTA DE RADIOPROTEÇÃO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Física, Física Médica, Física Biológica, Química, Engenharia ou Tecnólogo em Radiologia",
+   "salario": 9739,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Superior completo\n(Bacharelado ou\nLicenciatura) em\nFísica, Física Médica,\nFísica Biológica,\nQuímica ou\nEngenharia...",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "FÍSICO",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado ou Licenciatura em Física",
+   "salario": 9739,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Bacharelado ou\nLicenciatura em Física.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "METEOROLOGISTA",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Meteorologia",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Bacharelado em\nMeteorologia e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "QUÍMICO",
+   "escolaridade": "superior",
+   "requisito": "Superior em Química",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nQuímica (Bacharelado\nou Licenciatura) e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  },
+  {
+   "nome": "TECNÓLOGO EM FABRICAÇÃO MECÂNICA",
+   "escolaridade": "superior",
+   "requisito": "Superior em Tecnologia de Fabricação Mecânica",
+   "salario": 9739,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Superior completo em\nTecnologia de\nFabricação Mecânica e\nregistro no conselho\nprofissional\ncompetente.",
+    "salario": "9.739,10"
+   }
+  }
+ ],
+ "descartes": [
+  "ASSISTENTE ADMINISTRATIVO: vagas 2 sem trecho que as mostre",
+  "OPERADOR DE CENTRAL TERMONUCLEAR: vagas 0 sem trecho que as mostre",
+  "OPERADOR DE PROCESSOS: vagas 5 sem trecho que as mostre",
+  "OPERADOR DE RAIO X: vagas 0 sem trecho que as mostre",
+  "PROJETISTA DE ELETRICIDADE: vagas 2 sem trecho que as mostre",
+  "PROJETISTA CIVIL: vagas 1 sem trecho que as mostre",
+  "PROJETISTA DE INSTRUMENTAÇÃO E CONTROLE: vagas 1 sem trecho que as mostre",
+  "PROJETISTA MECÂNICO/TUBULAÇÃO: vagas 1 sem trecho que as mostre",
+  "PROJETISTA MECÂNICO: vagas 1 sem trecho que as mostre",
+  "TÉCNICO EM CONTABILIDADE: vagas 0 sem trecho que as mostre",
+  "TÉCNICO DE CONTROLE E AUTOMAÇÃO: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE EDIFICAÇÕES: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE ELETRÔNICA: vagas 2 sem trecho que as mostre",
+  "TÉCNICO ELETROTÉCNICA: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE ENFERMAGEM DO TRABALHO: vagas 0 sem trecho que as mostre",
+  "TÉCNICO INDUSTRIAL/ESTRUTURAS: vagas 2 sem trecho que as mostre",
+  "TÉCNICO DE INFORMÁTICA: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE INSTRUMENTAÇÃO: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE QUÍMICA: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE MECÂNICA: vagas 1 sem trecho que as mostre",
+  "TÉCNICO DE RADIOPROTEÇÃO: vagas 0 sem trecho que as mostre",
+  "TÉCNICO DE SECRETARIADO: vagas 0 sem trecho que as mostre",
+  "TÉCNICO EM SEGURANÇA DO TRABALHO: vagas 0 sem trecho que as mostre",
+  "TÉCNICO PROJETISTA: vagas 2 sem trecho que as mostre",
+  "TÉCNICO DE SOLDAGEM: vagas 1 sem trecho que as mostre",
+  "ADVOGADO: vagas 0 sem trecho que as mostre",
+  "ANALISTA DE ADMINISTRAÇÃO: vagas 2 sem trecho que as mostre",
+  "ANALISTA DE DESENVOLVIMENTO DE SISTEMAS: vagas 1 sem trecho que as mostre",
+  "ANALISTA DE INFRAESTRUTURA DE TECNOLOGIA DA INFORMAÇÃO: vagas 0 sem trecho que as mostre",
+  "ANALISTA DE NEGÓCIOS: vagas 0 sem trecho que as mostre",
+  "AUDITOR: vagas 0 sem trecho que as mostre",
+  "ANALISTA DE RECURSOS HUMANOS: vagas 1 sem trecho que as mostre",
+  "CONTADOR: vagas 1 sem trecho que as mostre",
+  "ESTATÍSTICO: vagas 0 sem trecho que as mostre",
+  "DESIGNER GRÁFICO: vagas 0 sem trecho que as mostre",
+  "MÉDICO DO TRABALHO: vagas 0 sem trecho que as mostre",
+  "PSICÓLOGO: vagas 0 sem trecho que as mostre",
+  "ARQUITETO: vagas 0 sem trecho que as mostre",
+  "ENGENHEIRO AMBIENTAL: vagas 0 sem trecho que as mostre",
+  "ENGENHEIRO CIVIL: vagas 2 sem trecho que as mostre",
+  "ENGENHEIRO CONTROLE E AUTOMAÇÃO: vagas 2 sem trecho que as mostre",
+  "ENGENHEIRO DE COMPUTAÇÃO: vagas 1 sem trecho que as mostre",
+  "ENGENHEIRO DE CONTROLE DA QUALIDADE: vagas 0 sem trecho que as mostre",
+  "ENGENHEIRO DE MATERIAIS: vagas 2 sem trecho que as mostre",
+  "ENGENHEIRO DE SEGURANÇA DO TRABALHO: vagas 0 sem trecho que as mostre",
+  "ENGENHEIRO DE PRODUÇÃO: vagas 2 sem trecho que as mostre",
+  "ENGENHEIRO QUÍMICO: vagas 1 sem trecho que as mostre",
+  "ENGENHEIRO DE TELECOMUNICAÇÕES: vagas 1 sem trecho que as mostre",
+  "ESPECIALISTA DE RADIOPROTEÇÃO: vagas 0 sem trecho que as mostre",
+  "FÍSICO: vagas 0 sem trecho que as mostre",
+  "METEOROLOGISTA: vagas 0 sem trecho que as mostre",
+  "QUÍMICO: vagas 0 sem trecho que as mostre",
+  "TECNÓLOGO EM FABRICAÇÃO MECÂNICA: vagas 0 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 3838,
+  "salarioMax": 9739
+ }
+}

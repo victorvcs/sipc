@@ -1,0 +1,28 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-concurso-xxix-dpgerj.pdf",
+ "hash": "f3bb46a32c1c82279e0a7bbbcaddcd36028b267a6331dc56699fe908212984ae",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Defensor(a) Público(a) Substituto(a)",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": null,
+   "vagas": 35,
+   "provas": {
+    "vagas": "35 (trinta e cinco)",
+    "escolaridade": "cópia autenticada do diploma de bacharel em direito, devidamente registrado nos órgãos competentes, ou documento equivalente, que comprove ter o (a) requerente colado grau"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

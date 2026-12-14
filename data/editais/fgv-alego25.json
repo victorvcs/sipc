@@ -1,0 +1,237 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-alego-versao-final-retificacao-26.01_.pdf",
+ "hash": "09a92bfea714301d3c815461752e42cd8cdfdb6e252d50cf1c453322d3236d1c",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Policial Legislativo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Analista Legislativo - Analista Administrativo",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de qualquer curso de nível superior",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Ciência de Dados",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior na área de Tecnologia da Informação, Engenharia ou na área de Ciências Exatas e c",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Controle Externo em Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior em Ciências Contábeis e inscrição no CRC",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Controle Externo em Finanças e Controle",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior em Ciências Econômicas, Ciência de Dados, Estatística, Ciências Atuariais, Finanç",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Controle Interno em Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior em Ciências Contábeis e inscrição no CRC",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Controle Interno em Finanças e Controle",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior em Ciências Contábeis, Ciências Econômicas, Administração Pública, Finanças ou Di",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Gerenciamento de Projetos de TI",
+   "escolaridade": "superior",
+   "requisito": "Diploma de nível superior em TI e pós-graduação em Gerenciamento de Projetos",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior na área de Tecnologia da Informação",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Infraestrutura",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior na área de Tecnologia da Informação",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Contador",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de curso superior em Ciências Contábeis e registro no CRC",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Desenvolvedor de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior na área de Tecnologia da Informação",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Economista",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de nível superior em Ciências Econômicas e registro no CORECON",
+   "salario": 10150,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível superior",
+    "salario": "R$ 10.150,33"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Assistente de Suporte em TI",
+   "escolaridade": "medio",
+   "requisito": "Ensino Técnico em Informática ou Tecnologia integrado ao Médio ou Médio com formação técnica na área",
+   "salario": 7409,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível médio",
+    "salario": "R$ 7.408,90"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Fotógrafo",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio e formação técnica em Fotografia ou experiência profissional",
+   "salario": 7409,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível médio.",
+    "salario": "R$ 7.408,90"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Técnico de Gravação e Som",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio e habilitação profissional na área com aprovação em prova prática",
+   "salario": 7409,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível médio",
+    "salario": "R$ 7.408,90"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Técnico em Refrigeração e Ar-Condicionado",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio ou Curso Técnico equivalente e certificado de Técnico em Refrigeração",
+   "salario": 7409,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Cargo de nível médio",
+    "salario": "R$ 7.408,90"
+   }
+  }
+ ],
+ "descartes": [
+  "Policial Legislativo: vagas 40 sem trecho que as mostre",
+  "Analista Legislativo - Analista Administrativo: vagas 20 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Ciência de Dados: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Externo em Contabilidade: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Externo em Finanças e Controle: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Interno em Contabilidade: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Interno em Finanças e Controle: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Gerenciamento de Projetos de TI: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Sistemas: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Infraestrutura: vagas 4 sem trecho que as mostre",
+  "Analista Legislativo - Contador: vagas 4 sem trecho que as mostre",
+  "Analista Legislativo - Desenvolvedor de Sistemas: vagas 8 sem trecho que as mostre",
+  "Analista Legislativo - Economista: vagas 1 sem trecho que as mostre",
+  "Assistente Legislativo - Assistente de Suporte em TI: vagas 7 sem trecho que as mostre",
+  "Assistente Legislativo - Fotógrafo: vagas 2 sem trecho que as mostre",
+  "Assistente Legislativo - Técnico de Gravação e Som: vagas 2 sem trecho que as mostre",
+  "Assistente Legislativo - Técnico em Refrigeração e Ar-Condicionado: vagas 1 sem trecho que as mostre",
+  "Policial Legislativo: vagas 120 sem trecho que as mostre",
+  "Analista Legislativo - Analista Administrativo: vagas 60 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Ciência de Dados: vagas 20 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Externo em Contabilidade: vagas 10 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Externo em Finanças e Controle: vagas 10 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Interno em Contabilidade: vagas 20 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Controle Interno em Finanças e Controle: vagas 20 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Gerenciamento de Projetos de TI: vagas 20 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Sistemas: vagas 20 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Infraestrutura: vagas 40 sem trecho que as mostre",
+  "Analista Legislativo - Contador: vagas 40 sem trecho que as mostre",
+  "Analista Legislativo - Desenvolvedor de Sistemas: vagas 80 sem trecho que as mostre",
+  "Analista Legislativo - Economista: vagas 10 sem trecho que as mostre",
+  "Assistente Legislativo - Assistente de Suporte em TI: vagas 70 sem trecho que as mostre",
+  "Assistente Legislativo - Fotógrafo: vagas 20 sem trecho que as mostre",
+  "Assistente Legislativo - Técnico de Gravação e Som: vagas 20 sem trecho que as mostre",
+  "Assistente Legislativo - Técnico em Refrigeração e Ar-Condicionado: vagas 10 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 7409,
+  "salarioMax": 10150
+ }
+}

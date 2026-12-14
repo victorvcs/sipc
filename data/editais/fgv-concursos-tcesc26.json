@@ -1,0 +1,121 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-fgv-13.04.retificado.pdf",
+ "hash": "5c8da4e45ce61dafb861c58e7c00b6bad8332fb6a6c2acf4c10837322916dd3b",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Administração",
+   "escolaridade": "superior",
+   "requisito": "Superior em Administração ou Administração Pública",
+   "salario": 10487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,",
+    "salario": "REMUNERAÇÃO: o valor do vencimento inicial é de 10.486,56 (dez mil, quatrocentos e oitenta e seis reais e cinquenta e seis centavos)"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Ciências Contábeis",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Contábeis",
+   "salario": 10487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,",
+    "salario": "REMUNERAÇÃO: o valor do vencimento inicial é de 10.486,56 (dez mil, quatrocentos e oitenta e seis reais e cinquenta e seis centavos)"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Ciências da Computação, Sistemas de Informação, Engenharia de Computação e Engenhar",
+   "escolaridade": "superior",
+   "requisito": "Superior na área de Computação e Sistemas",
+   "salario": 10487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,",
+    "salario": "REMUNERAÇÃO: o valor do vencimento inicial é de 10.486,56 (dez mil, quatrocentos e oitenta e seis reais e cinquenta e seis centavos)"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Direito",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito",
+   "salario": 10487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,",
+    "salario": "REMUNERAÇÃO: o valor do vencimento inicial é de 10.486,56 (dez mil, quatrocentos e oitenta e seis reais e cinquenta e seis centavos)"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Economia",
+   "escolaridade": "superior",
+   "requisito": "Superior em Economia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Engenharia Civil",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Civil",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Engenharia Sanitária",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Sanitária",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Engenharia Elétrica",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Elétrica",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal de Controle Externo - Ciências Atuariais",
+   "escolaridade": "superior",
+   "requisito": "Superior em Ciências Atuariais",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "nas áreas de formação do cargo (Administração ou Administração Pública, Ciências Atuariais, Ciências Contábeis, Ciências da Computação, Direito, Economia, Engenharia Civil, Engenharia da Computação,"
+   }
+  }
+ ],
+ "descartes": [
+  "Auditor Fiscal de Controle Externo - Administração: vagas 2 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Ciências Contábeis: vagas 3 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Ciências da Computação, Sistemas de Informação, Engenharia de Computação e Engenhar: vagas 5 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Direito: vagas 5 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Economia: vagas 2 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Engenharia Civil: vagas 2 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Engenharia Sanitária: vagas 0 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Engenharia Elétrica: vagas 0 sem trecho que as mostre",
+  "Auditor Fiscal de Controle Externo - Ciências Atuariais: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 10487,
+  "salarioMax": 10487
+ }
+}

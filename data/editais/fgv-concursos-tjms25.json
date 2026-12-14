@@ -1,0 +1,41 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-com-2a-retificacao-tjms-servidores-1_0.pdf",
+ "hash": "c7cab526aff25a0020cc22f1b1b5b28f10cf7b8885adb6473f5b3fe5db48ecfa",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista Judiciário – Área Fim",
+   "escolaridade": "superior",
+   "requisito": "Conforme o Anexo II",
+   "salario": 7961,
+   "vagas": 350,
+   "provas": {
+    "escolaridade": "CONFORME O ANEXO II (REQUISITOS E ATRIBUIÇÕES DO CARGO)",
+    "salario": "Analista Judiciário – Área Fim R$ 7.960,97",
+    "vagas": "350 (trezentos e cinquenta) vagas para o cargo de Analista Judiciário - Área Fim"
+   }
+  },
+  {
+   "nome": "Técnico de Nível Superior - Enfermeiro",
+   "escolaridade": "superior",
+   "requisito": "Enfermagem",
+   "salario": 7961,
+   "vagas": 10,
+   "provas": {
+    "escolaridade": "CONFORME O ANEXO II (REQUISITOS E ATRIBUIÇÕES DO CARGO)",
+    "salario": "Técnico de Nível Superior - Enfermeiro R$ 7.960,97",
+    "vagas": "10 (dez) vagas para o cargo de Técnico de Nível Superior - Enfermeiro"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 7961,
+  "salarioMax": 7961
+ }
+}

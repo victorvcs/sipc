@@ -1,0 +1,126 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-2026-abertura-do-processo-seletivo-abdi_retificado_07.12.pdf",
+ "hash": "61d1ca2956be67bc41e90265cafa2960dfdc74ef00a092ec87edf2116eb9c10b",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Administrativo",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Analista de Dados",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Produtividade Industrial",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Desenvolvimento de TI",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Infraestrutura e Operação",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Jurídico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Gestão de Pessoas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  },
+  {
+   "nome": "Analista de Produtividade e Inovação – API – Comunicação e Marketing",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 16035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ensino superior, conforme o item 3",
+    "salario": "R$ 16.034,70 (dezesseis mil, trinta e quatro reais e setenta centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Analista de Produtividade e Inovação – API – Contabilidade: vagas 2 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Administrativo: vagas 2 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Analista de Dados: vagas 2 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Produtividade Industrial: vagas 6 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Desenvolvimento de TI: vagas 2 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Infraestrutura e Operação: vagas 2 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Jurídico: vagas 2 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Gestão de Pessoas: vagas 1 sem trecho que as mostre",
+  "Analista de Produtividade e Inovação – API – Comunicação e Marketing: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 16035,
+  "salarioMax": 16035
+ }
+}

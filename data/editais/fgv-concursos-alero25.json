@@ -1,0 +1,588 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-com-5a-retificacao-alero.pdf",
+ "hash": "5412a7ffd7df4b9d0c4af9887e31659ecbabdbb4bb92623d2c71c6e6dfcbf312",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Consultor Legislativo - Especialidade: Assessoramento em Orçamento",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 24078,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 24.078,42"
+   }
+  },
+  {
+   "nome": "Consultor Legislativo - Especialidade: Assessoramento Legislativo",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 24078,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 24.078,42"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Área Administrativa",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 21,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "13 3 5 21 28 4 8 40"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Administração",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Arquitetura",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Arquivologia",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 - - 2 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Assistência Social",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Biblioteconomia",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Comunicação Social – Jornalismo",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 - - 2 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Comunicação Social – Relações Públicas",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - - 2"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Comunicação Social – Publicidade e Propaganda",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 4,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 1 1 4 7 1 2 10"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Engenharia Civil",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Engenharia de Segurança do Trabalho",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Engenharia de Computação",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Engenharia Elétrica",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Engenharia Eletrônica e Telecomunicação",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Engenharia Mecânica",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Estatística",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 - - 2 2 1 1 4"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Matemática",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - - 2"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Pedagogia",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 3,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 - 1 3 2 - - 2"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Processo Legislativo",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 4,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 1 1 4 4 2 2 8"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Apoio à Advocacia-Geral",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 7,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "4 1 2 7 7 2 3 12"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Psicologia",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Redação e Revisão",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 6,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "3 1 2 6 2 1 1 4"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Taquigrafia",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 6,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "3 1 2 6 2 1 1 4"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Tecnologia da Informação - Análise e Desenvolvimento de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 - - 2 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Tecnologia da Informação - Banco de Dados",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Especialidade: Tecnologia da Informação - Infraestrutura de Redes e Comunicação",
+   "escolaridade": "superior",
+   "requisito": "Conforme Anexo II",
+   "salario": 9576,
+   "vagas": 4,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$9.575,93",
+    "vagas": "2 1 1 4 2 1 1 4"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Sem especialidade",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 74,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "51 8 15 74 21 3 6 30"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Arquivo",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 6,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "3 1 2 6 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Contabilidade",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 10,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "7 1 2 10 7 1 2 10"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Desenho de Construção Civil",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 3,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "2 - 1 3 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Edificações",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "2 - - 2 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Eletromecânica/ Eletrotécnica",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Eletroeletrônica",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "1 - - 1 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Informática",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 8,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "5 1 2 8 7 2 3 12"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Logística",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 4,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "2 1 1 4 2 - - 2"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Produção de Áudio e Vídeo",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 9,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "6 1 2 9 2 - 1 3"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Comunicação Visual",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "2 - - 2 2 - - 2"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Segurança do Trabalho",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Especialidade: Técnico em Tradução e Interpretação de Libras",
+   "escolaridade": "medio",
+   "requisito": "Conforme Anexo II",
+   "salario": 6504,
+   "vagas": 4,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos\ne atribuições dos cargos)",
+    "salario": "R$ 6.503,55",
+    "vagas": "2 1 1 4 2 1 1 4"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Técnico em Segurança do Trabalho",
+   "escolaridade": "tecnico",
+   "requisito": "Técnico em Segurança do Trabalho",
+   "salario": 6504,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado de conclusão de educação profissional técnica na forma articulada ou subsequente ao Ensino Médio, observada a Resolução nº 6, de 20 de setembro de 2013 da Câmara de Educação Básica/MEC",
+    "salario": "R$ 6.503,55"
+   }
+  },
+  {
+   "nome": "Assistente Legislativo - Técnico em Tradução e Interpretação de Libras",
+   "escolaridade": "tecnico",
+   "requisito": "Técnico em Tradução e Interpretação de Libras",
+   "salario": 6504,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado de conclusão de educação profissional técnica, na forma articulada ou subsequente ao Ensino Médio, no curso de Técnico em Tradução e Interpretação de Libras ou convergentes",
+    "salario": "R$ 6.503,55"
+   }
+  }
+ ],
+ "descartes": [
+  "Consultor Legislativo - Especialidade: Assessoramento em Orçamento: vagas 4 sem trecho que as mostre",
+  "Consultor Legislativo - Especialidade: Assessoramento Legislativo: vagas 3 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Arquitetura: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Assistência Social: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia de Segurança do Trabalho: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Psicologia: vagas 0 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Segurança do Trabalho: vagas 0 sem trecho que as mostre",
+  "Consultor Legislativo - Especialidade: Assessoramento Legislativo: vagas 1 sem trecho que as mostre",
+  "Consultor Legislativo - Especialidade: Assessoramento em Orçamento: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Área Administrativa: vagas 21 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Administração: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Arquitetura: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Arquivologia: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Assistência Social: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Biblioteconomia: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Comunicação Social – Jornalismo: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Comunicação Social – Relações Públicas: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Comunicação Social – Publicidade e Propaganda: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Contabilidade: vagas 4 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia Civil: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia de Segurança do Trabalho: escolaridade sem trecho no texto",
+  "Analista Legislativo - Especialidade: Engenharia de Segurança do Trabalho: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia de Computação: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia Elétrica: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia Eletrônica e Telecomunicação: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Engenharia Mecânica: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Estatística: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Matemática: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Pedagogia: vagas 3 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Processo Legislativo: vagas 4 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Apoio à Advocacia-Geral: vagas 7 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Psicologia: vagas 0 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Redação e Revisão: vagas 6 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Taquigrafia: vagas 6 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Tecnologia da Informação - Análise e Desenvolvimento de Sistemas: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Tecnologia da Informação - Banco de Dados: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Especialidade: Tecnologia da Informação - Infraestrutura de Redes e Comunicação: vagas 4 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Sem especialidade: vagas 74 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Arquivo: vagas 6 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Contabilidade: escolaridade sem trecho no texto",
+  "Assistente Legislativo - Especialidade: Técnico em Contabilidade: vagas 10 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Desenho de Construção Civil: vagas 3 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Edificações: vagas 2 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Eletromecânica/ Eletrotécnica: vagas 1 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Logística: vagas 4 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Produção de Áudio e Vídeo: vagas 9 sem trecho que as mostre",
+  "Assistente Legislativo - Especialidade: Técnico em Comunicação Visual: vagas 2 sem trecho que as mostre",
+  "Assistente Legislativo - Técnico em Segurança do Trabalho: vagas 1 sem trecho que as mostre",
+  "Assistente Legislativo - Técnico em Tradução e Interpretação de Libras: vagas 4 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 6504,
+  "salarioMax": 24078
+ }
+}

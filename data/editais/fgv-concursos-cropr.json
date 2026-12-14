@@ -1,0 +1,104 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-cro-pr-1-retificacao.pdf",
+ "hash": "7d042a29d96a6cc2e3b856797f8e25229651f026a0686f12ae05c743b8fcc768",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auxiliar Administrativo",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo",
+   "salario": 4300,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio\nCompleto",
+    "salario": "R$ 4.300,26"
+   }
+  },
+  {
+   "nome": "Fiscal",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo; CNH categoria “B” ou superior; conhecimentos básicos em informática",
+   "salario": 5360,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio\ncompleto; CNH\ncategoria “B” ou\nsuperior, válida e\nregular;\nconhecimentos\nbásicos em\ninformática",
+    "salario": "R$ 5.359,51"
+   }
+  },
+  {
+   "nome": "Técnico em Informática",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio Técnico em Informática ou Ensino Superior em TI",
+   "salario": 5360,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio\nTécnico em\nInformática ou\nEnsino Superior na\nárea de Tecnologia\nda Informação",
+    "salario": "R$ 5.359,51"
+   }
+  },
+  {
+   "nome": "Analista de Conteúdo e IA",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior em Comunicação Social, Jornalismo, Publicidade e Propaganda, Letras, Marketing, Tecnologia da Informação",
+   "salario": 8487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior em\nComunicação Social,\nJornalismo,\nPublicidade e\nPropaganda, Letras,\nMarketing,\nTecnologia da\nInformação ou áreas\ncorrelatas, com\nconhecimentos em\nprodução de\nconteúdo digital e\nInteligência Artificial",
+    "salario": "R$ 8.487,34"
+   }
+  },
+  {
+   "nome": "Analista de Recursos Humanos",
+   "escolaridade": "superior",
+   "requisito": "Tecnólogo em Gestão de Recursos Humanos ou Administração de Empresas ou Psicologia ou Ciências Contábeis",
+   "salario": 8487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Tecnólogo em\nGestão de Recursos\nHumanos ou\nAdministração de\nEmpresas ou\nPsicologia ou\nCiências Contábeis",
+    "salario": "R$ 8.487,34"
+   }
+  },
+  {
+   "nome": "Contador",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior em Ciências Contábeis, com inscrição ativa no CRC",
+   "salario": 8487,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior em\nCiências Contábeis,\ncom inscrição ativa\nno CRC",
+    "salario": "R$ 8.487,34"
+   }
+  },
+  {
+   "nome": "Procurador Jurídico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior em Direito, com inscrição ativa na OAB",
+   "salario": 14318,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior em\nDireito, com\ninscrição ativa na\nOAB",
+    "salario": "R$ 14.318,45"
+   }
+  }
+ ],
+ "descartes": [
+  "Auxiliar Administrativo: vagas 4 sem trecho que as mostre",
+  "Fiscal: vagas 3 sem trecho que as mostre",
+  "Técnico em Informática: vagas 1 sem trecho que as mostre",
+  "Analista de Conteúdo e IA: vagas 1 sem trecho que as mostre",
+  "Analista de Recursos Humanos: vagas 1 sem trecho que as mostre",
+  "Contador: vagas 1 sem trecho que as mostre",
+  "Procurador Jurídico: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 4300,
+  "salarioMax": 14318
+ }
+}

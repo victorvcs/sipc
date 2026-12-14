@@ -1,0 +1,56 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-25.06.2025-concurso-publico.pdf",
+ "hash": "b6c802422c745ab323d5f6687327c8e03c7886839c9f2ee1389654713c0fcc12",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Agente de controle financeiro/contábil",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico em Contabilidade ou superior em Ciências Contábeis e experiência",
+   "salario": 7828,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Técnico em Contabilidade, com registro válido e vigente no respectivo órgão profissional ou diploma superior em Ciências Contábeis e registro no CRC, bem como experiência comprovada em Contabilidade Pública de, no mínimo, 06 (seis) meses ininterruptos.",
+    "salario": "R$ 7.827,78"
+   }
+  },
+  {
+   "nome": "Agente Administrativo",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo",
+   "salario": 5591,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior, expedido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC).",
+    "salario": "R$ 5.591,26"
+   }
+  },
+  {
+   "nome": "Agente de Fiscalização",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior completo em área compatível",
+   "salario": 7828,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 7.827,78",
+    "escolaridade": "Ensino Superior completo em área compatível com a referida função (engenharias, arquitetura e urbanismo, biologia, química, geografia e geologia), expedido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC); Registro válido e vigente no respectivo órgão profissional; Certificação NR"
+   }
+  }
+ ],
+ "descartes": [
+  "Agente de controle financeiro/contábil: vagas 1 sem trecho que as mostre",
+  "Agente Administrativo: vagas 5 sem trecho que as mostre",
+  "Agente de Fiscalização: escolaridade sem trecho no texto",
+  "Agente de Fiscalização: vagas 5 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 5591,
+  "salarioMax": 7828
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/pge-ac-edital-23.03.pdf",
+ "hash": "8c338a0354857ad370191d1fc78ab734a7ee9808b86a18abf3c53fbbcd4d2564",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Procurador do Estado - Classe I",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e inscrição definitiva na OAB",
+   "salario": 25996,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Bacharel em Direito",
+    "salario": "A remuneração para o cargo de Procurador do Estado, Classe I, a partir de 1º de julho de 2017, será de R$ 25.996,16."
+   }
+  }
+ ],
+ "descartes": [
+  "Procurador do Estado - Classe I: vagas 10 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 25996,
+  "salarioMax": 25996
+ }
+}

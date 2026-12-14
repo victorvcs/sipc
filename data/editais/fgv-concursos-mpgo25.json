@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-publicado.pdf",
+ "hash": "fd02aa8cf2d0c8fd6a51d50cde1b1f5575480fe46b411d5c464cf8d3a7528c5f",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Promotora e Promotor de Justiça Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito com pelo menos 3 anos de atividade jurídica",
+   "salario": 34083,
+   "vagas": 37,
+   "provas": {
+    "escolaridade": "1.3. Será exigida da bacharela ou bacharel em Direito a comprovação de, no mínimo, três",
+    "salario": "1.4. O subsídio inicial para o cargo de Promotora e Promotor de Justiça Substituto é de R$\n34.083,41",
+    "vagas": "1.8. São oferecidas 37 (trinta e sete) vagas decorrentes de reposições de vacâncias de\ncargos vitalícios"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 34083,
+  "salarioMax": 34083
+ }
+}

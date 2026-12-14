@@ -1,0 +1,833 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-consolidado-18.09.pdf",
+ "hash": "7a401861783ee4fae0eb00c8aa82b7da338af5731c828429fb1809591e6c1cd0",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Administrador Hospitalar",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Analista em Controle de Zoonoses",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Medicina Veterinária e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Medicina Veterinária e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Assistente de Serviços de Saúde",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio completo.",
+   "salario": 1736,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio completo.",
+    "salario": "R$ 1.735,55"
+   }
+  },
+  {
+   "nome": "Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Serviço Social e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Serviço Social e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Auditor em Saúde",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em qualquer área do conhecimento com pós-graduação lato sensu em Auditoria em Serviços de Saúde e experiê",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em qualquer área do conhecimento com pós-graduação lato sensu em Auditoria em Serviços de Saúde, e experiência de, no mínimo, cinco anos em órgãos de saúde pública (municipal, estadual ou federal).",
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Biólogo em Saúde",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Biologia e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Biologia e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Biomédico",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Ciências Biomédicas e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Ciências Biomédicas e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Enfermeiro",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Enfermagem e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Enfermagem e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Enfermeiro Obstetra",
+   "escolaridade": "superior",
+   "requisito": "Graduação em enfermagem com especialização em Enfermagem Obstétrica ou graduação específica em Enfermagem Obstétrica.",
+   "salario": 8421,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em enfermagem com especialização em Enfermagem Obstétrica ou graduação específica em Enfermagem Obstétrica.",
+    "salario": "R$ 8.421,31"
+   }
+  },
+  {
+   "nome": "Engenheiro Clínico",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Engenharia Civil, Elétrica, Eletrônica ou Mecânica com pós-graduação lato sensu em Engenharia Clínica ",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Engenharia Civil, Elétrica, Eletrônica ou Mecânica com pós-graduação lato sensu em Engenharia Clínica e registro profissional.",
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Executivo em Saúde",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em qualquer área do conhecimento, com pós-graduação lato sensu ou stricto sensu em Saúde Pública ou Saúde",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em qualquer área do conhecimento, com pós-graduação lato sensu ou stricto sensu em Saúde Pública ou Saúde Coletiva.",
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Farmacêutico",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Farmácia e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Farmácia e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Físico",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Física com Especialização em Física Médica, registro na CNEN e experiência de 3 anos",
+   "salario": 10074,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Física, com Especialização em Física Médica reconhecida pela Associação Brasileira de Física Médica, registro na Comissão Nacional de Energia Nuclear - CNEN como Especialista em Física Médica para Radioterapia, e experiência mínima de três anos em serviços de Radioterapia.",
+    "salario": "R$ 10.074,08"
+   }
+  },
+  {
+   "nome": "Fisioterapeuta",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Fisioterapia e registro profissional.",
+   "salario": 4918,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Fisioterapia e registro profissional.",
+    "salario": "R$ 4.918,20"
+   }
+  },
+  {
+   "nome": "Fonoaudiólogo",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Fonoaudiologia e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Fonoaudiologia e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Gestor em Saúde",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em qualquer área do conhecimento com pós-graduação lato sensu em áreas de gestão em saúde",
+   "salario": 8421,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em qualquer área do conhecimento, com pós-graduação lato sensu em uma das seguintes áreas: Administração Hospitalar, Auditoria em Serviços de Saúde, Gestão dos Serviços de Saúde Pública, Saúde Coletiva, Saúde Pública ou Vigilância em Saúde.",
+    "salario": "R$ 8.421,31"
+   }
+  },
+  {
+   "nome": "Inspetor em Vigilância Sanitária - Arquiteto",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Inspetor em Vigilância Sanitária - Enfermeiro",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Inspetor em Vigilância Sanitária - Engenheiro Ambiental",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Inspetor em Vigilância Sanitária - Engenheiro de Alimentos",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Inspetor em Vigilância Sanitária - Engenheiro Químico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Inspetor em Vigilância Sanitária - Farmacêutico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Instrumentador Cirúrgico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 2008,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 2.008,18"
+   }
+  },
+  {
+   "nome": "Médico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13080,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.080,13"
+   }
+  },
+  {
+   "nome": "Nutricionista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Perfusionista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 8421,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 8.421,31"
+   }
+  },
+  {
+   "nome": "Pesquisador Docente em Saúde Pública",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5981,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.980,71"
+   }
+  },
+  {
+   "nome": "Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Psicologia e registro profissional.",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Psicologia e registro profissional.",
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Tecnólogo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 4.917,01"
+   }
+  },
+  {
+   "nome": "Terapeuta Ocupacional",
+   "escolaridade": "superior",
+   "requisito": "Curso Superior em Terapia Ocupacional e registro profissional.",
+   "salario": 4918,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso Superior em Terapia Ocupacional e registro profissional.",
+    "salario": "R$ 4.918,20"
+   }
+  },
+  {
+   "nome": "Técnico em Enfermagem",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio completo com complementação ou Curso Técnico em Enfermagem e registro profissional.",
+   "salario": 2008,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio completo com complementação ou Curso Técnico em Enfermagem e registro profissional.",
+    "salario": "R$ 2.008,18"
+   }
+  },
+  {
+   "nome": "Técnico em Imobilização Ortopédica",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio completo e complementação ou curso profissionalizante de Técnico em Imobilização Ortopédica e registro prof",
+   "salario": 2008,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio completo e complementação ou curso profissionalizante de Técnico em Imobilização Ortopédica e registro profissional.",
+    "salario": "R$ 2.008,18"
+   }
+  },
+  {
+   "nome": "Técnico em Laboratório",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio completo com complementação ou curso profissionalizante de Técnico em Laboratório ou Técnico em Biodiagnóst",
+   "salario": 2008,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio completo com complementação ou curso profissionalizante de Técnico em Laboratório ou Técnico em Biodiagnóstico e registro profissional.",
+    "salario": "R$ 2.008,18"
+   }
+  },
+  {
+   "nome": "Técnico em Radiologia",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio completo com complementação ou curso profissionalizante em Radiologia e registro profissional.",
+   "salario": 2008,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio completo com complementação ou curso profissionalizante em Radiologia e registro profissional.",
+    "salario": "R$ 2.008,18"
+   }
+  },
+  {
+   "nome": "Técnico em Saúde Bucal",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 2008,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 2.008,18"
+   }
+  },
+  {
+   "nome": "Médico RQE - Alergista e Imunologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Anestesiologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cardiologia",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cardiologia Pediátrica",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgia Cabeça e Pescoço",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Cardiovascular",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Cardiovascular Pediátrico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Geral",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Pediátrico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Plástico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Torácico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Cirurgião Vascular",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Coloproctologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Ecocardiograma Adulto",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Endocrinologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Endocrinologista Pediátrico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Gastroenterologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Ginecologista Obstetra",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Hematologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Hematologista Pediátrico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Hemodinâmica e Cardiologia Intervencionista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Infectologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Intensivista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Mastologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Nefrologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Neonatologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Neurocirurgião",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Neurologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Oftalmologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Oncologista Cirúrgico",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE – Ortopedista Traumatologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Otorrinolaringologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Pediatra",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Psiquiatra",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Ultrassonografista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Ultrassonografista - Medicina Fetal (USG)",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  },
+  {
+   "nome": "Médico RQE - Urologista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 17728,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 17.727,63"
+   }
+  }
+ ],
+ "descartes": [
+  "Administrador Hospitalar: escolaridade sem trecho no texto",
+  "Administrador Hospitalar: vagas 2 sem trecho que as mostre",
+  "Assistente de Serviços de Saúde: vagas 30 sem trecho que as mostre",
+  "Assistente Social: vagas 22 sem trecho que as mostre",
+  "Enfermeiro: vagas 116 sem trecho que as mostre",
+  "Enfermeiro Obstetra: vagas 9 sem trecho que as mostre",
+  "Farmacêutico: vagas 7 sem trecho que as mostre",
+  "Fisioterapeuta: vagas 12 sem trecho que as mostre",
+  "Fonoaudiólogo: vagas 10 sem trecho que as mostre",
+  "Inspetor em Vigilância Sanitária - Arquiteto: escolaridade sem trecho no texto",
+  "Inspetor em Vigilância Sanitária - Enfermeiro: escolaridade sem trecho no texto",
+  "Inspetor em Vigilância Sanitária - Engenheiro Ambiental: escolaridade sem trecho no texto",
+  "Inspetor em Vigilância Sanitária - Engenheiro de Alimentos: escolaridade sem trecho no texto",
+  "Inspetor em Vigilância Sanitária - Engenheiro Químico: escolaridade sem trecho no texto",
+  "Inspetor em Vigilância Sanitária - Farmacêutico: escolaridade sem trecho no texto",
+  "Instrumentador Cirúrgico: vagas 22 sem trecho que as mostre",
+  "Médico: escolaridade sem trecho no texto",
+  "Médico: vagas 34 sem trecho que as mostre",
+  "Nutricionista: escolaridade sem trecho no texto",
+  "Nutricionista: vagas 8 sem trecho que as mostre",
+  "Perfusionista: escolaridade sem trecho no texto",
+  "Pesquisador Docente em Saúde Pública: escolaridade sem trecho no texto",
+  "Psicólogo: vagas 10 sem trecho que as mostre",
+  "Tecnólogo: escolaridade sem trecho no texto",
+  "Terapeuta Ocupacional: vagas 1 sem trecho que as mostre",
+  "Técnico em Enfermagem: vagas 242 sem trecho que as mostre",
+  "Técnico em Imobilização Ortopédica: vagas 10 sem trecho que as mostre",
+  "Técnico em Radiologia: vagas 10 sem trecho que as mostre",
+  "Técnico em Saúde Bucal: escolaridade sem trecho no texto",
+  "Técnico em Saúde Bucal: vagas 1 sem trecho que as mostre",
+  "Médico RQE - Alergista e Imunologista: escolaridade sem trecho no texto",
+  "Médico RQE - Anestesiologista: escolaridade sem trecho no texto",
+  "Médico RQE - Cardiologia: escolaridade sem trecho no texto",
+  "Médico RQE - Cardiologia: vagas 2 sem trecho que as mostre",
+  "Médico RQE - Cardiologia Pediátrica: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgia Cabeça e Pescoço: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Cardiovascular: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Cardiovascular Pediátrico: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Geral: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Geral: vagas 5 sem trecho que as mostre",
+  "Médico RQE - Cirurgião Pediátrico: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Plástico: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Torácico: escolaridade sem trecho no texto",
+  "Médico RQE - Cirurgião Vascular: escolaridade sem trecho no texto",
+  "Médico RQE - Coloproctologista: escolaridade sem trecho no texto",
+  "Médico RQE - Ecocardiograma Adulto: escolaridade sem trecho no texto",
+  "Médico RQE - Endocrinologista: escolaridade sem trecho no texto",
+  "Médico RQE - Endocrinologista Pediátrico: escolaridade sem trecho no texto",
+  "Médico RQE - Gastroenterologista: escolaridade sem trecho no texto",
+  "Médico RQE - Ginecologista Obstetra: escolaridade sem trecho no texto",
+  "Médico RQE - Ginecologista Obstetra: vagas 5 sem trecho que as mostre",
+  "Médico RQE - Hematologista: escolaridade sem trecho no texto",
+  "Médico RQE - Hematologista Pediátrico: escolaridade sem trecho no texto",
+  "Médico RQE - Hemodinâmica e Cardiologia Intervencionista: escolaridade sem trecho no texto",
+  "Médico RQE - Infectologista: escolaridade sem trecho no texto",
+  "Médico RQE - Intensivista: escolaridade sem trecho no texto",
+  "Médico RQE - Mastologista: escolaridade sem trecho no texto",
+  "Médico RQE - Nefrologista: escolaridade sem trecho no texto",
+  "Médico RQE - Neonatologista: escolaridade sem trecho no texto",
+  "Médico RQE - Neurocirurgião: escolaridade sem trecho no texto",
+  "Médico RQE - Neurologista: escolaridade sem trecho no texto",
+  "Médico RQE - Oftalmologista: escolaridade sem trecho no texto",
+  "Médico RQE - Oncologista Cirúrgico: escolaridade sem trecho no texto",
+  "Médico RQE – Ortopedista Traumatologista: escolaridade sem trecho no texto",
+  "Médico RQE - Otorrinolaringologista: escolaridade sem trecho no texto",
+  "Médico RQE - Pediatra: escolaridade sem trecho no texto",
+  "Médico RQE - Pediatra: vagas 10 sem trecho que as mostre",
+  "Médico RQE - Psiquiatra: escolaridade sem trecho no texto",
+  "Médico RQE - Ultrassonografista: escolaridade sem trecho no texto",
+  "Médico RQE - Ultrassonografista: vagas 3 sem trecho que as mostre",
+  "Médico RQE - Ultrassonografista - Medicina Fetal (USG): escolaridade sem trecho no texto",
+  "Médico RQE - Urologista: escolaridade sem trecho no texto"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 1736,
+  "salarioMax": 17728
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-n-33-2026-edital-de-abertura-retificado.pdf",
+ "hash": "e461a1d24b4523a4264ac4741937b935873abf69f0456897a532c2187b847859",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 34083,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$\n34.083,15 (trinta e quatro mil, oitenta e três reais e quinze centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 15 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 34083,
+  "salarioMax": 34083
+ }
+}

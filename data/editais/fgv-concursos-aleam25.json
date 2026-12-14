@@ -1,0 +1,469 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-publicado-aleam.retificado-em-13.10.pdf",
+ "hash": "6d5c6c61d5ae6510999f9b9daf908db93ccd6db00cfaf18139aa2325f8653312",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista de Controle",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Ciências Contábeis, Administração, Economia, Engenharia ou Direito",
+   "salario": 19275,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Ciências Contábeis, Administração, Economia, Engenharia ou Direito e inscrição no órgão representante da respectiva categoria profissional.",
+    "salario": "R$ 19.274,90 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Assessor Jurídico",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Direito",
+   "salario": 16449,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Direito; Inscrição na Ordem dos Advogados; Domínio das técnicas de redação legislativa e jurídica.",
+    "salario": "R$ 16.449,00 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Procurador",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Direito",
+   "salario": 30188,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Direito; Registro no conselho superior competente (OAB); Comprovação de no mínimo três anos de atividade jurídica; Domínio das técnicas de redação legislativa e jurídica.",
+    "salario": "R$ 30.187,52 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Administrador de Empresa",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Administração",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Administração e registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Redes de Comunicação de Dados",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Ciência da Computação, Sistemas de Informação, Engenharia de Software ou Engenharia da Compu",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior Completo em Ciência da Computação, Sistemas de Informação, Engenharia de Software ou Engenharia da Computação.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Analista de Sistema",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Ciência da Computação, Sistemas de Informação, Engenharia de Software ou Engenharia da Compu",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior Completo em Ciência da Computação, Sistemas de Informação, Engenharia de Software ou Engenharia da Computação.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Serviço Social",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Serviço Social; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Bibliotecário",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Biblioteconomia e Documentação",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Biblioteconomia e Documentação; registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Cientista Politico",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Ciência Política",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Ciência Política.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Contador",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Ciências Contábeis",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Ciências Contábeis; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Design Gráfico",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Design Gráfico",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Design Gráfico.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Economista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Economia",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Economia; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Profissional de Educação Física",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena ou Bacharelado em Educação Física",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Licenciatura Plena ou Bacharelado em curso superior de Educação Física e registro no conselho profissional competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Engenheiro Civil",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Engenharia",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Engenharia; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Engenheiro Eletricista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Engenharia Elétrica",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Engenharia Elétrica; registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Enfermeiro",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Enfermagem",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Enfermagem; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Fisioterapeuta",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Fisioterapia",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em curso superior de Fisioterapia e registro no conselho profissional competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Historiador",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em História",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em História.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Intérprete de Libras e sinais",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Letras com Libras",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Letras, com habilitação em Língua Brasileira de Sinais.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Jornalista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Jornalismo",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Jornalismo.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Médico - Ginecologista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Medicina com RQE",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Medicina; Registro no CRM, com RQE correspondente à especialidade.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Médico - Cardiologista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Medicina com RQE",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Medicina; Registro no CRM, com RQE correspondente à especialidade.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Médico - Urologista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Medicina com RQE",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Medicina; Registro no CRM, com RQE correspondente à especialidade.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Médico - Endocrinologista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Medicina com RQE",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Medicina; Registro no CRM, com RQE correspondente à especialidade.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Médico - Clinico Geral",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Medicina",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Medicina; Registro no CRM.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Odontologista",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Odontologia",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Odontologia; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Pedagogo",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Pedagogia",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo na área de Pedagogia.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo em Psicologia",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino superior completo em Psicologia; Registro no conselho superior competente.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Programador",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Ciência da Computação, Sistemas de Informação, Engenharia de Software ou Engenharia da Compu",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior Completo em Ciência da Computação, Sistemas de Informação, Engenharia de Software ou Engenharia da Computação.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Analista Legislativo - Redator",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Letras",
+   "salario": 4462,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Licenciatura Plena em curso superior de Letras.",
+    "salario": "R$ 4.462,35 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Agente Legislativo - Assistente Técnico Administrativo",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo",
+   "salario": 3347,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio completo; Conhecimento de técnicas de redação oficial.",
+    "salario": "R$ 3.346,76 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Agente Legislativo - TV ALE - Cinegrafista",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio e experiência de 2 anos",
+   "salario": 3347,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio completo e experiência mínima de 2 (dois anos) como cinegrafista",
+    "salario": "R$ 3.346,76 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Agente Legislativo - TV ALE - Produtor de Imagem",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio e experiência de 2 anos",
+   "salario": 3347,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio completo e experiência mínima de 2 (dois anos) como produtor de imagem",
+    "salario": "R$ 3.346,76 + R$ 1.500,00 (vale-alimentação)"
+   }
+  },
+  {
+   "nome": "Agente Legislativo - TV ALE - Editor",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente Legislativo - TV ALE - Fotógrafo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente Legislativo - Técnico de apoio ao usuário de computadores",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente Legislativo - Técnico em produção áudio visual",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente Legislativo - Técnico de manutenção de computadores",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente Legislativo - Técnico de Rede - Telecomunicações",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  }
+ ],
+ "descartes": [
+  "Analista de Controle: vagas 2 sem trecho que as mostre",
+  "Assessor Jurídico: vagas 2 sem trecho que as mostre",
+  "Procurador: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Administrador de Empresa: vagas 3 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Redes de Comunicação de Dados: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Analista de Sistema: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Assistente Social: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Bibliotecário: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Cientista Politico: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Contador: vagas 3 sem trecho que as mostre",
+  "Analista Legislativo - Design Gráfico: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Economista: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Profissional de Educação Física: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Engenheiro Civil: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Engenheiro Eletricista: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Enfermeiro: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Fisioterapeuta: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Historiador: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Intérprete de Libras e sinais: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Jornalista: vagas 3 sem trecho que as mostre",
+  "Analista Legislativo - Médico - Ginecologista: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Médico - Cardiologista: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Médico - Urologista: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Médico - Endocrinologista: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Médico - Clinico Geral: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Odontologista: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Pedagogo: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Psicólogo: vagas 1 sem trecho que as mostre",
+  "Analista Legislativo - Programador: vagas 2 sem trecho que as mostre",
+  "Analista Legislativo - Redator: vagas 4 sem trecho que as mostre",
+  "Agente Legislativo - Assistente Técnico Administrativo: vagas 16 sem trecho que as mostre",
+  "Agente Legislativo - TV ALE - Cinegrafista: vagas 2 sem trecho que as mostre",
+  "Agente Legislativo - TV ALE - Produtor de Imagem: vagas 2 sem trecho que as mostre",
+  "Agente Legislativo - TV ALE - Editor: vagas 2 sem trecho que as mostre",
+  "Agente Legislativo - TV ALE - Fotógrafo: vagas 2 sem trecho que as mostre",
+  "Agente Legislativo - Técnico de apoio ao usuário de computadores: vagas 3 sem trecho que as mostre",
+  "Agente Legislativo - Técnico em produção áudio visual: vagas 2 sem trecho que as mostre",
+  "Agente Legislativo - Técnico de manutenção de computadores: vagas 2 sem trecho que as mostre",
+  "Agente Legislativo - Técnico de Rede - Telecomunicações: vagas 2 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 3347,
+  "salarioMax": 30188
+ }
+}

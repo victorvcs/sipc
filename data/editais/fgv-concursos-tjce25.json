@@ -1,0 +1,31 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjce-2a-retificacao-edital-consolidado.pdf",
+ "hash": "842880fe955ba0ef710d1974973a14b727bb64bacc97a2eadc7d70392efa012b",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 35877,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 35.877,27 (trinta e cinco mil, oitocentos e setenta e sete reais e vinte e sete centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 30 sem trecho que as mostre",
+  "Juiz Substituto: escolaridade sem trecho no texto"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35877,
+  "salarioMax": 35877
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-pss-educacao-profissional-e-tecnica-retificado-006.pdf",
+ "hash": "1f0d2bf89873c0364ba7aacac1534b4d0e4fb66137e59db104d7b344ae54d52d",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "DOCENTE PARA A EDUCAÇÃO PROFISSIONAL TÉCNICA DE NÍVEL MÉDIO",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura, graduação ou autorizados conforme edital",
+   "salario": 5565,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "conforme sua habilitação de nível superior e o(s) correspondente(s) componente(s) curricular(es)",
+    "salario": "O valor apresentado do subsídio é de R$ 5.565,00 (cinco mil, quinhentos e sessenta e cinco reais)",
+    "vagas": "destinado à formação de CADASTRO DE RESERVA"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 5565,
+  "salarioMax": 5565
+ }
+}

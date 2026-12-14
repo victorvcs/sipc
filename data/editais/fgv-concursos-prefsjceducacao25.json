@@ -1,0 +1,117 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-sao-jose-dos-campos-educacao-28.01.2026.pdf",
+ "hash": "348f644d739ddc030c2dcffce5069520e1dd514a622098934dd85c4e55aac5a2",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Professor I",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura plena com habilitação para o magistério na educação infantil e nos anos iniciais do Ensino Fundamental",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Artes",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Educação Artística/Arte ou em quaisquer linguagens especificas: artes visuais e plásticas, artes c",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Ciências",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Ciências, ou Licenciatura Plena em Ciências Biológicas",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Educação Física",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Educação Física; Registro no Conselho Regional de Educação Física (CREF/CONFEF)",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Geografia",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Ciências Sociais (Geografia), Estudos Sociais (Geografia) ou Geografia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - História",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Ciências Sociais, Estudos Sociais, História ou Filosofia com habilitação em História",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Inglês",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Letras com habilitação em Inglês",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Matemática",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Matemática ou Licenciatura Plena em Ciências com Habilitação em Matemática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  },
+  {
+   "nome": "Professor II - Português",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena em Letras com habilitação em Língua Portuguesa",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior"
+   }
+  }
+ ],
+ "descartes": [
+  "Professor I: vagas 10 sem trecho que as mostre",
+  "Professor II - Artes: vagas 1 sem trecho que as mostre",
+  "Professor II - Ciências: vagas 1 sem trecho que as mostre",
+  "Professor II - Educação Física: vagas 1 sem trecho que as mostre",
+  "Professor II - Geografia: vagas 1 sem trecho que as mostre",
+  "Professor II - História: vagas 1 sem trecho que as mostre",
+  "Professor II - Inglês: vagas 1 sem trecho que as mostre",
+  "Professor II - Matemática: vagas 1 sem trecho que as mostre",
+  "Professor II - Português: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

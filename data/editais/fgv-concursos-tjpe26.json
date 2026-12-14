@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjpe_edital-31.07.2026-retificado.pdf",
+ "hash": "677cfec30e9c07903944af25c55374e254324187bb2589cb1a9d04f9078109f3",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e 3 anos de atividade jurídica",
+   "salario": 35877,
+   "vagas": 30,
+   "provas": {
+    "escolaridade": "Nível Superior – Direito",
+    "salario": "O valor do subsídio do cargo de Juiz Substituto do Estado de Pernambuco é de R$ 35.877,28",
+    "vagas": "provimento de 30 (trinta) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35877,
+  "salarioMax": 35877
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/dpero-edital-de-abertura-retificado-2a-retificacao-20.03.25.pdf",
+ "hash": "39a508c18d0bf6c213a42bfece7dd8265e1e1c38790f02cf6ba35b3cdfb254c0",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Técnico Administrativo – Classe A",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio ou curso técnico equivalente na área administrativa",
+   "salario": 3568,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio ou curso técnico equivalente, correlacionado com a área administrativa, expedido por instituição de ensino reconhecida pelo órgão competente",
+    "salario": "R$ 3.567,95*"
+   }
+  },
+  {
+   "nome": "Técnico em Informática – Classe A",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio técnico em informática ou ensino médio com curso técnico na área de informática",
+   "salario": 3568,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio técnico em informática ou de curso de ensino médio acrescido de certificado de curso técnico na área de informática, expedido por instituição de ensino reconhecida pelo órgão competente.",
+    "salario": "R$ 3.567,95*"
+   }
+  },
+  {
+   "nome": "Técnico em Contabilidade – Classe A",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio técnico em contabilidade ou ensino médio com curso técnico na área de contabilidade e registro no órgão de ",
+   "salario": 3568,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio técnico equivalente em contabilidade ou de curso de nível médio acrescido de certificado de curso técnico na área de contabilidade, expedido por instituição de ensino reconhecida pelo órgão competente, e registro no órgão de classe.",
+    "salario": "R$ 3.567,95*"
+   }
+  },
+  {
+   "nome": "Técnico em Audiovisual – Classe A",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio técnico em produção de áudio e vídeo ou rádio e TV, ou ensino médio com curso técnico equivalente",
+   "salario": 3568,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio técnico na área de produção de áudio e vídeo ou na área de rádio e TV ou de curso de ensino médio acrescido de certificado de curso técnico na área de produção de áudio e vídeo ou na área de rádio e TV, expedido por instituição de ensino reconhecida pelo órgão competente.",
+    "salario": "R$ 3.567,95*"
+   }
+  },
+  {
+   "nome": "Técnico em Artes Gráficas – Classe A",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio técnico em editoração eletrônica ou ensino médio com curso técnico na área",
+   "salario": 3568,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio técnico na área de editoração eletrônica ou de curso de ensino médio acrescido de certificado de curso técnico na área de editoração eletrônica, expedido por instituição",
+    "salario": "R$ 3.567,95*"
+   }
+  },
+  {
+   "nome": "Técnico em Segurança do Trabalho – Classe A",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio técnico em Segurança do Trabalho ou ensino médio com curso técnico na área e registro no órgão de classe",
+   "salario": 3568,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio técnico equivalente em Segurança do Trabalho ou de curso de nível médio acrescido de certificado de curso técnico na área de Segurança do Trabalho, expedido por instituição de ensino reconhecida pelo órgão competente, e registro no órgão de classe.",
+    "salario": "R$ 3.567,95*"
+   }
+  },
+  {
+   "nome": "Analista em Administração – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Administração e registro no órgão de classe",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Administração, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC), e registro no órgão de classe.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista Jurídico – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Direito",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Direito, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista em Assistência Social – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Serviço Social e registro no órgão de classe",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Serviço Social, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista Contábil – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Ciências Contábeis e registro no órgão de classe",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Ciências Contábeis, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista em Psicologia – Classe A",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista em Comunicação Social (Jornalismo) – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Comunicação Social com habilitação em Jornalismo",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Comunicação Social com habilitação em Jornalismo, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista em Comunicação Social (Publicidade e Propaganda) – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Comunicação Social com habilitação em Publicidade e Propaganda",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Comunicação Social com habilitação em Publicidade e Propaganda, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista em Redação – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado ou Licenciatura em Letras",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado/licenciatura em Letras, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista em Pedagogia – Classe A",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado ou Licenciatura em Pedagogia",
+   "salario": 6770,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado/licenciatura em Pedagogia, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "R$ 6.769,98*"
+   }
+  },
+  {
+   "nome": "Analista de Sistemas – Classe B",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior em áreas de Tecnologia da Informação",
+   "salario": 9105,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior (bacharelado, licenciatura ou tecnólogo) em Análise e Desenvolvimento de Sistemas, Banco de Dados, Big Data, Ciência da Computação, Ciência de Dados, Engenharia da Computação, Engenharia de Software, Gestão da Tecnologia da Informação, Inteligência Artificial, Redes de Computadores, Segurança da Informação, Sistemas de Informação ou na área de Tecnologia da Informação, expedido por instituição de ensino superior reconhecida pelo Ministério da Educação.",
+    "salario": "R$ 9.104,86*"
+   }
+  },
+  {
+   "nome": "Analista Programador – Classe B",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior em áreas de Tecnologia da Informação",
+   "salario": 9105,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior (bacharelado, licenciatura ou tecnólogo) em Análise e Desenvolvimento de Sistemas, Banco de Dados, Big Data, Ciência da Computação, Ciência de Dados, Engenharia da Computação, Engenharia de Software, Gestão da Tecnologia da Informação, Inteligência Artificial, Redes de Computadores, Segurança da Informação, Sistemas de Informação ou na área de Tecnologia da Informação, expedido por instituição de ensino superior reconhecida pelo Ministério da Educação.",
+    "salario": "R$ 9.104,86*"
+   }
+  },
+  {
+   "nome": "Analista de Redes e Comunicação de Dados – Classe B",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior em áreas de Tecnologia da Informação",
+   "salario": 9105,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de nível superior (bacharelado, licenciatura ou tecnólogo) em Análise e Desenvolvimento de Sistemas, Banco de Dados, Big Data, Ciência da Computação, Ciência de Dados, Engenharia da Computação, Engenharia de Software, Gestão da Tecnologia da Informação, Inteligência Artificial, Redes de Computadores, Segurança da Informação, Sistemas de Informação ou na área de Tecnologia da Informação, expedido por instituição de ensino superior reconhecida pelo Ministério da Educação.",
+    "salario": "R$ 9.104,86*"
+   }
+  },
+  {
+   "nome": "Analista em Engenharia Civil – Classe B",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Engenharia Civil e registro no órgão de classe",
+   "salario": 9105,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Engenharia Civil, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe.",
+    "salario": "R$ 9.104,86*"
+   }
+  },
+  {
+   "nome": "Analista em Engenharia Elétrica – Classe B",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Engenharia Elétrica e registro no órgão de classe",
+   "salario": 9105,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de bacharelado em Engenharia Elétrica, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe.",
+    "salario": "R$ 9.104,86*"
+   }
+  }
+ ],
+ "descartes": [
+  "Técnico em Contabilidade – Classe A: vagas 0 sem trecho que as mostre",
+  "Técnico em Audiovisual – Classe A: vagas 0 sem trecho que as mostre",
+  "Técnico em Segurança do Trabalho – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista em Administração – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista Jurídico – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista Contábil – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista em Psicologia – Classe A: escolaridade sem trecho no texto",
+  "Analista em Comunicação Social (Jornalismo) – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista em Comunicação Social (Publicidade e Propaganda) – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista em Redação – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista em Pedagogia – Classe A: vagas 0 sem trecho que as mostre",
+  "Analista de Sistemas – Classe B: vagas 0 sem trecho que as mostre",
+  "Analista de Redes e Comunicação de Dados – Classe B: vagas 0 sem trecho que as mostre",
+  "Analista em Engenharia Civil – Classe B: vagas 0 sem trecho que as mostre",
+  "Analista em Engenharia Elétrica – Classe B: vagas 0 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 3568,
+  "salarioMax": 9105
+ }
+}

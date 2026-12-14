@@ -1,0 +1,101 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01-2026-abertura-do-concurso-publico-crp-05_0.pdf",
+ "hash": "c093f09831853cbe6a2f49eebf41b61929512933fbc4ade217ad008ff2b85f46",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Técnico Administrativo – Nível Superior",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Administração, Ciências Contábeis, Ciências Econômicas ou Psicologia",
+   "salario": 7313,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Instrução: Diploma de conclusão de curso de graduação de nível superior em Administração, Ciências Contábeis, Ciências Econômicas ou Psicologia, expedido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC).",
+    "salario": "Remuneração do Cargo: R$ 7.313,35"
+   }
+  },
+  {
+   "nome": "Contador",
+   "escolaridade": "superior",
+   "requisito": "Superior em Contabilidade e registro no conselho de classe",
+   "salario": 7313,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Instrução: curso de nível superior em Contabilidade e registro no conselho de classe.",
+    "salario": "Remuneração do Cargo: R$ 7.313,35"
+   }
+  },
+  {
+   "nome": "Técnico – Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Tecnologia da Informação ou áreas afins",
+   "salario": 7313,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Instrução: diploma de curso superior de graduação (bacharelado ou curso superior de tecnologia), reconhecido pelo MEC, em um dos seguintes cursos:",
+    "salario": "Remuneração do Cargo: R$ 7.313,35"
+   }
+  },
+  {
+   "nome": "Técnico – Comunicação Social – Nível Superior",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Comunicação Social",
+   "salario": 7313,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Instrução: Graduação de nível superior (bacharelado) em Comunicação Social, com diploma reconhecido pelo Ministério da Educação (MEC).",
+    "salario": "Remuneração do Cargo: R$ 7.313,35"
+   }
+  },
+  {
+   "nome": "Psicóloga(o)",
+   "escolaridade": "superior",
+   "requisito": "Superior em Psicologia e registro ativo no CRP",
+   "salario": 6533,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Instrução: curso de nível superior em Psicologia. Registro ativo no Conselho Regional de Psicologia da 5ª Região – CRP/RJ.",
+    "salario": "Remuneração do Cargo: R$ 6.532,76"
+   }
+  },
+  {
+   "nome": "Agente Administrativo",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio",
+   "salario": 3077,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Instrução: ensino médio.",
+    "salario": "Remuneração do Cargo: R$ 3.077,42"
+   }
+  }
+ ],
+ "descartes": [
+  "Técnico Administrativo – Nível Superior: escolaridade sem trecho no texto",
+  "Técnico Administrativo – Nível Superior: salário 7313.35 sem trecho que o mostre",
+  "Técnico Administrativo – Nível Superior: vagas 5 sem trecho que as mostre",
+  "Contador: escolaridade sem trecho no texto",
+  "Contador: salário 7313.35 sem trecho que o mostre",
+  "Contador: vagas 1 sem trecho que as mostre",
+  "Técnico – Tecnologia da Informação: escolaridade sem trecho no texto",
+  "Técnico – Tecnologia da Informação: salário 7313.35 sem trecho que o mostre",
+  "Técnico – Tecnologia da Informação: vagas 1 sem trecho que as mostre",
+  "Técnico – Comunicação Social – Nível Superior: escolaridade sem trecho no texto",
+  "Técnico – Comunicação Social – Nível Superior: salário 7313.35 sem trecho que o mostre",
+  "Técnico – Comunicação Social – Nível Superior: vagas 1 sem trecho que as mostre",
+  "Psicóloga(o): escolaridade sem trecho no texto",
+  "Psicóloga(o): salário 6532.76 sem trecho que o mostre",
+  "Agente Administrativo: escolaridade sem trecho no texto",
+  "Agente Administrativo: salário 3077.42 sem trecho que o mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 3077,
+  "salarioMax": 7313
+ }
+}

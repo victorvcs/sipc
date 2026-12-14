@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjpr-minuta-edital-de-abertura-cnper-ccicm-fgv-12.12.pdf",
+ "hash": "a14217cca39169bb1d318705f2b84c96954c277cbde4ad2cf3e8050e0d453563",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 34083,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior – Direito",
+    "salario": "R$ 34.083,41 (trinta e quatro mil, oitenta e três reais e quarenta e um centavos)."
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 18 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 34083,
+  "salarioMax": 34083
+ }
+}

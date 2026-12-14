@@ -1,0 +1,41 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjes-notario-edital-01.08.2025-retificado-04.pdf",
+ "hash": "bab1d1584fd535c515622c97245e1fa005c3be0d758e1800620f2946dfaf85a6",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Atividade Notarial e de Registro - Provimento",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito ou 10 anos de função notarial/registro",
+   "salario": null,
+   "vagas": 100,
+   "provas": {
+    "escolaridade": "ter concluído o curso superior de graduação em Direito, em instituição de ensino devidamente reconhecida pelo MEC, até a data da outorga; ou",
+    "vagas": "DESTINADO AO PROVIMENTO DE 100 (CEM) VAGAS PARA PROVIMENTO E 50 (CINQUENTA) VAGAS PARA REMOÇÃO"
+   }
+  },
+  {
+   "nome": "Atividade Notarial e de Registro - Remoção",
+   "escolaridade": "superior",
+   "requisito": "Exercício da atividade notarial ou de registro por mais de 2 anos",
+   "salario": null,
+   "vagas": 50,
+   "provas": {
+    "vagas": "DESTINADO AO PROVIMENTO DE 100 (CEM) VAGAS PARA PROVIMENTO E 50 (CINQUENTA) VAGAS PARA REMOÇÃO",
+    "escolaridade": "Certidão expedida pela Corregedoria-Geral da Justiça do Estado de Espírito Santo que comprove o exercício da atividade notarial ou de registro, por mais de 2 (dois) anos"
+   }
+  }
+ ],
+ "descartes": [
+  "Atividade Notarial e de Registro - Remoção: escolaridade sem trecho no texto"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

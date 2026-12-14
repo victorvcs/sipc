@@ -1,0 +1,31 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_n_01_2026_compilado_ate_a_1_a_retificacao_de_20_07_2026-1.pdf",
+ "hash": "1a7b0a61a3d0cc809206b7bc2e3988245f9e4694914008dfad6c5a8dd1e9055b",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Promotor de Justiça Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 37766,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Bacharel em\nDireito",
+    "salario": "A remuneração inicial será de R$\n37.765,55."
+   }
+  }
+ ],
+ "descartes": [
+  "Promotor de Justiça Substituto: vagas 8 sem trecho que as mostre",
+  "Promotor de Justiça Substituto: escolaridade sem trecho no texto"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37766,
+  "salarioMax": 37766
+ }
+}

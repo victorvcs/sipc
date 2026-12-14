@@ -1,0 +1,720 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-inb-2026-versao-final-retificado-2.pdf",
+ "hash": "68658fee17e328b59c8579c3ba5a1e742f3d129e83237c5cb894b5b20232706a",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Administrador",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Advogado",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Analista de Comércio Exterior",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Analista de Comunicação",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Analista de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Arquivologista",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Auditor",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Biólogo",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Contador",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Economista",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 7221,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 7.221,00"
+   }
+  },
+  {
+   "nome": "Enfermeiro do Trabalho",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Agrônomo/Florestal",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Ambiental",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Civil",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro de Controle e Automação",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro de Minas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro de Produção",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro de Segurança do Trabalho",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Eletricista",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Eletrônico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Geotécnico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Mecânico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Metalurgista",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Nuclear",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Químico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Físico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Geólogo",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Médico do Trabalho",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6233,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 6.233,00"
+   }
+  },
+  {
+   "nome": "Químico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 8374,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "SALÁRIO BASE: R$ 8.374,00"
+   }
+  },
+  {
+   "nome": "Assistente Administrativo",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio completo",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "REQUISITOS: Diploma ou Certificado de conclusão de Curso de Ensino Médio expedido por instituição de ensino",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Inspetor de Guarda",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio e curso de formação de vigilante",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado de conclusão do Ensino Médio Completo, reconhecido pelo Ministério da\nEducação, Secretarias ou Conselhos Estaduais de Educação. Certificado de Curso de Formação de Vigilante",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Desenhista Projetista",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio e curso de qualificação profissional",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "REQUISITOS: Diploma ou Certificado de conclusão de Ensino Médio Completo, reconhecido pelo Ministério da",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Operador de Processos",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado de conclusão do Ensino Médio Completo, reconhecido pelo Ministério da Diploma\nou Certificado de conclusão de Curso de Ensino Médio",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Agrimensura",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico"
+   }
+  },
+  {
+   "nome": "Técnico em Automação",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Edificações",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Eletromecânica",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Eletrônica",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Eletrotécnica",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Enfermagem do Trabalho",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Ferramentaria",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Geologia",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Instrumentação",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Logística",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Mecânica",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Mecânica de Precisão",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Meio Ambiente",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Metalurgia",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Metrologia",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Mineração",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Química",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Radioproteção",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  },
+  {
+   "nome": "Técnico em Segurança do Trabalho",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Médio Técnico"
+   }
+  },
+  {
+   "nome": "Téc em Agrimensura",
+   "escolaridade": "tecnico",
+   "requisito": "Técnico em Agrimensura com registro no conselho",
+   "salario": 3452,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado de habilitação de Técnico de Nível Médio em Agrimensura, expedido por\ninstituição de ensino reconhecida pelo Ministério da Educação",
+    "salario": "SALÁRIO BASE: R$ 3.452,00"
+   }
+  }
+ ],
+ "descartes": [
+  "Administrador: vagas 0 sem trecho que as mostre",
+  "Advogado: vagas 0 sem trecho que as mostre",
+  "Analista de Comércio Exterior: vagas 0 sem trecho que as mostre",
+  "Analista de Comunicação: vagas 0 sem trecho que as mostre",
+  "Analista de Sistemas: vagas 0 sem trecho que as mostre",
+  "Arquivologista: vagas 0 sem trecho que as mostre",
+  "Assistente Social: vagas 0 sem trecho que as mostre",
+  "Auditor: vagas 0 sem trecho que as mostre",
+  "Biólogo: vagas 0 sem trecho que as mostre",
+  "Contador: vagas 0 sem trecho que as mostre",
+  "Economista: vagas 0 sem trecho que as mostre",
+  "Enfermeiro do Trabalho: vagas 0 sem trecho que as mostre",
+  "Engenheiro Agrônomo/Florestal: vagas 0 sem trecho que as mostre",
+  "Engenheiro Ambiental: vagas 0 sem trecho que as mostre",
+  "Engenheiro Civil: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Controle e Automação: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Minas: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Produção: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Segurança do Trabalho: vagas 0 sem trecho que as mostre",
+  "Engenheiro Eletricista: vagas 0 sem trecho que as mostre",
+  "Engenheiro Eletrônico: vagas 0 sem trecho que as mostre",
+  "Engenheiro Geotécnico: vagas 0 sem trecho que as mostre",
+  "Engenheiro Mecânico: vagas 0 sem trecho que as mostre",
+  "Engenheiro Metalurgista: vagas 0 sem trecho que as mostre",
+  "Engenheiro Nuclear: vagas 0 sem trecho que as mostre",
+  "Engenheiro Químico: vagas 0 sem trecho que as mostre",
+  "Físico: vagas 0 sem trecho que as mostre",
+  "Geólogo: vagas 0 sem trecho que as mostre",
+  "Médico do Trabalho: vagas 0 sem trecho que as mostre",
+  "Psicólogo: vagas 0 sem trecho que as mostre",
+  "Químico: vagas 0 sem trecho que as mostre",
+  "Assistente Administrativo: escolaridade sem trecho no texto",
+  "Assistente Administrativo: vagas 0 sem trecho que as mostre",
+  "Inspetor de Guarda: escolaridade sem trecho no texto",
+  "Inspetor de Guarda: vagas 0 sem trecho que as mostre",
+  "Desenhista Projetista: escolaridade sem trecho no texto",
+  "Desenhista Projetista: vagas 0 sem trecho que as mostre",
+  "Operador de Processos: escolaridade sem trecho no texto",
+  "Operador de Processos: vagas 0 sem trecho que as mostre",
+  "Técnico em Agrimensura: vagas 0 sem trecho que as mostre",
+  "Técnico em Automação: vagas 0 sem trecho que as mostre",
+  "Técnico em Edificações: vagas 0 sem trecho que as mostre",
+  "Técnico em Eletromecânica: vagas 0 sem trecho que as mostre",
+  "Técnico em Eletrônica: vagas 0 sem trecho que as mostre",
+  "Técnico em Eletrotécnica: vagas 0 sem trecho que as mostre",
+  "Técnico em Enfermagem do Trabalho: vagas 0 sem trecho que as mostre",
+  "Técnico em Ferramentaria: vagas 0 sem trecho que as mostre",
+  "Técnico em Geologia: vagas 0 sem trecho que as mostre",
+  "Técnico em Instrumentação: vagas 0 sem trecho que as mostre",
+  "Técnico em Logística: vagas 0 sem trecho que as mostre",
+  "Técnico em Mecânica: vagas 0 sem trecho que as mostre",
+  "Técnico em Mecânica de Precisão: vagas 0 sem trecho que as mostre",
+  "Técnico em Meio Ambiente: vagas 0 sem trecho que as mostre",
+  "Técnico em Metalurgia: vagas 0 sem trecho que as mostre",
+  "Técnico em Metrologia: vagas 0 sem trecho que as mostre",
+  "Técnico em Mineração: vagas 0 sem trecho que as mostre",
+  "Técnico em Química: vagas 0 sem trecho que as mostre",
+  "Técnico em Radioproteção: vagas 0 sem trecho que as mostre",
+  "Técnico em Segurança do Trabalho: vagas 0 sem trecho que as mostre",
+  "Administrador: vagas 0 sem trecho que as mostre",
+  "Advogado: vagas 0 sem trecho que as mostre",
+  "Analista de Comércio Exterior: vagas 0 sem trecho que as mostre",
+  "Analista de Comunicação: vagas 0 sem trecho que as mostre",
+  "Analista de Sistemas: vagas 0 sem trecho que as mostre",
+  "Arquivologista: vagas 0 sem trecho que as mostre",
+  "Assistente Administrativo: vagas 0 sem trecho que as mostre",
+  "Assistente Social: vagas 0 sem trecho que as mostre",
+  "Auditor: vagas 0 sem trecho que as mostre",
+  "Biólogo: vagas 0 sem trecho que as mostre",
+  "Contador: vagas 0 sem trecho que as mostre",
+  "Desenhista Projetista: vagas 0 sem trecho que as mostre",
+  "Economista: vagas 0 sem trecho que as mostre",
+  "Enfermeiro do Trabalho: vagas 0 sem trecho que as mostre",
+  "Engenheiro Agrônomo/Florestal: vagas 0 sem trecho que as mostre",
+  "Engenheiro Ambiental: vagas 0 sem trecho que as mostre",
+  "Engenheiro Civil: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Controle e Automação: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Minas: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Produção: vagas 0 sem trecho que as mostre",
+  "Engenheiro de Segurança do Trabalho: vagas 0 sem trecho que as mostre",
+  "Engenheiro Eletricista: vagas 0 sem trecho que as mostre",
+  "Engenheiro Eletrônico: vagas 0 sem trecho que as mostre",
+  "Engenheiro Geotécnico: vagas 0 sem trecho que as mostre",
+  "Engenheiro Mecânico: vagas 0 sem trecho que as mostre",
+  "Engenheiro Metalurgista: vagas 0 sem trecho que as mostre",
+  "Engenheiro Nuclear: vagas 0 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 3452,
+  "salarioMax": 8374
+ }
+}

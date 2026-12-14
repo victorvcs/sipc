@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/trf1-edital-retificado-1a-retificacao.pdf",
+ "hash": "0784c53377609c38acda5c69df6cbbb536c3e9933286e704d3cd32fc57c11bd6",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Federal Substituto / Juíza Federal Substituta",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 37766,
+   "vagas": 50,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 37.765,55 (trinta e sete mil, setecentos e sessenta e cinco reais e cinquenta e cinco centavos)",
+    "vagas": "50 (cinquenta) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37766,
+  "salarioMax": 37766
+ }
+}

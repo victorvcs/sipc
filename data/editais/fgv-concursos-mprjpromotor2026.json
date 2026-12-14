@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-xxxix-concurso.pdf",
+ "hash": "a42655899f7c0dcb5aef49164d7b2c0cbd6f7e6ede663fadb31887096b8aad62",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Promotor de Justiça Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e 3 anos de atividade jurídica",
+   "salario": 37766,
+   "vagas": 57,
+   "provas": {
+    "escolaridade": "II - ser bacharel(a) em Direito, tendo concluído o curso em escola oficial ou reconhecida;",
+    "salario": "O subsídio do cargo de Promotor de Justiça Substituto, na data da publicação deste Edital, é de R$ 37.765,53 (trinta e sete mil, setecentos e sessenta e cinco reais e cinquenta e três centavos).",
+    "vagas": "de 57 (cinquenta e sete) cargos vagos em toda a carreira, sendo 10 (dez) na classe inicial"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37766,
+  "salarioMax": 37766
+ }
+}

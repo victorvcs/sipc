@@ -36,6 +36,17 @@ test('salário em tabela: trecho só com o valor vale se o valor estiver no text
   assert.equal(falso.cargos[0].salario, null);
 });
 
+test('salário em tabela sem "R$" vale com centavos; vagas e ano não viram salário (MPES)', () => {
+  const texto = 'Nível Superior Agente Técnico Todas 7.312,44\nAdministrativa 13 2 4 1 20 em 2026';
+  const ok = E.validarEdital({ cargos: [{ nome: 'Agente Técnico', salario: 7312.44, trechoSalario: '7.312,44' }] }, texto);
+  assert.equal(ok.cargos[0].salario, 7312);
+  const longo = E.validarEdital({ cargos: [{ nome: 'Agente Técnico', salario: 7312.44, trechoSalario: 'Nível Superior Agente Técnico Todas 7.312,44' }] }, texto);
+  assert.equal(longo.cargos[0].salario, 7312);
+  assert.deepEqual(E.valoresEmReais('Administrativa 13 2 4 1 20 em 2026'), []);
+  const fora = E.validarEdital({ cargos: [{ nome: 'Agente Técnico', salario: 8000, trechoSalario: '8.000,00' }] }, texto);
+  assert.equal(fora.cargos[0].salario, null);
+});
+
 test('edital grande: divide em partes na ordem e junta os cargos sem repetir', async () => {
   const relevante = n => `DOS CARGOS requisitos vencimento R$ 1.000,00 vagas perfil ${n} ` + 'x'.repeat(900);
   const pags = ['Capa', relevante(1), relevante(2), 'CONTEÚDO PROGRAMÁTICO conhecimentos básicos', relevante(3)];

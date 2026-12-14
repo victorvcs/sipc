@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/trf6-edital-de-abertura_0.pdf",
+ "hash": "2f1a4be12a6f53acbec63eb965d2b1febf04fd25c66e8f7358752864a7dc14bc",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Federal Substituto / Juíza Federal Substituta",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito com 3 anos de atividade jurídica",
+   "salario": 37766,
+   "vagas": 28,
+   "provas": {
+    "escolaridade": "Nível Superior – Direito",
+    "salario": "R$ 37.765,55 (trinta e sete mil, setecentos e sessenta e cinco reais e cinquenta e cinco centavos)",
+    "vagas": "28 (vinte e oito) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 37766,
+  "salarioMax": 37766
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjap.versao-final.13.11.pdf",
+ "hash": "2399c28a32da6894ff58e66d04149b5bd221300ed25756fccd0550495d2eda99",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz de Direito Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e exercício de atividade jurídica por 3 anos",
+   "salario": 35877,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior – Direito",
+    "salario": "R$ 35.877,27 (trinta e cinco mil, oitocentos e setenta e sete reais e vinte e sete centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz de Direito Substituto: vagas 15 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35877,
+  "salarioMax": 35877
+ }
+}

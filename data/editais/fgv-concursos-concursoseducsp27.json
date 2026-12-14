@@ -1,0 +1,40 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_pefm_2027_retificado_02-25.11.2026.pdf",
+ "hash": "c4d67ce9e703482b12c16865959c73b5da9827c5e0fc82b21f9b06ebe928ff20",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Professor de Ensino Fundamental e Médio – PEFM",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura Plena",
+   "salario": 3478,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "O ingresso no cargo dar-se-á na referência inicial da Tabela de Subsídio, correspondente à formação em Licenciatura Plena.",
+    "salario": "I – Jornada Completa de Trabalho Docente, de 25 horas semanais: R$ 3.478,13 (três mil, quatrocentos e setenta e oito reais e treze centavos); e"
+   }
+  }
+ ],
+ "descartes": [
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 5000 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 449 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 138 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 106 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 415 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 452 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 320 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 430 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 1197 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 1262 sem trecho que as mostre",
+  "Professor de Ensino Fundamental e Médio – PEFM: vagas 231 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 3478,
+  "salarioMax": 3478
+ }
+}

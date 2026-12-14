@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-prefeitura-de-salvador-2026-guarda-retificado-2.pdf",
+ "hash": "150a60db698d741df7fa3004c777839f8c96fd79ab6aa344931bf27e6964b81e",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Guarda Civil Municipal – GCM 3ª Classe",
+   "escolaridade": "medio",
+   "requisito": "Nível Médio",
+   "salario": 1773,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 1.773,21"
+   }
+  }
+ ],
+ "descartes": [
+  "Guarda Civil Municipal – GCM 3ª Classe: vagas 50 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio"
+  ],
+  "salarioMin": 1773,
+  "salarioMax": 1773
+ }
+}

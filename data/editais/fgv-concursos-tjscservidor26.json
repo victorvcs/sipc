@@ -1,0 +1,175 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado.pdf",
+ "hash": "a7c7b404a65bc5144094d37d0f8f5a876fa9612e22d431685e7ae7d3ac18aa60",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista Administrativo",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Analista Contábil-Econômico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Analista Jurídico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Analista de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Arquiteto",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Enfermeiro",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Engenheiro Civil",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Engenheiro Eletricista",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Médico",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Oficial de Justiça e Avaliador",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 10388,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "10.388,29"
+   }
+  },
+  {
+   "nome": "Técnico Judiciário Auxiliar",
+   "escolaridade": "medio",
+   "requisito": "",
+   "salario": 6035,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições dos cargos)",
+    "salario": "6.034,81"
+   }
+  }
+ ],
+ "descartes": [
+  "Analista Administrativo: vagas 0 sem trecho que as mostre",
+  "Analista Contábil-Econômico: vagas 1 sem trecho que as mostre",
+  "Analista Jurídico: vagas 0 sem trecho que as mostre",
+  "Analista de Sistemas: vagas 0 sem trecho que as mostre",
+  "Arquiteto: vagas 0 sem trecho que as mostre",
+  "Assistente Social: vagas 0 sem trecho que as mostre",
+  "Enfermeiro: vagas 0 sem trecho que as mostre",
+  "Engenheiro Civil: vagas 0 sem trecho que as mostre",
+  "Engenheiro Eletricista: vagas 0 sem trecho que as mostre",
+  "Médico: vagas 0 sem trecho que as mostre",
+  "Oficial de Justiça e Avaliador: vagas 0 sem trecho que as mostre",
+  "Psicólogo: vagas 0 sem trecho que as mostre",
+  "Técnico Judiciário Auxiliar: vagas 0 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 6035,
+  "salarioMax": 10388
+ }
+}

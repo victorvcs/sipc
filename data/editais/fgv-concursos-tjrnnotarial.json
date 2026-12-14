@@ -1,0 +1,38 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjrn-notario-edital-retificado-28.09.26.pdf",
+ "hash": "cfea174741188e81e56fa1a13806c0a1acde3a183ebeb985211471df15a3ef86",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Titular de Serviços Notariais e de Registro (Provimento)",
+   "escolaridade": "superior",
+   "requisito": "Superior em Direito ou 10 anos em serviço notarial/registro",
+   "salario": null,
+   "vagas": 59,
+   "provas": {
+    "escolaridade": "ter concluído o curso superior de graduação em Direito, em instituição de ensino devidamente reconhecida pelo MEC, até a data da outorga; ou\nb) ter exercido função em serviço notarial ou de registro por 10 (dez) anos completos ou mais, até a data da primeira publicação deste Edital no Diário da Justiça Eletrônico do Estado do Rio Grande do Norte.",
+    "vagas": "59 vagas para provimento"
+   }
+  },
+  {
+   "nome": "Titular de Serviços Notariais e de Registro (Remoção)",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": 30,
+   "provas": {
+    "vagas": "30 vagas para remoção"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

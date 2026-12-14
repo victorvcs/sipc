@@ -79,8 +79,11 @@ export function pedidoEdital(texto, nomesJaLidos = []) {
   };
 }
 
-// "R$ 7.526,14" -> 7526.14 (todos os valores do trecho).
-export const valoresEmReais = t => [...String(t || '').matchAll(/R\$\s*([\d.]+(?:,\d{2})?)/g)].map(m => Number(m[1].replace(/\./g, '').replace(',', '.')));
+// "R$ 7.526,14" -> 7526.14 (todos os valores do trecho). Tabela de edital às
+// vezes traz o valor sem "R$" ("7.312,44", MPES e NAV Brasil): vale também,
+// desde que tenha centavos, para não confundir com número de vagas ou ano.
+export const valoresEmReais = t => [...String(t || '').matchAll(/R\$\s*([\d.]+(?:,\d{2})?)|(?<![\d.,])(\d{1,3}(?:\.\d{3})*,\d{2})(?![\d,])/g)]
+  .map(m => Number((m[1] || m[2]).replace(/\./g, '').replace(',', '.')));
 
 // Mantém só o que tem prova no texto. Devolve também o que caiu, para o teste.
 export function validarEdital(o, texto) {
@@ -95,7 +98,7 @@ export function validarEdital(o, texto) {
     const sal = Number(c.salario);
     // Em tabela, o trecho costuma ser só o valor ("R$ 7.526,14"): curto demais
     // para trechoNoTexto, então basta o valor aparecer igual no texto.
-    const curto = /^R\$\s*[\d.]+,\d{2}$/.test(String(c.trechoSalario || '').trim()) && normalizar(texto).includes(normalizar(c.trechoSalario.trim()));
+    const curto = /^(R\$\s*)?\d{1,3}(\.\d{3})*,\d{2}$/.test(String(c.trechoSalario || '').trim()) && normalizar(texto).includes(normalizar(c.trechoSalario.trim()));
     if (sal > 0 && c.trechoSalario && (curto || trechoNoTexto(c.trechoSalario, texto)) &&valoresEmReais(c.trechoSalario).some(v => Math.abs(v - sal) < 1)) {
       item.salario = Math.round(sal); item.provas.salario = c.trechoSalario;
     } else if (sal > 0) descartes.push(`${nome}: salário ${sal} sem trecho que o mostre`);

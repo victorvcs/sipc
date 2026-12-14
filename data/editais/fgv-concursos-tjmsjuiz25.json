@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjms-juiz-edital-de-abertura-13.08.pdf",
+ "hash": "86f545665c1df2df65ef84a90bdfb04fc708ac5eb5969c094099937bf833bef1",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 32290,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$32.289,54 (Trinta e dois mil, duzentos e oitenta e nove reais e cinquenta e quatro centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 15 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 32290,
+  "salarioMax": 32290
+ }
+}

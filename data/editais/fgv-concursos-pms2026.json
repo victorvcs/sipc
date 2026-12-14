@@ -1,0 +1,174 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-preliminar-pref-salvador-prof-e-coordenador-academico-01.2026-ret3.pdf",
+ "hash": "25d8978cde1bc3d4e5c2a461458b3c7eb2cd2a40460812775db62e58c11a1dd3",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Coordenador Pedagógico",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 5131,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$5.130,63"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Educação Infantil ao 5º ano",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Educação Física",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior e registro no Conselho de Classe",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Língua Estrangeira Inglês",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Educação Artística / Dança",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Educação Artística / Teatro",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Educação Artística / Música",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Educação Artística / Artes Plásticas",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Matemática",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Língua Portuguesa",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - História",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Geografia",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  },
+  {
+   "nome": "Professor Municipal - Ciências Físicas e Biológicas",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 2565,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Conforme o Anexo II (requisitos e atribuições do cargo)",
+    "salario": "R$ 2.565,32"
+   }
+  }
+ ],
+ "descartes": [
+  "Coordenador Pedagógico: vagas 60 sem trecho que as mostre",
+  "Professor Municipal - Educação Infantil ao 5º ano: vagas 31 sem trecho que as mostre",
+  "Professor Municipal - Educação Física: vagas 6 sem trecho que as mostre",
+  "Professor Municipal - Língua Estrangeira Inglês: vagas 5 sem trecho que as mostre",
+  "Professor Municipal - Educação Artística / Dança: vagas 3 sem trecho que as mostre",
+  "Professor Municipal - Educação Artística / Teatro: vagas 3 sem trecho que as mostre",
+  "Professor Municipal - Educação Artística / Música: vagas 3 sem trecho que as mostre",
+  "Professor Municipal - Educação Artística / Artes Plásticas: vagas 3 sem trecho que as mostre",
+  "Professor Municipal - Matemática: vagas 2 sem trecho que as mostre",
+  "Professor Municipal - Língua Portuguesa: vagas 2 sem trecho que as mostre",
+  "Professor Municipal - História: vagas 1 sem trecho que as mostre",
+  "Professor Municipal - Geografia: vagas 2 sem trecho que as mostre",
+  "Professor Municipal - Ciências Físicas e Biológicas: vagas 3 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 2565,
+  "salarioMax": 5131
+ }
+}

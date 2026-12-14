@@ -1,0 +1,53 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/copia-1-de-edital-01-2026-pcpr-publicacao.docx.pdf",
+ "hash": "475b4bd7025d47074c366a1e35e0511045dd84904719245e95c7fd061f35efdb",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Delegado de Polícia",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e 3 anos de atividade jurídica ou policial",
+   "salario": 26876,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Para o exercício do cargo de Delegado de Polícia exige-se o bacharelado em Direito e a",
+    "salario": "R$ 26.876,48 - decorrente do subsídio inicial bruto de R$ 26.000,00 para o cargo de",
+    "vagas": "Cadastro de\nReserva"
+   }
+  },
+  {
+   "nome": "Agente de Polícia Judiciária",
+   "escolaridade": "superior",
+   "requisito": "Curso superior completo em qualquer área de graduação",
+   "salario": 9008,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Os cargos de Agente de Polícia Judiciária e Papiloscopista Policial são técnico-científicos, de\nnível superior",
+    "salario": "R$ 9.007,67 - decorrente do subsídio inicial bruto de R$ 8.131,19 para o cargo de",
+    "vagas": "Cadastro de\nReserva"
+   }
+  },
+  {
+   "nome": "Papiloscopista Policial",
+   "escolaridade": "superior",
+   "requisito": "Curso superior completo em qualquer área de graduação",
+   "salario": 9008,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "Os cargos de Agente de Polícia Judiciária e Papiloscopista Policial são técnico-científicos, de\nnível superior",
+    "salario": "R$ 9.007,67 - decorrente do subsídio inicial bruto de R$ 8.131,19 para o cargo de",
+    "vagas": "Cadastro de\nReserva"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 9008,
+  "salarioMax": 26876
+ }
+}

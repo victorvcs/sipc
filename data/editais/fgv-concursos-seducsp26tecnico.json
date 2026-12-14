@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-pss-seduc-sp-tecnico_retificado-03.pdf",
+ "hash": "a16ba1cd8a0b3fc71c895031eabc514c88eed981c99f0d2885eee575a45c80d4",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Docente da Educação Profissional Técnica de Ensino Médio",
+   "escolaridade": "superior",
+   "requisito": "Habilitação de nível superior e componente curricular correspondente",
+   "salario": 5565,
+   "vagas": 0,
+   "provas": {
+    "escolaridade": "observada a respectiva habilitação de nível superior e o(s) correspondente(s) componente(s) curricular(es)",
+    "salario": "O valor do subsídio correspondente à Jornada Ampliada de Trabalho Docente, de 40 (quarenta) horas semanais, é de R$ 5.565,00 (cinco mil, quinhentos e sessenta e cinco reais)",
+    "vagas": "destina-se à formação de cadastro reserva de docentes à contratação temporária"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 5565,
+  "salarioMax": 5565
+ }
+}

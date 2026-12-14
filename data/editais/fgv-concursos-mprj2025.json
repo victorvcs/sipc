@@ -1,0 +1,78 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-01.2025-apos-retificacao-no-3.pdf",
+ "hash": "dc2c5053bade6f79fb08be1487b13b6cbebde9534bba6a0c8be3f26466db1b6a",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista do Ministério Público – Área: Administrativa",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 9535,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "NÍVEL SUPERIOR",
+    "salario": "R$ 9.534,57"
+   }
+  },
+  {
+   "nome": "Analista do Ministério Público – Área Administrativa – Especialização Profissional: Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 9535,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "NÍVEL SUPERIOR",
+    "salario": "R$ 9.534,57"
+   }
+  },
+  {
+   "nome": "Analista do Ministério Público – Área: Processual",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior",
+   "salario": 9535,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "NÍVEL SUPERIOR",
+    "salario": "R$ 9.534,57"
+   }
+  },
+  {
+   "nome": "Técnico do Ministério Público – Área Administrativa",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5853,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.853,42"
+   }
+  },
+  {
+   "nome": "Técnico do Ministério Público – Área: Notificação e Atos Intimatórios",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5853,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 5.853,42"
+   }
+  }
+ ],
+ "descartes": [
+  "Analista do Ministério Público – Área: Administrativa: vagas 10 sem trecho que as mostre",
+  "Analista do Ministério Público – Área Administrativa – Especialização Profissional: Tecnologia da Informação: vagas 8 sem trecho que as mostre",
+  "Analista do Ministério Público – Área: Processual: vagas 14 sem trecho que as mostre",
+  "Técnico do Ministério Público – Área Administrativa: escolaridade sem trecho no texto",
+  "Técnico do Ministério Público – Área Administrativa: vagas 54 sem trecho que as mostre",
+  "Técnico do Ministério Público – Área: Notificação e Atos Intimatórios: escolaridade sem trecho no texto",
+  "Técnico do Ministério Público – Área: Notificação e Atos Intimatórios: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 5853,
+  "salarioMax": 9535
+ }
+}

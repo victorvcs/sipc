@@ -1,0 +1,402 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-abertura-cprm_24_11_25_.pdf",
+ "hash": "741df4e7a43c8c15811cf936fa1c9a74af2bf3d1844ae5c80a0560d83f062fb0",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Pesquisador",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 10577,
+   "vagas": 115,
+   "provas": {
+    "salario": "A remuneração inicial para o cargo de Pesquisador é de R$ 10.577,48",
+    "vagas": "destinado ao provimento de 115 (cento e quinze) vagas para os cargos de Pesquisador, Analista e Técnico em Geociências"
+   }
+  },
+  {
+   "nome": "Analista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 8991,
+   "vagas": 115,
+   "provas": {
+    "salario": "para Analista é de R$8.990,93",
+    "vagas": "destinado ao provimento de 115 (cento e quinze) vagas para os cargos de Pesquisador, Analista e Técnico em Geociências"
+   }
+  },
+  {
+   "nome": "Técnico em Geociências",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 4443,
+   "vagas": 115,
+   "provas": {
+    "salario": "para Técnico é de R$ 4.442,68",
+    "vagas": "destinado ao provimento de 115 (cento e quinze) vagas para os cargos de Pesquisador, Analista e Técnico em Geociências"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Engenharia Ambiental",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia Ambiental ou Tecnologia em Gestão Ambiental e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia Ambiental"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Geologia/ Levantamento Geológico e de Recursos Minerais",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Geologia ou Engenharia Geológica e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Geologia"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Geologia/Ordenamento Territorial/Área de Risco",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Geologia ou Engenharia Geológica, registro no órgão de classe e experiência mínima de um ano",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Geologia"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Geologia/ Sedimentologia, Estratigrafia e Análise tectônica de Bacias Sedimentares",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Geologia ou Engenharia Geológica e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Geologia"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Hidrogeologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Geologia, Engenharia Geológica ou Engenharia de Minas",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Geologia"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Hidrologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia"
+   }
+  },
+  {
+   "nome": "Pesquisador em Geociências - Paleontologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Geologia ou Ciências Biológicas, Mestrado ou Doutorado e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Geologia"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Administração",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Administração e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Administração"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Análise e Desenvolvimento de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Análise e Desenvolvimento de Sistemas, Ciência da Computação, Sistemas de Informação ou Engenharia de Softw",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Análise"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Arquitetura",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Arquitetura e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Arquitetura"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Arquivologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Arquivologia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Arquivologia"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Biblioteconomia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Biblioteconomia e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Biblioteconomia"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Biologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Biologia, registro no órgão de classe e 2 anos de experiência",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Biologia"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Cartografia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia Cartográfica, Engenharia de Agrimensura ou afins e registro no órgão de classe",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia Cartográfica"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Comunicação - Produção e divulgação de conteúdo textual",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Comunicação Organizacional, Comunicação Social, Jornalismo, Rádio e TV, Publicidade e Propaganda, Marketing",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Comunicação Organizacional"
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Comunicação - Produção e divulgação de conteúdo visual/gráfico",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Design Gráfico, Design Digital, Web design, Desenho industrial, editoração, comunicação social, comunicação",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Design Gráfico, Design Digital, Web design, Desenho industrial, editoração, comunicação social, comunicação organizacional, publicidade e propaganda, jornalismo, marketing, marketing digital, tecnologia da informação, fornecido por instituição de ensino superior reconhecida pelo MEC."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Comunicação - Produção e divulgação de conteúdo audiovisual",
+   "escolaridade": "superior",
+   "requisito": "Graduação em audiovisual, cinema, design, fotografia, comunicação social, comunicação organizacional, publicidade e prop",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em audiovisual, cinema, design, fotografia, comunicação social, comunicação organizacional, publicidade e propaganda, rádio e tv, jornalismo, marketing, fornecido por instituição de ensino superior reconhecida pelo MEC."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Conservação e Restauração",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Conservação e Restauração ou Museologia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Conservação e Restauração ou Museologia, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe, no caso da Museologia."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Ciências Contábeis",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Ciências Contábeis, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Design Gráfico",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Comunicação Visual, Design, Design Gráfico ou de Produto ou Artes Visuais",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Comunicação Visual, Design, Design Gráfico ou de Produto ou Artes Visuais fornecido por instituição de ensino superior reconhecida pelo MEC."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Direito",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Direito",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Direito, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Educação",
+   "escolaridade": "superior",
+   "requisito": "Graduação em pedagogia, humanidades, licenciatura em geociências e educação ambiental ou licenciatura em ciências natura",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Curso de graduação completo (Bacharelado ou Licenciatura) nas áreas de pedagogia ou humanidades (história, geografia, ciências sociais, letras, filosofia ou psicologia) ou licenciatura em geociências e educação ambiental ou licenciatura em ciências naturais, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe, quando houver."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Engenharia Agronômica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia Agronômica ou Engenharia Florestal e 2 anos de experiência",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia Agronômica ou Engenharia Florestal, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe com pelo menos 2 anos de experiência em trabalhos de recuperação de áreas degradadas, valendo estágios por igual período."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Engenharia Elétrica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia Elétrica",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia Elétrica, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Engenharia Eletrônica",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia Eletrônica ou Engenharia Mecatrônica",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia Eletrônica ou Engenharia Mecatrônica, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Engenharia Civil",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Engenharia Civil",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Engenharia Civil, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Física",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Física ou Engenharia Física e 2 anos de experiência",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Física ou Engenharia Física, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe e comprovação de pelo menos 2 anos de experiência em operação de equipamentos analíticos, valendo estágios por igual período."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Geografia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Geografia e 1 ano de experiência",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Geografia, fornecido por instituição de ensino superior reconhecida pelo MEC, acrescido de registro no órgão de classe e experiência mínima comprovada de um ano em mapeamento geomorfológico, valendo experiência em estágios."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Geoprocessamento",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Tecnologia em Análise e Desenvolvimento de Sistemas, Geoprocessamento, Ciência de Dados, Ciência da Computa",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Tecnologia em Análise e Desenvolvimento de Sistemas ou Geoprocessamento ou Bacharelado em Ciência de Dados, Ciência da Computação ou Sistemas de Informação, fornecido por instituição de ensino superior reconhecida pelo MEC."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Letras",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Letras ou Linguística",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Letras, em Letras com habilitação em Português e Inglês ou Linguística, fornecido por instituição de ensino superior reconhecida pelo MEC."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Museologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Museologia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Museologia, fornecido por instituição de ensino superior reconhecida pelo MEC e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Analista em Geociências - Química",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Química, Engenharia Química ou Químico Industrial",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Química, Engenharia Química ou Químico Industrial, fornecido por instituição de ensino superior reconhecida pelo MEC, e registro no órgão de classe."
+   }
+  },
+  {
+   "nome": "Téc em Geociências - Assistente Administrativo",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio completo",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio."
+   }
+  },
+  {
+   "nome": "Técnico em Geociências - Técnico em Geologia/Mineração",
+   "escolaridade": "tecnico",
+   "requisito": "Nível médio técnico em Técnico em Mineração ou em Geologia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de nível médio técnico (antigo segundo grau profissionalizante) em Técnico em Mineração ou em Geologia, expedido por instituição de ensino reconhecida pelo órgão competente, e registro no respectivo órgão de classe."
+   }
+  },
+  {
+   "nome": "Técnico em Geociências - Técnico de Hidrologia",
+   "escolaridade": "tecnico",
+   "requisito": "Curso técnico em Meio Ambiente, Edificações, Mineração, Geologia, Agrimensura, Topografia, Hidrologia, Agrícola, Saneame",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão de curso de ensino médio técnico nas áreas de Meio Ambiente, Edificações, Mineração, Geologia, Agrimensura, Topografia, Hidrologia, Agrícola, Saneamento ou certificado de conclusão de nível médio (antigo segundo grau) expedido por instituição de ensino reconhecido pelo órgão competente, acrescido, neste último caso, de experiência mínima de pelo menos 2 anos em trabalhos em Hidrometria, valendo estágios por igual período e, para os dois casos, Carteira Nacional de Habilitação do tipo B, C, D ou E."
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 4443,
+  "salarioMax": 10577
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/3a-retificacao-tce-pe-edital-de-abertura-17.07.2025.pdf",
+ "hash": "d1b50644252f0233cd9ea7e6d8ef753a00aafb21e6e6af160d521a92309e5532",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auditor de Controle Externo - Contas Públicas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 27731,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 27.731,32"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo - Contas Públicas de Saúde",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 27731,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 27.731,32"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo - Obras Públicas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 27731,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 27.731,32"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo - Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 27731,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 27.731,32"
+   }
+  },
+  {
+   "nome": "Analista de Controle Externo - Contas Públicas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 23775,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 23.775,15"
+   }
+  },
+  {
+   "nome": "Analista de Controle Externo - Obras Públicas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 23775,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 23.775,15"
+   }
+  },
+  {
+   "nome": "Analista de Controle Externo - Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 23775,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 23.775,15"
+   }
+  },
+  {
+   "nome": "Analista de Gestão - Julgamento",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 17420,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 17.419,63"
+   }
+  },
+  {
+   "nome": "Analista de Gestão - Administração",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 17420,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 17.419,63"
+   }
+  },
+  {
+   "nome": "Procurador do Tribunal de Contas",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 35937,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "CARGOS DE PROVIMENTO EFETIVO, DE NÍVEL SUPERIOR",
+    "salario": "R$ 35.937,32"
+   }
+  }
+ ],
+ "descartes": [
+  "Auditor de Controle Externo - Contas Públicas: vagas 8 sem trecho que as mostre",
+  "Auditor de Controle Externo - Contas Públicas de Saúde: vagas 5 sem trecho que as mostre",
+  "Auditor de Controle Externo - Obras Públicas: vagas 3 sem trecho que as mostre",
+  "Auditor de Controle Externo - Tecnologia da Informação: vagas 4 sem trecho que as mostre",
+  "Analista de Controle Externo - Contas Públicas: vagas 10 sem trecho que as mostre",
+  "Analista de Controle Externo - Obras Públicas: vagas 6 sem trecho que as mostre",
+  "Analista de Controle Externo - Tecnologia da Informação: vagas 4 sem trecho que as mostre",
+  "Analista de Gestão - Julgamento: vagas 8 sem trecho que as mostre",
+  "Analista de Gestão - Administração: vagas 9 sem trecho que as mostre",
+  "Procurador do Tribunal de Contas: vagas 2 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 17420,
+  "salarioMax": 35937
+ }
+}

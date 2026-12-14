@@ -1,0 +1,153 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-final-21.08.pdf",
+ "hash": "b65b0be0f83eb29e197a1fc2ff0c927ce45761a3c33c576366a8f151d25087cc",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Advogado",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 6363,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "R$ 6.362,82"
+   }
+  },
+  {
+   "nome": "Administrador",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 5500,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "R$ 5.500,00"
+   }
+  },
+  {
+   "nome": "Arquiteto",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 9331,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "R$ 9.331,31"
+   }
+  },
+  {
+   "nome": "Contador",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 5968,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "R$ 5.968,32"
+   }
+  },
+  {
+   "nome": "Engenheiro Civil",
+   "escolaridade": "superior",
+   "requisito": "",
+   "salario": 12002,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior",
+    "salario": "R$ 12.002,00"
+   }
+  },
+  {
+   "nome": "Técnico de Segurança do Trabalho",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3603,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Médio Técnico",
+    "salario": "R$ 3.602,63"
+   }
+  },
+  {
+   "nome": "Técnico Contábil",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3839,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Médio Técnico",
+    "salario": "R$ 3.838,65"
+   }
+  },
+  {
+   "nome": "Técnico em Estradas",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3737,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Médio Técnico",
+    "salario": "R$ 3.737,10"
+   }
+  },
+  {
+   "nome": "Técnico em Geoprocessamento",
+   "escolaridade": "tecnico",
+   "requisito": "",
+   "salario": 3995,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Médio Técnico",
+    "salario": "R$ 3.995,00"
+   }
+  },
+  {
+   "nome": "Assistente Administrativo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 2300,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 2.300,40"
+   }
+  },
+  {
+   "nome": "Agente da Autoridade de Trânsito",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio e CNH A e/ou B",
+   "salario": 3477,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 3.476,77",
+    "escolaridade": "Diploma de conclusão do Ensino Médio, devidamente registrado, emitido por instituição de ensino reconhecida pelo Ministério da Educação"
+   }
+  }
+ ],
+ "descartes": [
+  "Advogado: vagas 1 sem trecho que as mostre",
+  "Administrador: vagas 1 sem trecho que as mostre",
+  "Arquiteto: vagas 1 sem trecho que as mostre",
+  "Contador: vagas 1 sem trecho que as mostre",
+  "Engenheiro Civil: vagas 1 sem trecho que as mostre",
+  "Técnico de Segurança do Trabalho: vagas 1 sem trecho que as mostre",
+  "Técnico Contábil: vagas 1 sem trecho que as mostre",
+  "Técnico em Estradas: vagas 1 sem trecho que as mostre",
+  "Técnico em Geoprocessamento: vagas 1 sem trecho que as mostre",
+  "Assistente Administrativo: escolaridade sem trecho no texto",
+  "Assistente Administrativo: vagas 0 sem trecho que as mostre",
+  "Agente da Autoridade de Trânsito: escolaridade sem trecho no texto",
+  "Agente da Autoridade de Trânsito: vagas 50 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 2300,
+  "salarioMax": 12002
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-tjpb_11.11.pdf",
+ "hash": "d1cfa9897dfb3cacf2e84bbefd6631127e1adb3dbeca0935296afc3e7f514700",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista Judiciario - Especialidade: Area Judiciaria – Direito",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 25,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Judiciária 25"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Desenvolvimento de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 10,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Desenvolvimento de Sistemas 10"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Banco de Dados",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Banco de Dados 1"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Infraestrutura de TI",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Infraestrutura de TI 1"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Gestao de Governanca de TI",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Gestão de Governança de TI 2"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Seguranca da Informacao",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 2,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Segurança da Informação 2"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Inteligencia Artificial",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 3,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Inteligência Artificial 3"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Area de TI - Ciencia e Analise de Dados",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 1,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Ciência e Análise de Dados 1"
+   }
+  },
+  {
+   "nome": "Analista Judiciario - Especialidade: Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "Nivel superior",
+   "salario": 7526,
+   "vagas": 5,
+   "provas": {
+    "escolaridade": "para os cargos de nivel superior, conforme previsto no subitem 3.1",
+    "salario": "VENCIMENTO: R$ 7.526,14",
+    "vagas": "Contabilidade 5"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 7526,
+  "salarioMax": 7526
+ }
+}

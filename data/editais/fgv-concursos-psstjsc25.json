@@ -1,0 +1,28 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-n.11-2025-retificado.pdf",
+ "hash": "75c51e9d368617a59e7d47ba8e302ccffeb3cb7e9d6973d923bc2c6e80879a5b",
+ "lidoEm": "2026-12-14",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Juiz Leigo Indenizado",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e advogado inscrito na OAB com mais de 2 anos de experiência jurídica",
+   "salario": null,
+   "vagas": 60,
+   "provas": {
+    "escolaridade": "As funções de Juiz Leigo serão exercidas por advogados com mais de 2 (dois) anos de comprovada experiência na área jurídica.",
+    "vagas": "60 (sessenta) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}
