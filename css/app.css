@@ -1338,3 +1338,14 @@ dialog.pan-dlg::backdrop{background:rgba(17,17,19,.6);}
 .ac-fgrupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ac-frot{font-size:13px;font-weight:600;margin-right:4px;min-width:52px}
 .ac-limpar{align-self:flex-start}
+
+/* v1.20: cargos lidos do edital (detalhe do alerta) */
+.ac-bloco-cargos{grid-column:1/-1;}
+.ac-tab-rolagem{overflow-x:auto;max-height:360px;overflow-y:auto;}
+.ac-tab-cargos{width:100%;min-width:520px;border-collapse:collapse;font-size:14px;}
+.ac-tab-cargos th,.ac-tab-cargos td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.ac-tab-cargos thead th{position:sticky;top:0;background:var(--surface);font-weight:600;}
+.ac-tab-cargos tbody th{font-weight:500;}
+.ac-tab-cargos tbody th .dim{display:block;font-weight:400;font-size:13px;margin-top:2px;}
+.ac-tab-cargos td{white-space:nowrap;}
+.ac-ia-aviso{display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:13px;}

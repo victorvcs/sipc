@@ -2,6 +2,13 @@
 //
 //   node ferramentas/coletar-concursos.mjs            (coleta e grava)
 //   node ferramentas/coletar-concursos.mjs --seco     (só mostra o resumo)
+//   ... --editais 30      (lê até 30 editais novos com a IA nesta rodada; padrão 15)
+//   ... --sem-editais     (não abre os editais; usa só o que já está em data/editais/)
+//
+// Leitura dos editais (v1.20): precisa da chave do Gemini em
+// %USERPROFILE%\.sipc\gemini.json e do pdf.js em %USERPROFILE%\.sipc\ferramentas
+// (veja ferramentas/gemini-node.mjs e pdf-node.mjs). Sem a chave, a coleta
+// segue e só reaproveita os editais já lidos.
 //
 // Fontes (só páginas públicas, uma requisição por arquivo, robô identificado):
 //   1. Ministério da Gestão (Observatório de Pessoal): planilhas de autorizações
@@ -13,7 +20,8 @@
 // Fora por decisão (BACKLOG 19): FCC e IBFC (robots/bloqueio), Vunesp (403 para
 // robô em 10/12), Cesgranrio (lista montada por JavaScript), agregadores.
 // Regra: nenhum campo é inventado; o que a fonte não traz fica vazio.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { lerEditais } from './editais-coleta.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lerXlsx } from './xlsx-min.mjs';
@@ -21,6 +29,7 @@ import { inferirAreas, itemValido, norm } from '../js/nucleo/radar.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAIDA = join(RAIZ, 'data', 'concursos.json');
+const PASTA_EDITAIS = join(RAIZ, 'data', 'editais');
 const UA = 'Mozilla/5.0 (compatible; LousaClubRadar/0.1; coleta semanal de concursos publicos)';
 // Data de Brasília (toISOString é UTC e vira o dia seguinte depois das 21h).
 const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
@@ -146,6 +155,27 @@ async function coletar() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r = await coletar();
+  if (!process.argv.includes('--sem-editais') || existsSync(PASTA_EDITAIS)) {
+    const arg = process.argv.indexOf('--editais');
+    let limite = process.argv.includes('--sem-editais') ? 0 : (arg > 0 ? Number(process.argv[arg + 1]) || 0 : 15);
+    let gerarJSON = null, paginasDoPdf = null;
+    if (limite > 0) {
+      try {
+        ({ paginasDoPdf } = await import('./pdf-node.mjs'));
+        const { criarGemini } = await import('./gemini-node.mjs');
+        gerarJSON = criarGemini();
+      } catch (e) { console.log('Editais: ' + e.message + '\n  (segue só com os editais já lidos)'); limite = 0; }
+    }
+    const cache = {
+      ler: id => { try { return JSON.parse(readFileSync(join(PASTA_EDITAIS, id + '.json'), 'utf8')); } catch { return null; } },
+      gravar: (id, o) => { if (process.argv.includes('--seco')) return; mkdirSync(PASTA_EDITAIS, { recursive: true }); writeFileSync(join(PASTA_EDITAIS, id + '.json'), JSON.stringify(o, null, 1)); },
+    };
+    const rel = await lerEditais(r.concursos, { baixar, paginasDoPdf, gerarJSON, cache, hoje, limite, log: console.log });
+    r.editais = rel;
+    console.log(`Editais da FGV: ${rel.concursos} concursos · ${rel.lidos} lidos agora · ${rel.doCache} do cache · ${rel.semEdital} sem edital na página · ${rel.adiados} ficaram para a próxima`);
+    console.log(`  Cargos: ${rel.cargos} · com salário ${rel.comSalario} · com escolaridade ${rel.comEscolaridade} · com vagas ${rel.comVagas} · dados descartados por falta de trecho: ${rel.descartes}`);
+    if (rel.falhas.length) console.log('  Falhas:\n    ' + rel.falhas.join('\n    '));
+  }
   console.log(`Concursos: ${r.concursos.length}`); r.fontes.forEach(f => console.log(`  ${f.nome}: ${f.itens}`));
   if (r.falhas.length) console.log('Falhas:\n  ' + r.falhas.join('\n  '));
   if (!process.argv.includes('--seco')) {

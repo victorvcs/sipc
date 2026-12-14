@@ -225,8 +225,28 @@ function dadosLinha(c){
   return [c.banca ? 'Banca ' + c.banca : (c.situacao === 'autorizado' ? 'Banca a definir' : ''),
     (c.uf || []).includes('BR') ? 'Nacional' : (c.uf || []).join(', '),
     c.esfera === 'federal' && !(c.uf || []).length ? 'Federal' : '',
-    c.salario > 0 ? R().reais(c.salario) : '', c.vagas ? c.vagas + ' vagas' : '',
-    c.escolaridade ? 'Nível ' + (c.escolaridade === 'superior' ? 'superior' : 'médio') : ''].filter(Boolean).map(escHtml).join(' · ');
+    salarioTexto(c), c.vagas ? c.vagas + ' vagas' : '',
+    niveisTexto(c)].filter(Boolean).map(escHtml).join(' · ');
+}
+// v1.20: faixa de salário e níveis lidos do edital (vários cargos).
+function salarioTexto(c){
+  if(c.salarioMin > 0 && c.salarioMax > c.salarioMin) return R().reais(c.salarioMin) + ' a ' + R().reais(c.salarioMax);
+  return c.salario > 0 ? R().reais(c.salario) : '';
+}
+const NOME_NIVEL = { fundamental: 'fundamental', medio: 'médio', tecnico: 'técnico', superior: 'superior' };
+function niveisTexto(c){
+  const n = (c.niveis && c.niveis.length ? c.niveis : c.escolaridade ? [c.escolaridade] : []).map(x => NOME_NIVEL[x]).filter(Boolean);
+  return n.length ? 'Nível ' + (n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n.at(-1) : n[0]) : '';
+}
+const reaisInteiro = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+function blocoCargosEdital(c){
+  const linhas = c.cargosEdital.map(x => `<tr><th scope="row">${escHtml(x.nome)}${x.requisito ? `<span class="dim">${escHtml(x.requisito)}</span>` : ''}</th>
+    <td>${x.escolaridade ? escHtml(NOME_NIVEL[x.escolaridade] || x.escolaridade) : '<span class="dim">veja no edital</span>'}</td>
+    <td>${x.salario > 0 ? reaisInteiro(x.salario) : '<span class="dim">não informado</span>'}</td>
+    <td>${x.vagas === 0 ? 'cadastro de reserva' : x.vagas > 0 ? x.vagas : '<span class="dim">veja no edital</span>'}</td></tr>`).join('');
+  return `<section class="bloco ac-bloco-cargos"><h3>Cargos no edital (${c.cargosEdital.length})</h3>
+    <div class="ac-tab-rolagem" tabindex="0" role="region" aria-label="Tabela de cargos do edital"><table class="ac-tab-cargos"><thead><tr><th scope="col">Cargo</th><th scope="col">Escolaridade</th><th scope="col">Salário inicial</th><th scope="col">Vagas</th></tr></thead><tbody>${linhas}</tbody></table></div>
+    <p class="dim ac-ia-aviso">${ico('info')}<span>Lido do edital com ajuda de IA${c.edital && c.edital.lidoEm ? ' em ' + brData(c.edital.lidoEm) : ''}. Só entra o que está escrito no edital; o que não deu para confirmar fica "veja no edital". Confira sempre no ${c.edital && c.edital.url ? `<a href="${escHtml(c.edital.url)}" target="_blank" rel="noopener">edital oficial (PDF)</a>` : 'edital oficial'}.</span></p></section>`;
 }
 const acompanha = id => !!(al().est.acompanhando || {})[id];
 function botaoAcompanhar(c, classe = 'sec'){
@@ -369,7 +389,8 @@ function vistaDetalhe(){
       <section class="bloco"><h3>Por que combina com você</h3><ul class="ac-motivos">${a.motivos.map(m => `<li>${ico('check', 'ok-txt')}${escHtml(m)}</li>`).join('')}${a.ressalvas.map(m => `<li class="ac-ressalva">${ico('alert')}${escHtml(m)}</li>`).join('')}</ul>
         ${a.passa ? '' : '<p class="aviso" style="margin-top:10px">Pelo seu perfil, este concurso não apareceria na sua lista.</p>'}</section>
       <section class="bloco"><h3>Linha do tempo</h3>${linhaDoTempo(c)}</section>
-      ${(c.cargos || []).length > 1 ? `<section class="bloco"><h3>Cargos autorizados (${c.cargos.length})</h3><ul class="ac-cargos">${c.cargos.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul></section>` : ''}
+      ${(c.cargosEdital || []).length ? blocoCargosEdital(c) : ''}
+      ${!(c.cargosEdital || []).length && (c.cargos || []).length > 1 ? `<section class="bloco"><h3>Cargos autorizados (${c.cargos.length})</h3><ul class="ac-cargos">${c.cargos.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul></section>` : ''}
       <section class="bloco"><h3>De onde veio</h3>
         <p>${escHtml(c.fonte.nome)}${c.fonte.ato ? `<br><span class="dim">${escHtml(c.fonte.ato)}</span>` : ''}<br><span class="dim">Informação de ${brData(c.fonte.data)}</span></p>
         <a class="btn sec" href="${escHtml(c.fonte.url)}" target="_blank" rel="noopener noreferrer">${ico('link')}Ver na fonte oficial<span class="sr">(abre em nova aba)</span></a>
