@@ -28,7 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.19.2 | pronta (branch `fix/v1.19.2-questoes`) | — | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
+| 1.19.2 | publicada | tag `v1.19.2` | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
 | 1.19.1 | publicada | tag `v1.19.1` | Versão no endereço de cada arquivo: o navegador não mistura arquivos antigos e novos |
 | 1.19 | publicada | tag `v1.19` | Alerta de concursos: perfil, concursos que combinam com fonte, acompanhar, avisos no app e criar trilha |
 | 1.16 | publicada, em uso | tag `v1.16` | Material de apoio: perfil da banca a partir de provas anteriores e exercícios |
@@ -578,7 +578,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 
 **Regra de trabalho.** A cada versão, rodar `node ferramentas/versao.mjs <versão>` junto com o rodapé e as Novidades. O teste `tests/versao.test.js` falha se algum arquivo ficar sem a versão ou com versão diferente da do rodapé.
 
-## v1.19.2 — Questões voltam a carregar · pronta em 12/12/2026, aguardando o ok para publicar
+## v1.19.2 — Questões voltam a carregar · publicada em 14/12/2026
 
 **O que corrige.** Relato do Victor: conteúdo e questões não carregavam. Reproduzido no Chrome dele em 12/12/2026: a teoria abria, mas as questões ficavam em "Criando 10 questões" por uns 90 s e terminavam em "a IA devolveu uma resposta incompleta". O App Check não era a causa: todas as chamadas voltaram 200 e o painel Falhas da IA mostrava 0 bloqueios.
 
