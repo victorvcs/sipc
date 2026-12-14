@@ -81,5 +81,6 @@ test('coleta: lê o edital uma vez, usa o cache depois e relê quando o edital m
 test('chave do Gemini: da variável ou do arquivo; sem chave, erro que explica onde gravar', () => {
   assert.equal(lerChave({ env: { GEMINI_API_KEY: ' abc ' } }), 'abc');
   assert.equal(lerChave({ env: {}, ler: () => '{"chave":"xyz"}' }), 'xyz');
+  assert.equal(lerChave({ env: {}, ler: () => '\uFEFF{"chave":"bom"}' }), 'bom'); // arquivo gravado pelo PowerShell 5.1
   assert.throws(() => lerChave({ env: {}, ler: () => { throw new Error('sem arquivo'); } }), /gemini\.json/);
 });

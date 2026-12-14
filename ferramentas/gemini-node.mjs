@@ -18,7 +18,7 @@ const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 export function lerChave({ env = process.env, ler = p => readFileSync(p, 'utf8') } = {}) {
   if (env.GEMINI_API_KEY) return env.GEMINI_API_KEY.trim();
   let chave = '';
-  try { chave = String(JSON.parse(ler(ARQUIVO_CHAVE)).chave || '').trim(); } catch {}
+  try { chave = String(JSON.parse(ler(ARQUIVO_CHAVE).replace(/^\uFEFF/, "")).chave || '').trim(); } catch {}
   if (!chave) throw new Error(`Falta a chave do Gemini. Crie no Google AI Studio e grave em ${ARQUIVO_CHAVE} como { "chave": "..." } (nunca no repositório).`);
   return chave;
 }
