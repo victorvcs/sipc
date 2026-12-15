@@ -1,0 +1,89 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-iphan-20241130_22_01_2024-02-retificacao.22.01.25.pdf",
+ "hash": "b7324ee51abb3a8be4ecc79596f33fca5fc0ecf14915e22be8665d7c3dc75045",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Analista Ambiental",
+   "escolaridade": "superior",
+   "requisito": "Graduação em qualquer área",
+   "salario": 6682,
+   "vagas": 5,
+   "provas": {
+    "salario": "Analista Ambiental R$ 6.681,70",
+    "vagas": "Analista Ambiental 4 1 0 5",
+    "escolaridade": "diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em qualquer"
+   }
+  },
+  {
+   "nome": "Antropologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Ciências Sociais ou Antropologia",
+   "salario": 9047,
+   "vagas": 2,
+   "provas": {
+    "salario": "Antropologia R$ 9.047,00",
+    "vagas": "Antropologia 2 0 0 2",
+    "escolaridade": "diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em Ciências"
+   }
+  },
+  {
+   "nome": "Arqueologia",
+   "escolaridade": "superior",
+   "requisito": "Bacharelado em Arqueologia ou superior com pós/experiência",
+   "salario": 9047,
+   "vagas": 15,
+   "provas": {
+    "salario": "Arqueologia R$ 9.047,00",
+    "vagas": "Arqueologia 11 3 1 15",
+    "escolaridade": "diploma, devidamente registrado, de bacharelado em Arqueologia fornecido por instituição de"
+   }
+  },
+  {
+   "nome": "Arquitetura e Urbanismo",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Arquitetura e Urbanismo",
+   "salario": 9047,
+   "vagas": 2,
+   "provas": {
+    "salario": "Arquitetura e Urbanismo R$ 9.047,00",
+    "vagas": "Arquitetura e Urbanismo 2 0 0 2",
+    "escolaridade": "diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em"
+   }
+  },
+  {
+   "nome": "Educação Patrimonial",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Pedagogia, Licenciatura específica ou pós na área",
+   "salario": 9047,
+   "vagas": 2,
+   "provas": {
+    "salario": "Educação Patrimonial R$ 9.047,00",
+    "vagas": "Educação Patrimonial 2 0 0 2",
+    "escolaridade": "diploma, devidamente registrado, de conclusão de curso de graduação de nível superior em"
+   }
+  },
+  {
+   "nome": "Geoprocessamento",
+   "escolaridade": "superior",
+   "requisito": "Graduação específica ou em qualquer área com pós em Geoprocessamento",
+   "salario": 9047,
+   "vagas": 5,
+   "provas": {
+    "salario": "Geoprocessamento R$ 9.047,00",
+    "vagas": "Geoprocessamento 4 1 0 5",
+    "escolaridade": "diploma, devidamente registrado, de conclusão de curso de graduação de nível superior"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 6682,
+  "salarioMax": 9047
+ }
+}

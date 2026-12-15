@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjam-edital-retificado-3a-retificacao.pdf",
+ "hash": "c6aeac709fd42a558a2d8874a60bd366781cf52fb0dbbac088d9c06f13cc856c",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz de Direito Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e exercício de atividade jurídica por 3 anos",
+   "salario": 35845,
+   "vagas": 26,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 35.845,21 (trinta e cinco mil, oitocentos e quarenta e cinco reais e vinte e um centavos)",
+    "vagas": "26 (vinte e seis) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35845,
+  "salarioMax": 35845
+ }
+}

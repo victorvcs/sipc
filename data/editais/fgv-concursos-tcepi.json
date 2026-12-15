@@ -1,0 +1,66 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-completo-29.10.2024.pdf",
+ "hash": "f0eed74a98bb6dc41ed9e0a44d9c40aa4826b370575eda39fc4221439845e889",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auditor de Controle Externo - Controle Externo - Específica de Tecnologia da Informação – Infraestrutura e Segurança",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de curso de Nível Superior em Tecnologia da Informação",
+   "salario": 17642,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "apresentar diploma, devidamente registrado, de conclusão de curso de Nível Superior, fornecido por instituição de ensino, reconhecido pelo Ministério de Educação",
+    "salario": "R$ 17.642,47"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo - Controle Externo - Específica de Tecnologia da Informação – Sistemas, Engenharia de Dados ",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de curso de Nível Superior em Tecnologia da Informação",
+   "salario": 17642,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "apresentar diploma, devidamente registrado, de conclusão de curso de Nível Superior, fornecido por instituição de ensino, reconhecido pelo Ministério de Educação",
+    "salario": "R$ 17.642,47"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo - Controle Externo - Específica de Engenharia",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de curso de Nível Superior em Engenharia e registro no conselho de classe",
+   "salario": 17642,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "apresentar diploma, devidamente registrado, de conclusão de curso de Nível Superior, fornecido por instituição de ensino, reconhecido pelo Ministério de Educação",
+    "salario": "R$ 17.642,47"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo - Controle Externo - Específica de Área Comum",
+   "escolaridade": "superior",
+   "requisito": "Diploma de conclusão de curso de Nível Superior",
+   "salario": 17642,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "apresentar diploma, devidamente registrado, de conclusão de curso de Nível Superior, fornecido por instituição de ensino, reconhecido pelo Ministério de Educação",
+    "salario": "R$ 17.642,47"
+   }
+  }
+ ],
+ "descartes": [
+  "Auditor de Controle Externo - Controle Externo - Específica de Tecnologia da Informação – Infraestrutura e Segurança: vagas 2 sem trecho que as mostre",
+  "Auditor de Controle Externo - Controle Externo - Específica de Tecnologia da Informação – Sistemas, Engenharia de Dados : vagas 3 sem trecho que as mostre",
+  "Auditor de Controle Externo - Controle Externo - Específica de Engenharia: vagas 3 sem trecho que as mostre",
+  "Auditor de Controle Externo - Controle Externo - Específica de Área Comum: vagas 2 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 17642,
+  "salarioMax": 17642
+ }
+}

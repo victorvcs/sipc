@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-cgm-cuiaba-auditor-publico-retificado-2-10.10.pdf",
+ "hash": "3c37f0643ce938b63e42029ae6bf264b57d8c436934edec1387fd6be5b0be36e",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Auditor Público Interno",
+   "escolaridade": "superior",
+   "requisito": "Nível Superior Completo em qualquer área",
+   "salario": 12750,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível superior completo reconhecido pelo MEC em qualquer área de formação",
+    "salario": "R$ 12.750,23"
+   }
+  }
+ ],
+ "descartes": [
+  "Auditor Público Interno: vagas 5 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 12750,
+  "salarioMax": 12750
+ }
+}

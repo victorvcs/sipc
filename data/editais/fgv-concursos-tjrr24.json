@@ -1,0 +1,163 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjrr-edital-retificado-prorrogacao-incricao-02-para-09.08_.pdf",
+ "hash": "d74b59a8c6569146c6359202fadcbd59bfc213909278af30700d3b6271353a94",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista Judiciário - Apoio à Gestão",
+   "escolaridade": "superior",
+   "requisito": "Graduação em qualquer área",
+   "salario": 10566,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação em qualquer área de formação, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Desenvolvimento de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Graduação na área de Tecnologia da Informação",
+   "salario": 10566,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação na área de Tecnologia da Informação, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Gestão e Governança de Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "Graduação na área de Tecnologia da Informação",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação na área de Tecnologia da Informação, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Cibersegurança",
+   "escolaridade": "superior",
+   "requisito": "Graduação na área de Tecnologia da Informação",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação na área de Tecnologia da Informação, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Infraestrutura de Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "Graduação na área de Tecnologia da Informação",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação na área de Tecnologia da Informação, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Ciência de Dados e Analytics",
+   "escolaridade": "superior",
+   "requisito": "Graduação na área de Tecnologia da Informação",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação na área de Tecnologia da Informação, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Direito",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Direito",
+   "salario": 10566,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação de nível superior em Direito, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC)",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Serviço Social",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Serviço Social e registro no órgão de classe",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação de nível superior em Serviço Social, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC) e registro no órgão de classe",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Psicologia",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Psicologia e registro no órgão de classe",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação de nível superior em Psicologia, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC) e registro no órgão de classe correspondente",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Contabilidade",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Ciências Contábeis e registro no órgão de classe",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "diploma de conclusão de curso de graduação de nível superior em Ciências Contábeis, devidamente registrado, fornecido por instituição de ensino superior reconhecida pelo Ministério da Educação (MEC) e registro no órgão de classe correspondente",
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Estatística",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 10566,
+   "vagas": 20,
+   "provas": {
+    "salario": "R$ 10.565,99 para os cargos da carreira de nível superior."
+   }
+  },
+  {
+   "nome": "Técnico Judiciário",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio",
+   "salario": 5825,
+   "vagas": 200,
+   "provas": {
+    "escolaridade": "TÉCNICO JUDICIÁRIO (NÍVEL MÉDIO)",
+    "salario": "R$ 5.824,58 para os cargos da carreira de nível médio"
+   }
+  }
+ ],
+ "descartes": [
+  "Analista Judiciário - Apoio à Gestão: vagas 10 sem trecho que as mostre",
+  "Analista Judiciário - Desenvolvimento de Sistemas: vagas 3 sem trecho que as mostre",
+  "Analista Judiciário - Gestão e Governança de Tecnologia da Informação: vagas 3 sem trecho que as mostre",
+  "Analista Judiciário - Cibersegurança: vagas 3 sem trecho que as mostre",
+  "Analista Judiciário - Infraestrutura de Tecnologia da Informação: vagas 3 sem trecho que as mostre",
+  "Analista Judiciário - Ciência de Dados e Analytics: vagas 3 sem trecho que as mostre",
+  "Analista Judiciário - Direito: vagas 5 sem trecho que as mostre",
+  "Analista Judiciário - Serviço Social: vagas 2 sem trecho que as mostre",
+  "Analista Judiciário - Psicologia: vagas 3 sem trecho que as mostre",
+  "Analista Judiciário - Contabilidade: vagas 2 sem trecho que as mostre",
+  "Analista Judiciário - Estatística: vagas 3 sem trecho que as mostre",
+  "Técnico Judiciário: vagas 20 sem trecho que as mostre",
+  "Analista Judiciário - Direito: vagas 30 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 5825,
+  "salarioMax": 10566
+ }
+}

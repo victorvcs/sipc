@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjes-edital-de-abertura-04.04.2023-atualizado.pdf",
+ "hash": "4d7cae6f208c86af2daa361806ff405c7458e301e1bd15bee7ac78b122f72e2e",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 33831,
+   "vagas": 20,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "O valor do subsídio do cargo de Juiz Substituto do Estado do Espírito Santo é de R$ 33.830,96",
+    "vagas": "Juiz Substituto 13 2 4 1 20 + CR"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 33831,
+  "salarioMax": 33831
+ }
+}

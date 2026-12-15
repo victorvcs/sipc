@@ -1,0 +1,164 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-trt-24-republicacao-por-erro-material.pdf",
+ "hash": "48dee70c75fa9fcc00389d13d7fd9f1b0a3a32f24b132305915cc96f1bba7cde",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista Judiciário – Área Judiciária – Sem Especialidade",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Judiciária – Oficial de Justiça Avaliador Federal",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 16036,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 16.035,69"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Administrativa - Sem Especialidade",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Administrativa – Contabilidade",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Apoio Especializado – Serviço Social",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Apoio Especializado – Estatística",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Apoio Especializado – Medicina",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Apoio Especializado – Psicologia",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Apoio Especializado – Engenharia",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Analista Judiciário – Área Apoio Especializado – Tecnologia da Informação",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 13995,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 13.994,78"
+   }
+  },
+  {
+   "nome": "Técnico Judiciário – Área Administrativa - Sem Especialidade",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 8530,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 8.529,65"
+   }
+  },
+  {
+   "nome": "Técnico Judiciário – Área Apoio Especializado – Tecnologia da Informação",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 8530,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 8.529,65"
+   }
+  },
+  {
+   "nome": "Técnico Judiciário – Área Apoio Especializado – Enfermagem do Trabalho",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 8530,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 8.529,65"
+   }
+  },
+  {
+   "nome": "Técnico Judiciário – Área Administrativa – Agente da Polícia Judicial",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 9774,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 9.773,56"
+   }
+  }
+ ],
+ "descartes": [
+  "Analista Judiciário – Área Judiciária – Sem Especialidade: vagas 1 sem trecho que as mostre",
+  "Analista Judiciário – Área Judiciária – Oficial de Justiça Avaliador Federal: vagas 2 sem trecho que as mostre",
+  "Analista Judiciário – Área Administrativa - Sem Especialidade: vagas 1 sem trecho que as mostre",
+  "Analista Judiciário – Área Administrativa – Contabilidade: vagas 1 sem trecho que as mostre",
+  "Analista Judiciário – Área Apoio Especializado – Serviço Social: vagas 1 sem trecho que as mostre",
+  "Analista Judiciário – Área Apoio Especializado – Estatística: vagas 1 sem trecho que as mostre",
+  "Analista Judiciário – Área Apoio Especializado – Tecnologia da Informação: vagas 1 sem trecho que as mostre",
+  "Técnico Judiciário – Área Administrativa - Sem Especialidade: vagas 3 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [],
+  "salarioMin": 8530,
+  "salarioMax": 16036
+ }
+}

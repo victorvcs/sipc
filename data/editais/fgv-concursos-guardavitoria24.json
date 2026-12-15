@@ -1,0 +1,28 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/5a-retificacao-completa-09.07.2025-edital-de-concurso-no-002.2024.pdf",
+ "hash": "45ea70deb2f0e960ed864494eb7a32d8c02fe2c6a3d87be5166953cda92759e7",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "GUARDA MUNICIPAL",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 3967,
+   "vagas": null,
+   "provas": {
+    "salario": "GUARDA MUNICIPAL R$ 3.967,40"
+   }
+  }
+ ],
+ "descartes": [
+  "GUARDA MUNICIPAL: escolaridade sem trecho no texto",
+  "GUARDA MUNICIPAL: vagas 100 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [],
+  "salarioMin": 3967,
+  "salarioMax": 3967
+ }
+}

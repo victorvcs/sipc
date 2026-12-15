@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/pss-tjgo-edital-01-2025.pdf",
+ "hash": "410a08b9507091c42bf5269f85661d0561c7c137874dde01b9d531a6c45fc99e",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Residente Jurídico",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 3985,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Bacharéis em Direito que estejam cursando especialização, mestrado, doutorado, pós-doutorado ou, ainda, que tenham concluído o curso de graduação há no máximo 5 (cinco) anos",
+    "salario": "O pagamento mensal da bolsa-auxílio aos residentes jurídicos será de R$ 3.985,00 (três mil, novecentos e oitenta e cinco reais)"
+   }
+  }
+ ],
+ "descartes": [
+  "Residente Jurídico: vagas 1000 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 3985,
+  "salarioMax": 3985
+ }
+}

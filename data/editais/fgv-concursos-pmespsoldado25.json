@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/7.-minuta-do-edital-no-dp-3.321.24_-v.final_ccb_fgv-e-site-pmesp.pdf",
+ "hash": "80e621e2269f31186ac868c9a72e40997041c499f9e492590e6cde81262d65e6",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Soldado PM de 2ª Classe",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo ou equivalente e CNH entre 'B' e 'E'",
+   "salario": 4852,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "ter concluído o ensino médio ou equivalente;",
+    "salario": "a remuneração básica inicial para o cargo de Soldado PM de 2ª Classe é de R$ R$ 4.852,21 (quatro mil, oitocentos e cinquenta e dois reais e vinte e um centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Soldado PM de 2ª Classe: vagas 2700 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio"
+  ],
+  "salarioMin": 4852,
+  "salarioMax": 4852
+ }
+}

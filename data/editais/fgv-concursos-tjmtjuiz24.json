@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-abertura-concurso-magistratura-02-retificado.10.01.25.pdf",
+ "hash": "7bb9a1f7f4f0128192f6f34025ac7921e2d56ef0dbc655341bae58ed89503a30",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 35845,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 35.845,21 (trinta e cinco mil, oitocentos e quarenta e cinco reais e vinte e um centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 5 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35845,
+  "salarioMax": 35845
+ }
+}

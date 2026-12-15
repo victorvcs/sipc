@@ -1,0 +1,29 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjto-juiz-edital-retificado-04.02.2025-001.pdf",
+ "hash": "8d60cdd68babaa9ce0d557eddbbc0ff066a326aaacf7f72fe11bccb9891ee1ed",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e 3 anos de atividade jurídica",
+   "salario": 32350,
+   "vagas": 7,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 32.350,30\n(trinta e dois mil trezentos e cinquenta reais e trinta centavos)",
+    "vagas": "7 (sete) vagas"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 32350,
+  "salarioMax": 32350
+ }
+}

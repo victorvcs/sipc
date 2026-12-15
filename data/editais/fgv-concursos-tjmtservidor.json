@@ -1,0 +1,115 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-tjmt-servidores-retificado-2-24.10.2024.pdf",
+ "hash": "760cceb4359e299df56e3a686c6af9dc90bc8052901e2d1c66d235dd52bbf70d",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Analista Judiciário - Administração",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Analista Judiciário - Tecnologia da Informação",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Analista Judiciário - Ciências Contábeis",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Ciências Contábeis e noções de informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nivel superior\nem Ciências\nContábeis e\nnoções de\ninformática"
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Direito",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Direito e noções de informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nivel superior\nem Direito e\nnoções de\ninformática"
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Economia",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Economia e noções de informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nivel superior\nem Economia\ne noções de\ninformática"
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Engenharia Civil",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Engenharia Civil e noções de informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nivel superior\nem\nEngenharia\nCivil e noções\nde informática"
+   }
+  },
+  {
+   "nome": "Analista Judiciário - Engenharia Elétrica",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Engenharia Elétrica e noções de informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nivel superior\nem\nEngenharia\nElétrica e\nnoções de\ninformática"
+   }
+  },
+  {
+   "nome": "Oficial de Justiça",
+   "escolaridade": "superior",
+   "requisito": "Nível superior em Direito",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível superior\nem Direito"
+   }
+  },
+  {
+   "nome": "Técnico Judiciário",
+   "escolaridade": "medio",
+   "requisito": "Nível médio, noções de Direito e noções de informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nivel médio,\nnoções de\nDireito e\nnoções de\ninformática"
+   }
+  }
+ ],
+ "descartes": [
+  "Analista Judiciário - Administração: escolaridade sem trecho no texto",
+  "Analista Judiciário - Administração: vagas 0 sem trecho que as mostre",
+  "Analista Judiciário - Tecnologia da Informação: escolaridade sem trecho no texto",
+  "Analista Judiciário - Tecnologia da Informação: vagas 0 sem trecho que as mostre",
+  "Analista Judiciário - Ciências Contábeis: vagas 0 sem trecho que as mostre",
+  "Analista Judiciário - Direito: vagas 0 sem trecho que as mostre",
+  "Analista Judiciário - Economia: vagas 0 sem trecho que as mostre",
+  "Analista Judiciário - Engenharia Civil: vagas 0 sem trecho que as mostre",
+  "Analista Judiciário - Engenharia Elétrica: vagas 0 sem trecho que as mostre",
+  "Técnico Judiciário: vagas 0 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

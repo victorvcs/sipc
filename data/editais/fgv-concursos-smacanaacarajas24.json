@@ -1,0 +1,644 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/canaa-dos-carajas-edital-retificado-4.pdf",
+ "hash": "4a96e2b86768de227f851999d720dee727c9b0a5520e0a2c4c297c0b2947627b",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Agente de Serviços Gerais",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Incompleto",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Incompleto"
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Segurança Patrimonial",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Incompleto",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Incompleto"
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Culinária",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Completo"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Elétricos",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Completo"
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Cozinheiro Escolar",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Completo"
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Monitoria Social",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Completo"
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Mecânica",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Fundamental Completo"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Administrativos",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e Informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso de Informática Básica."
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Consultório Odontológico",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo, Informática e Registro",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo, Curso de Informática Básica e Registro no Conselho de Classe."
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Informática",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente de Serviços de Auxiliar de Sala",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Agente de Serviços de Biblioteca Escolar",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e Informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso de Informática Básica."
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Vigilância Epidemiológica",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e Informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso de Informática Básica."
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Vigilância Sanitária",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e Informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso de Informática Básica."
+   }
+  },
+  {
+   "nome": "Agente de Serviços Sociais",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e Informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso de Informática Básica."
+   }
+  },
+  {
+   "nome": "Agente de Serviços de Operação de Trânsito e Transporte",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e Informática",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso de Informática Básica."
+   }
+  },
+  {
+   "nome": "Agente de Trânsito, Transporte e Rodoviário",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio, CNH A e D, Curso de Trânsito",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo. Curso de Informática Básica. Carteira de Habilitação Categoria \"A\" e \"D\". Curso de Formação de Agente de Trânsito"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Técnicos Agropecuários",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Técnico"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Técnicos Ambientais",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Técnico"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Técnicos de Análises Clínicas",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Técnico"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Técnicos em Enfermagem",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Técnico"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Técnicos em Radiologia",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Técnico"
+   }
+  },
+  {
+   "nome": "Agente de Serviços Técnicos em Obras Públicas",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Técnico",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Técnico"
+   }
+  },
+  {
+   "nome": "Analista de Controle Interno",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Arquiteto",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Auditor Ambiental",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Biomédico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Educador de Trânsito",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Educador Físico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Educador Social",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Enfermeiro",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Engenheiro Agrônomo",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Engenheiro Civil",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Farmacêutico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Fisioterapeuta",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Médico Veterinário",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Nutricionista",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Nutricionista Clínico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Odontólogo",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Odontólogo PSF",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Pedagogo",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Procurador Municipal",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Artes",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Ciências Naturais\\Física\\Biológica e Química",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Educação Física",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Educação Infantil",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Educação Básica",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Educação Especial",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Geografia",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de História",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Inglês",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Língua Portuguesa",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Professor de Matemática",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  },
+  {
+   "nome": "Psicólogo Clínico",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior"
+   }
+  }
+ ],
+ "descartes": [
+  "Agente de Serviços Gerais: vagas 150 sem trecho que as mostre",
+  "Agente de Serviços de Segurança Patrimonial: vagas 60 sem trecho que as mostre",
+  "Agente de Serviços de Culinária: vagas 5 sem trecho que as mostre",
+  "Agente de Serviços Elétricos: vagas 1 sem trecho que as mostre",
+  "Agente de Serviços de Cozinheiro Escolar: vagas 10 sem trecho que as mostre",
+  "Agente de Serviços de Monitoria Social: vagas 5 sem trecho que as mostre",
+  "Agente de Serviços de Mecânica: vagas 1 sem trecho que as mostre",
+  "Agente de Serviços Administrativos: escolaridade sem trecho no texto",
+  "Agente de Serviços Administrativos: vagas 70 sem trecho que as mostre",
+  "Agente de Serviços de Consultório Odontológico: escolaridade sem trecho no texto",
+  "Agente de Serviços de Consultório Odontológico: vagas 4 sem trecho que as mostre",
+  "Agente de Serviços de Informática: escolaridade sem trecho no texto",
+  "Agente de Serviços de Informática: vagas 2 sem trecho que as mostre",
+  "Agente de Serviços de Auxiliar de Sala: escolaridade sem trecho no texto",
+  "Agente de Serviços de Auxiliar de Sala: vagas 15 sem trecho que as mostre",
+  "Agente de Serviços de Biblioteca Escolar: escolaridade sem trecho no texto",
+  "Agente de Serviços de Biblioteca Escolar: vagas 10 sem trecho que as mostre",
+  "Agente de Serviços de Vigilância Epidemiológica: escolaridade sem trecho no texto",
+  "Agente de Serviços de Vigilância Epidemiológica: vagas 1 sem trecho que as mostre",
+  "Agente de Serviços de Vigilância Sanitária: escolaridade sem trecho no texto",
+  "Agente de Serviços de Vigilância Sanitária: vagas 3 sem trecho que as mostre",
+  "Agente de Serviços Sociais: escolaridade sem trecho no texto",
+  "Agente de Serviços Sociais: vagas 6 sem trecho que as mostre",
+  "Agente de Serviços de Operação de Trânsito e Transporte: escolaridade sem trecho no texto",
+  "Agente de Serviços de Operação de Trânsito e Transporte: vagas 15 sem trecho que as mostre",
+  "Agente de Trânsito, Transporte e Rodoviário: escolaridade sem trecho no texto",
+  "Agente de Trânsito, Transporte e Rodoviário: vagas 28 sem trecho que as mostre",
+  "Agente de Serviços Técnicos Agropecuários: vagas 2 sem trecho que as mostre",
+  "Agente de Serviços Técnicos Ambientais: vagas 2 sem trecho que as mostre",
+  "Agente de Serviços Técnicos de Análises Clínicas: vagas 3 sem trecho que as mostre",
+  "Agente de Serviços Técnicos em Enfermagem: vagas 30 sem trecho que as mostre",
+  "Agente de Serviços Técnicos em Radiologia: vagas 1 sem trecho que as mostre",
+  "Agente de Serviços Técnicos em Obras Públicas: vagas 2 sem trecho que as mostre",
+  "Analista de Controle Interno: vagas 3 sem trecho que as mostre",
+  "Assistente Social: vagas 10 sem trecho que as mostre",
+  "Arquiteto: vagas 1 sem trecho que as mostre",
+  "Auditor Ambiental: vagas 1 sem trecho que as mostre",
+  "Biomédico: vagas 1 sem trecho que as mostre",
+  "Educador de Trânsito: vagas 1 sem trecho que as mostre",
+  "Educador Físico: vagas 1 sem trecho que as mostre",
+  "Educador Social: vagas 1 sem trecho que as mostre",
+  "Enfermeiro: vagas 20 sem trecho que as mostre",
+  "Engenheiro Agrônomo: vagas 1 sem trecho que as mostre",
+  "Engenheiro Civil: vagas 2 sem trecho que as mostre",
+  "Farmacêutico: vagas 1 sem trecho que as mostre",
+  "Fisioterapeuta: vagas 1 sem trecho que as mostre",
+  "Médico Veterinário: vagas 1 sem trecho que as mostre",
+  "Nutricionista: vagas 2 sem trecho que as mostre",
+  "Nutricionista Clínico: vagas 1 sem trecho que as mostre",
+  "Odontólogo: vagas 1 sem trecho que as mostre",
+  "Odontólogo PSF: vagas 1 sem trecho que as mostre",
+  "Pedagogo: vagas 5 sem trecho que as mostre",
+  "Procurador Municipal: vagas 4 sem trecho que as mostre",
+  "Professor de Artes: vagas 2 sem trecho que as mostre",
+  "Professor de Ciências Naturais\\Física\\Biológica e Química: vagas 5 sem trecho que as mostre",
+  "Professor de Educação Física: vagas 5 sem trecho que as mostre",
+  "Professor de Educação Infantil: vagas 20 sem trecho que as mostre",
+  "Professor de Educação Básica: vagas 15 sem trecho que as mostre",
+  "Professor de Educação Especial: vagas 2 sem trecho que as mostre",
+  "Professor de Geografia: vagas 2 sem trecho que as mostre",
+  "Professor de História: vagas 2 sem trecho que as mostre",
+  "Professor de Inglês: vagas 2 sem trecho que as mostre",
+  "Professor de Língua Portuguesa: vagas 5 sem trecho que as mostre",
+  "Professor de Matemática: vagas 5 sem trecho que as mostre",
+  "Psicólogo: vagas 5 sem trecho que as mostre",
+  "Psicólogo Clínico: vagas 1 sem trecho que as mostre",
+  "PEDAGOGO: escolaridade sem trecho no texto"
+ ],
+ "resumo": {
+  "niveis": [
+   "fundamental",
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": null,
+  "salarioMax": null
+ }
+}

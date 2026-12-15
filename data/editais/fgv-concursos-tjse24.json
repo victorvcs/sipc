@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjse-juiz-edital-retificado-003-22.01.2025.pdf",
+ "hash": "5cf62fa1b3376d0813bb3a522ac770a3556887157a1d3aec89b3845449c55b6a",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito e 3 anos de atividade jurídica",
+   "salario": 34053,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 34.052,96 (trinta e quatro mil e cinquenta e dois reais e noventa e seis centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 1 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 34053,
+  "salarioMax": 34053
+ }
+}

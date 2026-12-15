@@ -1,0 +1,54 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-de-edital-smf-cuiaba-25-10-2024-retificado-1.pdf",
+ "hash": "1d25ffa9aa3db8d1b470da4d8dbe254f8e329d8f61d3129504907836a4996bd8",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auditor Fiscal Tributário da Receita Municipal - Gestão Tributária",
+   "escolaridade": "superior",
+   "requisito": "Superior completo",
+   "salario": 21980,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de curso de nível Superior completo, em instituição reconhecida pelo MEC",
+    "salario": "Até R$ 21.980,47"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal Tributário da Receita Municipal - Tecnologia da Informação",
+   "escolaridade": "superior",
+   "requisito": "Superior completo",
+   "salario": 21980,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de curso de nível Superior completo, em instituição reconhecida pelo MEC",
+    "salario": "Até R$ 21.980,47"
+   }
+  },
+  {
+   "nome": "Auditor Fiscal Tributário da Receita Municipal - Direito/Processo Tributário",
+   "escolaridade": "superior",
+   "requisito": "Superior completo",
+   "salario": 21980,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de curso de nível Superior completo, em instituição reconhecida pelo MEC",
+    "salario": "Até R$ 21.980,47"
+   }
+  }
+ ],
+ "descartes": [
+  "Auditor Fiscal Tributário da Receita Municipal - Gestão Tributária: vagas 6 sem trecho que as mostre",
+  "Auditor Fiscal Tributário da Receita Municipal - Tecnologia da Informação: vagas 0 sem trecho que as mostre",
+  "Auditor Fiscal Tributário da Receita Municipal - Direito/Processo Tributário: vagas 0 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 21980,
+  "salarioMax": 21980
+ }
+}

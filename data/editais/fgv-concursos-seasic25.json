@@ -1,0 +1,90 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-19.02.pdf",
+ "hash": "70a2ab634fd45cea2f47aaad285e94a132052d8b8d0766c02708517e92e99fdc",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 2,
+ "cargos": [
+  {
+   "nome": "Assistente Social",
+   "escolaridade": "superior",
+   "requisito": "Superior em Serviço Social com registro no conselho",
+   "salario": 4236,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior em Serviço Social e o registro ativo no Conselho de Classe respectivo, se houver.",
+    "salario": "R$ 4.236,00"
+   }
+  },
+  {
+   "nome": "Engenheiro Agrônomo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Engenharia Agrônoma com registro no conselho",
+   "salario": 5457,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior em Engenharia Agrônoma e o registro ativo no Conselho de Classe respectivo, se houver.",
+    "salario": "R$ 5.457,10"
+   }
+  },
+  {
+   "nome": "Nutricionista",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 4236,
+   "vagas": null,
+   "provas": {
+    "salario": "R$ 4.236,00"
+   }
+  },
+  {
+   "nome": "Pedagogo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Pedagogia com registro no conselho",
+   "salario": 4236,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior em Pedagogia e o registro ativo no Conselho de Classe respectivo, se houver.",
+    "salario": "R$ 4.236,00"
+   }
+  },
+  {
+   "nome": "Psicólogo",
+   "escolaridade": "superior",
+   "requisito": "Superior em Psicologia com registro no conselho",
+   "salario": 4236,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior em Psicologia e o registro ativo no Conselho de Classe respectivo, se houver.",
+    "salario": "R$ 4.236,00"
+   }
+  },
+  {
+   "nome": "Tradutor e Intérprete de Libras",
+   "escolaridade": "superior",
+   "requisito": "Superior em Tradução e Interpretação em Libras ou Letras-Libras com registro no conselho",
+   "salario": 3060,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma ou Certificado, devidamente registrado, de conclusão de curso superior em Tradutor e Intérprete de Libras - Língua Portuguesa, em Letras com Habilitação em Tradução e Interpretação em Libras ou em Letras - Libras e o registro ativo no Conselho de Classe respectivo, se houver.",
+    "salario": "R$ 3.060,00"
+   }
+  }
+ ],
+ "descartes": [
+  "Assistente Social: vagas 35 sem trecho que as mostre",
+  "Engenheiro Agrônomo: vagas 8 sem trecho que as mostre",
+  "Nutricionista: escolaridade sem trecho no texto",
+  "Nutricionista: vagas 14 sem trecho que as mostre",
+  "Pedagogo: vagas 8 sem trecho que as mostre",
+  "Psicólogo: vagas 15 sem trecho que as mostre",
+  "Tradutor e Intérprete de Libras: vagas 10 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 3060,
+  "salarioMax": 5457
+ }
+}

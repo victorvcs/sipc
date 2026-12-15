@@ -1,0 +1,175 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_sead-ap_-_vf_3_retificacao_09.11.22.pdf",
+ "hash": "9516eec8dc36e75b50d7a6f41839c53d380d782a8eea6eba7e9c224787003be1",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Professor da Educação Básica e Profissional",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura plena em nível superior",
+   "salario": 4917,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Habilitação específica de nível superior em nível de graduação representada por licenciatura plena para o desempenho de funções na educação básica.",
+    "salario": "R$ 4.917,28"
+   }
+  },
+  {
+   "nome": "Pedagogo",
+   "escolaridade": "superior",
+   "requisito": "Licenciatura plena em Pedagogia",
+   "salario": 4917,
+   "vagas": 100,
+   "provas": {
+    "escolaridade": "Graduação com licenciatura plena em Pedagogia, com habilitação em supervisão, orientação, inspeção e administração escolar.",
+    "salario": "R$ 4.917,28",
+    "vagas": "100 (cem) vagas"
+   }
+  },
+  {
+   "nome": "Tradutor e Intérprete de Libras – Língua Portuguesa",
+   "escolaridade": "superior",
+   "requisito": "Superior em Letras/Libras ou qualquer graduação com habilitação/certificado na área",
+   "salario": 3865,
+   "vagas": 12,
+   "provas": {
+    "escolaridade": "a) Bacharelado em Letras/Libras, com habilitação em tradução e interpretação de Libras - Língua Portuguesa; b) qualquer graduação em nível superior, acrescida de certificado de proficiência em tradução e interpretação de Libras - Língua Portuguesa; c) qualquer graduação em nível superior, acrescida de curso de formação em tradução e interpretação de Libras -Língua Portuguesa; d) qualquer graduação em nível superior, acrescida de curso de educação profissional com habilitação em tradução e interpretação de Libras - Língua Portuguesa.",
+    "salario": "R$ 3.864,62",
+    "vagas": "12 (doze) vagas"
+   }
+  },
+  {
+   "nome": "Cuidador",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio completo com capacitação na área",
+   "salario": 2606,
+   "vagas": 70,
+   "provas": {
+    "escolaridade": "Capacitação na área de educação especial e saúde.",
+    "salario": "R$ 2.606,10",
+    "vagas": "70 (setenta) vagas"
+   }
+  },
+  {
+   "nome": "PROFESSOR - EDUCAÇÃO FÍSICA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – ENSINO RELIGIOSO",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – FÍSICA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – GEOGRAFIA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – HISTÓRIA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – INFORMÁTICA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – LÍNGUA INGLESA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – LÍNGUA FRANCESA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – LÍNGUA ESPANHOLA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – MATEMÁTICA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – PORTUGUÊS",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – QUÍMICA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "PROFESSOR – SOCIOLOGIA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  }
+ ],
+ "descartes": [
+  "Professor da Educação Básica e Profissional: vagas 1000 sem trecho que as mostre",
+  "Professor da Educação Básica e Profissional: vagas 1000 sem trecho que as mostre",
+  "Pedagogo: vagas 100 sem trecho que as mostre",
+  "Tradutor e Intérprete de Libras – Língua Portuguesa: vagas 12 sem trecho que as mostre",
+  "Cuidador: vagas 70 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "medio",
+   "superior"
+  ],
+  "salarioMin": 2606,
+  "salarioMax": 4917
+ }
+}

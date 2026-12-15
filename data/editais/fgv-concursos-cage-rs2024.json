@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-cage-rs-retificado-3-26.11.2024-1.pdf",
+ "hash": "5428c557bdcbabd0a8eb6f6936fa88ec28f80accde8cb49f57beb50a165a49a2",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auditor do Estado",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Ciências Contábeis, Ciências Jurídicas e Sociais, Ciências Econômicas, Administração, Engenharia ou Tecnolog",
+   "salario": 35161,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "cursos de ensino superior, em grau de bacharelado, de duração plena, em Ciências Contábeis, Ciências Jurídicas e Sociais, Ciências Econômicas, Administração, Engenharia ou Tecnologia da Informação.",
+    "salario": "R$ 35.161,38*"
+   }
+  }
+ ],
+ "descartes": [
+  "Auditor do Estado: vagas 30 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 35161,
+  "salarioMax": 35161
+ }
+}

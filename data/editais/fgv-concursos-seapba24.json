@@ -1,0 +1,28 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-de-abertura-de-inscricoes_doe-de-18.12.2024.-retificado-2a.pdf",
+ "hash": "57017ff5a74443b8462ccf8654ea358f1a47eb9e3e6e1234eb79b9425575dcd8",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Agente Penitenciário",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio ou técnico profissionalizante de nível médio, conclusão do Curso de Formação de Agente Penitenciário e CNH ",
+   "salario": 2601,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado, devidamente registrado, de conclusão do ensino médio em instituição reconhecida pelo Ministério da Educação – MEC ou formação técnica profissionalizante de nível médio",
+    "salario": "A remuneração inicial para o cargo de Agente Penitenciário, para a carga horária de 30 (trinta) horas semanas é de R$ 2.601,04 (dois mil, seiscentos e um reais e quatro centavos)"
+   }
+  }
+ ],
+ "descartes": [],
+ "resumo": {
+  "niveis": [
+   "medio"
+  ],
+  "salarioMin": 2601,
+  "salarioMax": 2601
+ }
+}

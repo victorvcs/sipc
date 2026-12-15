@@ -1,0 +1,576 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/minuta-edital-prefeitura-cabo-de-santo-agostinho-retificado-6-18.06.24.pdf",
+ "hash": "cbb89a68f65f22df5b803db536ce3346503a8d661aecfb312cb04c3597654d12",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "ASSISTENTE SOCIAL",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Serviço Social e registro no Conselho de Classe",
+   "salario": 2908,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior Completo em Serviço Social; Registro no Conselho de Classe. Tempo mínimo de experiência profissional na função equivalente a 01 (um) ano devidamente comprovado.",
+    "salario": "R$ 2.908,23"
+   }
+  },
+  {
+   "nome": "AUXILIAR DE LAVANDERIA",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Fundamental Completo; não precisa experiência.",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "CUIDADORES 12X36",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e experiência de 6 meses",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado.",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "DIGITADOR CADUNICO",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e experiência de 6 meses",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado.",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "ENTREVISADOR CADUNICO",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e experiência de 6 meses",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado.",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "ORIENTADOR SOCIAL DIARISTA",
+   "escolaridade": "medio",
+   "requisito": "Nível médio e experiência de 6 meses",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível médio de escolaridade, conforme Resolução CNAS n° 09/2014. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado.",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "OFICINEIRO DE MÚSICA",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e formação técnica em música",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e formação técnica em música. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado (oficinas de música com crianças, adolescentes, jovem, pessoa idosa, pessoa com deficiência).",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "OFICINEIRO DE CULTURA",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo e cursos de formação/aperfeiçoamento",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio completo e cursos de formação/aperfeiçoamento em uma das linguagens artísticas. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado (linguagens artísticas: Dança, percussão, teatro, artesanato, pintura, desenho, grafitagem, Hip-Hop, capoeira, poesia, circo, artes plásticas, recreador).",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "OFICINEIRO DE COMUNICAÇÃO",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo e cursos de formação/aperfeiçoamento de educomunicação",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino médio completo, cursos de formação/aperfeiçoamento de educomunicação. Tempo mínimo de experiência profissional na função equivalente a 06 (seis) meses devidamente comprovado.",
+    "salario": "R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "NUTRICIONISTA",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Nutrição e registro no Conselho de Classe",
+   "salario": 2908,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Superior Completo em Nutrição; Registro no Conselho de Classe. Tempo mínimo de experiência profissional na função equivalente a 01 (um) ano devidamente comprovado.",
+    "salario": "Salário Base: R$ 2.908,23"
+   }
+  },
+  {
+   "nome": "PEDAGOGO",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Pedagogia",
+   "salario": 2908,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Superior Completo em Pedagogia. Tempo mínimo de experiência profissional na função",
+    "salario": "Salário Base: R$ 2.908,23"
+   }
+  },
+  {
+   "nome": "PSICÓLOGO",
+   "escolaridade": "superior",
+   "requisito": "Ensino Superior Completo em Psicologia; Registro no Conselho de Classe",
+   "salario": 2653,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Superior Completo em Psicologia; Registro no Conselho de Classe. Tempo mínimo de",
+    "salario": "Salário Base: R$ 2.652,68"
+   }
+  },
+  {
+   "nome": "VISITADOR CRIANÇA FELIZ",
+   "escolaridade": "medio",
+   "requisito": "Ensino médio completo",
+   "salario": 2908,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino médio completo. Tempo mínimo de experiência profissional na função equivalente a 06",
+    "salario": "Salário Base: R$ 2.908,22"
+   }
+  },
+  {
+   "nome": "SUPERVISOR CRIANÇA FELIZ",
+   "escolaridade": "superior",
+   "requisito": "Ensino superior completo nas áreas de Sociologia; Estatística; Serviço Social ou Psicologia",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino superior completo nas áreas de Sociologia; Estatística; Serviço Social ou Psicologia",
+    "salario": "Salário Base: R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "AUXILIAR SAÚDE BUCAL ESTRATEGIA SAÚDE DA FAMILIA",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo reconhecido pelo MEC; inscriação no Conselho Regional de Odontologia",
+   "salario": 2908,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Médio Completo reconhecido pelo MEC; inscriação no Conselho Regional de Odontologia.",
+    "salario": "Salário Base: R$ 2.908,23"
+   }
+  },
+  {
+   "nome": "AUXILIAR DE SERVIÇOS GERAIS – LAVADOR DE AMBULÂNCIA",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino fundamental Completo",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino fundamental Completo. Tempo mínimo de experiência profissional na função equivalente a 06",
+    "salario": "Salário Base: R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "CIRURGIÃO DENTISTA PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Nível superior comprovado por certificado de conclusão do Curso de Graduação em Odontologia; Registro do Conselho Region",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Nível superior comprovado por certificado de conclusão do Curso de Graduação em Odontologia;",
+    "salario": "Salário Base: R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "CIRURGIÃO-DENTISTA ESTRATÉGIA DE SAÚDE DA FAMÍLIA",
+   "escolaridade": "superior",
+   "requisito": "Diploma ou Declaração de conclusão do curso de graduação em Odontologia, em instituição reconhecida pelo MEC; Registro d",
+   "salario": 3577,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Diploma ou Declaração de conclusão do curso de graduação em Odontologia, em instituição",
+    "salario": "Salário Base: R$ 3.576,76"
+   }
+  },
+  {
+   "nome": "CONDUTOR SOCORRISTA SAMU",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo e curso de APH. Habilitação categoria D",
+   "salario": 5311,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Médio Completo e curso de APH. Habilitação categoria D. Tempo mínimo de experiência",
+    "salario": "Salário Base: R$ 5.310,77"
+   }
+  },
+  {
+   "nome": "CUIDADOR DE RESIDÊNCIA TERAPEUTICA",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo",
+   "salario": 1432,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Médio Completo. Tempo mínimo de experiência profissional na função equivalente a 06",
+    "salario": "Salário Base: R$ 1.432,44"
+   }
+  },
+  {
+   "nome": "ENFERMEIRO PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em curso Superior de Enfermagem e Registro no Conselho Profissional competente",
+   "salario": 3239,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em curso Superior de Enfermagem e Registro no Conselho Profissional competente.",
+    "salario": "Salário Base: Vencimento Base de R$ 2.402,33 + Complemento do FNS (Piso de Enfermagem) = R$ 3.238,63."
+   }
+  },
+  {
+   "nome": "ENFERMEIRO URGENTISTA SAMU",
+   "escolaridade": "superior",
+   "requisito": "Graduação em curso Superior de Enfermagem e Registro no Conselho Profissional competente; e especialização em serviços d",
+   "salario": 3239,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em curso Superior de Enfermagem e Registro no Conselho Profissional competente; e",
+    "salario": "Salário Base: Vencimento Base de R$ 2.402,33 + Complemento do FNS (Piso de Enfermagem) = R$ 3.238,63."
+   }
+  },
+  {
+   "nome": "FARMACÊUTICO",
+   "escolaridade": "superior",
+   "requisito": "Graduação em curso Superior em Farmácia e Registro no Conselho Profissional competente",
+   "salario": 2908,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em curso Superior em Farmácia e Registro no Conselho Profissional competente. Tempo",
+    "salario": "Salário Base: R$ 2.908,23"
+   }
+  },
+  {
+   "nome": "FLEBOTOMISTA - PLANTONISTA",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo; curso de Auxiliar de Laboratório reconhecido pelos órgãos competentes; e registro atualizado no Ó",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Médio Completo; curso de Auxiliar de Laboratório reconhecido pelos órgãos competentes; e",
+    "salario": "Salário Base: R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "FLEBOTOMISTA",
+   "escolaridade": "medio",
+   "requisito": "Ensino Médio Completo; curso de Auxiliar de Laboratório reconhecido pelos órgãos competentes; e registro atualizado no Ó",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Médio Completo; curso de Auxiliar de Laboratório reconhecido pelos órgãos competentes; e",
+    "salario": "Salário Base: R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "FONOAUDIÓLOGO",
+   "escolaridade": "superior",
+   "requisito": "Graduação em curso Superior de Fonoaudiologia e Registro no Conselho Profissional competente",
+   "salario": 1839,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em curso Superior de Fonoaudiologia e Registro no Conselho Profissional competente",
+    "salario": "Salário Base: R$ 1.838,70"
+   }
+  },
+  {
+   "nome": "MAQUEIRO PLANTONISTA",
+   "escolaridade": "fundamental",
+   "requisito": "Ensino Fundamental Completo",
+   "salario": 1320,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Ensino Fundamental Completo. Tempo mínimo de experiência profissional na função equivalente a",
+    "salario": "Salário Base: R$: 1.320,00"
+   }
+  },
+  {
+   "nome": "MÉDICO ANESTESISTA PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em Anestesia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em Medicina; registro no Conselho Profissional competente; e especialização em"
+   }
+  },
+  {
+   "nome": "MÉDICO CLINICO PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina; registro no Conselho Profissional competente",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em Medicina; registro no Conselho Profissional competente. Tempo mínimo de"
+   }
+  },
+  {
+   "nome": "MÉDICO DO TRABALHO",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina; registro no Conselho Profissional competente",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Graduação em Medicina; registro no Conselho Profissional competente. Tempo mínimo de",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO ESTRATÉGIA SAÚDE DA FAMÍLIA",
+   "escolaridade": "superior",
+   "requisito": "Diploma ou declaração de conclusão de Graduação em Medicina fornecido por instituição de ensino superior reconhecida pel",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Diploma ou declaração de conclusão de Graduação em Medicina fornecido por instituição de ensino",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO TOCOGINECOLOGISTA/OBSTETRA PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Diploma ou declaração de conclusão de Graduação em Medicina fornecido por instituição de ensino superior reconhecida pel",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisitos: Diploma ou declaração de conclusão de Graduação em Medicina fornecido por instituição de ensino",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO HEBIATRA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro no conselho e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em Pediatria Hebiatra.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO NEONATOLOGISTA PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro no conselho e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em Neonatologia.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO NEUROLOGISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro no conselho e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em Neurologia.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO NEUROPEDIATRA",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO PEDIATRA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro no conselho e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO PEDIATRA PLANTONISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro no conselho e especialização",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em Pediatria."
+   }
+  },
+  {
+   "nome": "MÉDICO PNEUMOLOGISTA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro no conselho e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina; registro no Conselho Profissional competente; e especialização em Pediatria.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO URGENTISTA SAMU",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, CRM e título de especialista",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Diploma do curso de Medicina em instituição de ensino reconhecida pelo MEC. Inscrição no Conselho Regional de Medicina de PE."
+   }
+  },
+  {
+   "nome": "MÉDICO - VIGILÂNCIA EPIDEMIOLÓGICA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina e registro no conselho",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina por instituição reconhecida pelo MEC. Inscrição no conselho de classe.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO - PSIQUIATRA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina por instituição reconhecida pelo MEC. Inscrição no conselho de classe; e especialização em Psiquiatria.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO - PSIQUIATRA I",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina por instituição reconhecida pelo MEC. Inscrição no conselho de classe; e especialização em Psiquiatria.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "MÉDICO - PSIQUIATRA INFANTIL",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Medicina, registro e especialização",
+   "salario": 5883,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Medicina por instituição reconhecida pelo MEC. Inscrição no conselho de classe; e especialização em Psiquiatria Infantil.",
+    "salario": "Salário Base: R$ 5.883,23"
+   }
+  },
+  {
+   "nome": "PROFISSIONAL DE SAÚDE - EDUCAÇÃO FÍSICA",
+   "escolaridade": "superior",
+   "requisito": "Graduação em Educação Física e registro",
+   "salario": 2939,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Graduação em Educação Física; registro no Conselho Profissional competente e especialização",
+    "salario": "Salário Base: R$ 2.938,76"
+   }
+  },
+  {
+   "nome": "TÉCNICO DE ENFERMAGEM 40H",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio, Técnico em Enfermagem e registro",
+   "salario": 2720,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo e Curso Técnico em Enfermagem, Inscrição no Conselho de Classe de sua categoria.",
+    "salario": "Salário Base: Vencimento Base de R$ 1.320,00 + Complemento do FNS (Piso de Enfermagem) = R$ 2.720,45."
+   }
+  },
+  {
+   "nome": "TÉCNICO DE ENFERMAGEM ESTRATÉGIA DE SAÚDE DE FAMÍLIA",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio, Técnico e registro",
+   "salario": 2720,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Registro do Conselho Regional de enfermagem. Certificado Conclusão do Ensino Médio reconhecido pelo MEC.",
+    "salario": "Salário Base: Vencimento Base de R$ 1.320,00 + Complemento do FNS (Piso de Enfermagem) = R$ 2.720,45."
+   }
+  },
+  {
+   "nome": "TÉCNICO DE ENFERMAGEM OPERADOR MOTOLÂNCIA SAMU",
+   "escolaridade": "tecnico",
+   "requisito": "Técnico em Enfermagem, CNH A e curso específico",
+   "salario": 2720,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo, curso Técnico em Enfermagem com registro no respectivo Conselho de classe;",
+    "salario": "Salário Base: Vencimento Base de R$ 1.320,00 + Complemento do FNS (Piso de Enfermagem) = R$ 2.720,45."
+   }
+  },
+  {
+   "nome": "TÉCNICO DE ENFERMAGEM URGENTISTA SAMU",
+   "escolaridade": "tecnico",
+   "requisito": "Ensino Médio, Técnico e registro",
+   "salario": 2720,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Ensino Médio Completo, curso Técnico em Enfermagem com registro no respectivo Conselho de classe.",
+    "salario": "Salário Base: Vencimento Base de R$ 1.320,00 + Complemento do FNS (Piso de Enfermagem) = R$ 2.720,45."
+   }
+  },
+  {
+   "nome": "TÉCNICO DE RADIOLOGIA",
+   "escolaridade": "tecnico",
+   "requisito": "Curso técnico em radiologia",
+   "salario": null,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Certificado devidamente registrado de conclusão de nível médio ou superior... curso técnico em radiologia."
+   }
+  }
+ ],
+ "descartes": [
+  "ASSISTENTE SOCIAL: vagas 15 sem trecho que as mostre",
+  "AUXILIAR DE LAVANDERIA: vagas 1 sem trecho que as mostre",
+  "CUIDADORES 12X36: vagas 10 sem trecho que as mostre",
+  "DIGITADOR CADUNICO: vagas 6 sem trecho que as mostre",
+  "ENTREVISADOR CADUNICO: vagas 14 sem trecho que as mostre",
+  "MÉDICO ANESTESISTA PLANTONISTA: salário 8455.43 sem trecho que o mostre",
+  "MÉDICO CLINICO PLANTONISTA: salário 8455.43 sem trecho que o mostre",
+  "MÉDICO TOCOGINECOLOGISTA/OBSTETRA PLANTONISTA: salário 8455.43 sem trecho que o mostre",
+  "MÉDICO NEUROPEDIATRA: escolaridade sem trecho no texto",
+  "MÉDICO PEDIATRA PLANTONISTA: salário 8455.43 sem trecho que o mostre",
+  "MÉDICO URGENTISTA SAMU: salário 8455.43 sem trecho que o mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "fundamental",
+   "medio",
+   "tecnico",
+   "superior"
+  ],
+  "salarioMin": 1320,
+  "salarioMax": 5883
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-concurso-publico-tcerr.02.01.pdf",
+ "hash": "59c2e6d6e58ef9271d3177b9cacdcb84018cd90e03256f0cdbf8b17cd0d6179a",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Auditor Substituto de Conselheiro",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Ciências Contábeis, Ciências Jurídicas, Ciências Econômicas ou Administração",
+   "salario": 52825,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Ciências Contábeis, Ciências Jurídicas, Ciências Econômicas ou de Administração, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 52.824,53"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo – Controle Externo",
+   "escolaridade": "superior",
+   "requisito": "Superior em grau de bacharelado",
+   "salario": 20406,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 20.405,75"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo – Ciências Jurídicas",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Ciências Jurídicas",
+   "salario": 20406,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Ciências Jurídicas, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 20.405,75"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo – Ciências Contábeis",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Ciências Contábeis",
+   "salario": 20406,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Ciências Contábeis, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 20.405,75"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo – Ciências Atuariais",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Ciências Atuariais",
+   "salario": 20406,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Ciências Atuariais, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 20.405,75"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo – Engenharia Civil",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Engenharia Civil",
+   "salario": 20406,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Engenharia Civil, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 20.405,75"
+   }
+  },
+  {
+   "nome": "Auditor de Controle Externo – Tecnologia da Informação, com especialidade em Análise de Dados",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Tecnologia da Informação",
+   "salario": 20406,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Tecnologia da Informação, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 20.405,75"
+   }
+  },
+  {
+   "nome": "Analista Administrativo – Tecnologia da Informação, om especialidade em Desenvolvimento de Sistemas",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Tecnologia da Informação",
+   "salario": 9719,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Requisito: diploma, devidamente registrado, de conclusão de curso de nível superior em Tecnologia da Informação, em grau de bacharelado, fornecido por instituição de ensino superior reconhecida pelo MEC.",
+    "salario": "Total: R$ 9.718,88"
+   }
+  },
+  {
+   "nome": "Analista Administrativo – Tecnologia da Informação, com especialidade em Banco de Dados",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  },
+  {
+   "nome": "Técnico Administrativo",
+   "escolaridade": "",
+   "requisito": "",
+   "salario": null,
+   "vagas": null,
+   "provas": {}
+  }
+ ],
+ "descartes": [
+  "Auditor Substituto de Conselheiro: vagas 2 sem trecho que as mostre",
+  "Auditor de Controle Externo – Controle Externo: vagas 10 sem trecho que as mostre",
+  "Auditor de Controle Externo – Ciências Jurídicas: vagas 3 sem trecho que as mostre",
+  "Auditor de Controle Externo – Ciências Contábeis: vagas 2 sem trecho que as mostre",
+  "Auditor de Controle Externo – Ciências Atuariais: vagas 1 sem trecho que as mostre",
+  "Auditor de Controle Externo – Engenharia Civil: vagas 2 sem trecho que as mostre",
+  "Auditor de Controle Externo – Tecnologia da Informação, com especialidade em Análise de Dados: vagas 2 sem trecho que as mostre",
+  "Analista Administrativo – Tecnologia da Informação, om especialidade em Desenvolvimento de Sistemas: vagas 5 sem trecho que as mostre",
+  "Analista Administrativo – Tecnologia da Informação, com especialidade em Banco de Dados: vagas 1 sem trecho que as mostre",
+  "Técnico Administrativo: vagas 2 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 9719,
+  "salarioMax": 52825
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "url": "https://conhecimento.fgv.br/sites/default/files/concursos/tjpe_edital-retificado-002-12-11-2024_0.pdf",
+ "hash": "3e7924a6a081329929f8926699d4a6364a5068cf5bef92a58bbf4a2f2437a102",
+ "lidoEm": "2026-12-15",
+ "porIA": true,
+ "partes": 3,
+ "cargos": [
+  {
+   "nome": "Juiz Substituto",
+   "escolaridade": "superior",
+   "requisito": "Bacharel em Direito",
+   "salario": 34053,
+   "vagas": null,
+   "provas": {
+    "escolaridade": "Nível Superior - Direito",
+    "salario": "R$ 34.052,96 (trinta e quatro mil, cinquenta e dois reais e noventa e seis centavos)"
+   }
+  }
+ ],
+ "descartes": [
+  "Juiz Substituto: vagas 30 sem trecho que as mostre"
+ ],
+ "resumo": {
+  "niveis": [
+   "superior"
+  ],
+  "salarioMin": 34053,
+  "salarioMax": 34053
+ }
+}
