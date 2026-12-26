@@ -28,6 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
+| 1.20.1 | no ramo `fix/v1.20.1`, aguarda ok | — | Correção: trava da IA depois do bloqueio do App Check (um registro por página, pede para recarregar); Admin resume o bloqueio e agrupa repetições |
 | 1.20 | publicada | tag `v1.20` | Alerta: cargos, escolaridade, salário e vagas lidos do edital pela IA, com trecho como prova; salário digitado; filtros |
 | 1.19.3 | publicada | tag `v1.19.3` | Correções: abertura no celular (vigia por etapa, aceite sem reler o perfil) e erro do cronômetro ao abrir |
 | 1.19.2 | publicada | tag `v1.19.2` | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
@@ -589,6 +590,18 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 **Como.** As questões são pedidas com saída estruturada do Gemini (`responseSchema`, em `esquemaQuestoes`): o modelo é obrigado a devolver JSON válido na forma pedida. Testado no Chrome do Victor: 2 de 2 respostas válidas, 10 questões com 5 alternativas, em ~12 s (antes, ~90 s até o erro). Como segunda proteção, `extrairJSON` lê o JSON inteiro e, se houver texto em volta, fecha o primeiro objeto ou lista no ponto certo. `validarQuestoes` aceita a lista solta, as alternativas em campos ou como objeto, o gabarito como letra ou número em texto e o Certo/Errado em texto; uma questão quebrada é descartada e as outras aparecem (com o aviso "Vieram X de N"). 9 testes novos (289 passando).
 
 **Não feito aqui.** O conteúdo do tópico (teoria) ainda é pedido sem esquema; nos testes ele carregou, mas pode receber o mesmo tratamento.
+
+## v1.20.1 — Correção do bloqueio do App Check · aguarda ok para publicar
+
+**Caso (Admin, 22/12):** o Rodolfo teve 5 "Bloqueio do App Check" em 21 s (11:56), todos "Requests throttled due to previous 403 error. Attempts allowed again after 23h32".
+
+**Causa:** um 403 na troca do token do reCAPTCHA Enterprise (o reCAPTCHA reprovou o navegador naquele momento) faz o SDK do App Check bloquear novas tentativas por 24 h. Conferido no `firebase-app-check` 12.17.1: o bloqueio fica só na memória da página (`ReCaptchaEnterpriseProvider._throttleData`), então recarregar libera uma nova tentativa. Cada clique depois disso falhava na hora e virava outro evento. Com `useLimitedUseAppCheckTokens: true`, cada chamada da IA faz uma verificação nova do reCAPTCHA, o que multiplica as chances de um 403.
+
+**O que muda:**
+- `criarTravaAppCheck` (iautil.js): depois do 1º bloqueio, a página não chama mais a IA; as repetições devolvem o mesmo erro marcado como já registrado (um evento por página).
+- Mensagem ao aluno: no 1º bloqueio da sessão, "recarregue a página e tente de novo"; do 2º em diante, a mensagem antiga (VPN, bloqueador, navegador dentro de outro app). Contagem em `sessionStorage`.
+- Admin: "Falhas da IA" conta sessões com bloqueio, não cliques; "Últimas ações" junta repetições seguidas ("5 vezes") e traduz o detalhe ("nova tentativa barrada pelo bloqueio anterior · libera em 23h32"); rótulos para `apoio-apagado` e `guia`.
+- Em aberto (decisão do Victor): tokens de uso único na IA (mais verificações do reCAPTCHA) × token normal com validade de 1 h.
 
 ## v1.20 — Alerta de concursos com os dados do edital · publicada em 14/12/2026
 

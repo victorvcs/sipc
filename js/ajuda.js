@@ -3,6 +3,9 @@
    NOVIDADES diz o que mudou (a mais recente primeiro) e AJUDA ensina a usar.
    Script comum, carregado depois do app.js. */
 const NOVIDADES = [
+  {versao:'1.20.1', data:'26/12/2026', itens:[
+    ['IA volta mais fácil depois da verificação de segurança', 'Se o seu navegador não passar na verificação de segurança da IA, o SIPC avisa uma vez só e pede para recarregar a página, o que costuma resolver. Antes, a IA ficava parada até o dia seguinte e cada clique repetia o erro.'],
+  ]},
   {versao:'1.20', data:'14/12/2026', itens:[
     ['Alerta com cargos e salários do edital', 'Nos concursos da FGV, o alerta agora lê o edital e mostra cada cargo com a escolaridade, o salário inicial e as vagas. Cada número vem com o trecho do edital que o prova; o que não deu para confirmar aparece como "veja no edital". O filtro de salário passa a usar esses valores.'],
     ['Salário do seu jeito e filtros na lista', 'Além das faixas, você pode digitar o salário mínimo que aceita (12500, 12,5 mil ou 12k). Na lista, filtre por área, estado ou pelo nome do órgão ou do cargo.'],

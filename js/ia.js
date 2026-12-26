@@ -1,19 +1,22 @@
 // Tudo que pede algo ao Gemini (Firebase AI Logic). Quem protege a cota é o
 // App Check; não há chave de API do aluno em lugar nenhum.
-import { obterIA, IA_MODELOS } from './firebase.js?v=1.20';
-import { validarEdital, validarConteudo, validarQuestoes } from './nucleo/validar.js?v=1.20';
-import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralhar, esquemaQuestoes } from './nucleo/iautil.js?v=1.20';
-import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js?v=1.20';
-import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js?v=1.20';
-import { lerConteudo, gravarConteudo } from './store.js?v=1.20';
-import { validarPanorama } from './nucleo/panorama.js?v=1.20';
-import { trechosDoMaterial, validarPerfil, perfilEmTexto } from './nucleo/apoio.js?v=1.20';
+import { obterIA, IA_MODELOS } from './firebase.js?v=1.20.1';
+import { validarEdital, validarConteudo, validarQuestoes } from './nucleo/validar.js?v=1.20.1';
+import { idConteudo, orcamento, comTentativas, criarFila, extrairJSON, embaralhar, esquemaQuestoes, criarTravaAppCheck, contarBloqueio, bloqueiosNaSessao as contarNaSessao } from './nucleo/iautil.js?v=1.20.1';
+import { validarCronograma, trechoDeDatas, juntarTrechos } from './nucleo/cronograma.js?v=1.20.1';
+import { CRITERIOS_FGV, validarCorrecao, validarExercicioLogico, validarCorrecaoLogico } from './nucleo/discursiva.js?v=1.20.1';
+import { lerConteudo, gravarConteudo } from './store.js?v=1.20.1';
+import { validarPanorama } from './nucleo/panorama.js?v=1.20.1';
+import { trechosDoMaterial, validarPerfil, perfilEmTexto } from './nucleo/apoio.js?v=1.20.1';
 
-export { resumoErro, erroAppCheck } from './nucleo/iautil.js?v=1.20';
+export { resumoErro, erroAppCheck, resumoBloqueio } from './nucleo/iautil.js?v=1.20.1';
 
 const naFila = criarFila();
+// Depois do primeiro bloqueio do App Check, a página não chama mais a IA (ver criarTravaAppCheck).
+const trava = criarTravaAppCheck({ aoBloquear: () => contarBloqueio(sessionStorage) });
+export const bloqueiosNaSessao = () => contarNaSessao(sessionStorage);
 
-export const gerarJSON = pedido => naFila(() => chamarIA(pedido));
+export const gerarJSON = pedido => naFila(() => trava.rodar(() => chamarIA(pedido)));
 
 // validar: o que vier fora do formato conta como falha da IA e é pedido de novo.
 // esquema: saída estruturada do Gemini (responseSchema). Obriga o JSON a vir válido

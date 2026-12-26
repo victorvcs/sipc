@@ -24,6 +24,53 @@ export function erroAppCheck(e) {
   return /app.?check|attestation|throttl/i.test(m) || (/\b403\b/.test(m) && !/\b429\b/.test(m));
 }
 
+// Trava da página depois do bloqueio do App Check. O SDK guarda o bloqueio de
+// 24 h na memória da página (ReCaptchaEnterpriseProvider._throttleData, conferido
+// no firebase-app-check 12.17.1): cada nova chamada falharia na hora com
+// "throttled" e entraria de novo no registro (v1.20.1: o Rodolfo teve 5 em 21 s).
+// Com a trava, só o primeiro bloqueio é registrado; os seguintes devolvem o mesmo
+// erro, marcado como já registrado, sem chamar a IA. Como o bloqueio fica só na
+// memória, recarregar a página libera uma nova tentativa (contada na sessão).
+export function criarTravaAppCheck({ aoBloquear = () => {} } = {}) {
+  let primeiro = null;
+  return {
+    get travada() { return !!primeiro; },
+    async rodar(tarefa) {
+      if (primeiro) {
+        const e = new Error(String((primeiro.causa || primeiro).message ?? primeiro));
+        e.causa = primeiro.causa || primeiro; e.jaRegistrado = true; e.travaAppCheck = true;
+        throw e;
+      }
+      try { return await tarefa(); }
+      catch (e) { if (erroAppCheck(e)) { primeiro = e; aoBloquear(e); } throw e; }
+    },
+  };
+}
+
+// Bloqueios do App Check nesta aba (sessionStorage): no 1º, recarregar a página
+// costuma resolver; do 2º em diante o problema é o navegador (VPN, bloqueador…).
+const CHAVE_BLOQUEIOS = 'sipc::appcheck-bloqueios';
+export function contarBloqueio(armazem) {
+  let n = 0;
+  try { n = (+armazem.getItem(CHAVE_BLOQUEIOS) || 0) + 1; armazem.setItem(CHAVE_BLOQUEIOS, String(n)); } catch (e) { n = 1; }
+  return n;
+}
+export function bloqueiosNaSessao(armazem) {
+  try { return +armazem.getItem(CHAVE_BLOQUEIOS) || 0; } catch (e) { return 0; }
+}
+
+// Para o Admin: o detalhe técnico do bloqueio em português curto.
+// "[403] … Attempts allowed again after 23h:32m:09s (appCheck/throttled)" →
+// "repetição bloqueada após um 403; libera em 23h32".
+export function resumoBloqueio(d) {
+  const s = String(d || '');
+  const libera = s.match(/after\s+(?:(\d+)d:)?(\d+)h:(\d+)m/i);
+  const quando = libera ? ` · libera em ${libera[1] ? libera[1] + 'd ' : ''}${libera[2]}h${libera[3]}` : '';
+  if (/throttled due to previous|appCheck\/throttled/i.test(s)) return 'nova tentativa barrada pelo bloqueio anterior' + quando;
+  if (/initial-throttle|\b403\b|attestation/i.test(s)) return 'o reCAPTCHA reprovou o navegador (403)' + quando;
+  return s;
+}
+
 export const erroDeCota =e => e?.customErrorData?.status === 429 || /\b429\b|resource.?exhausted|quota/i.test(String(e?.message));
 
 // Camada gratuita: limite de 5 chamadas para o projeto inteiro, numa janela

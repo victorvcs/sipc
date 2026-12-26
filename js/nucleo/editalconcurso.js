@@ -2,7 +2,7 @@
 // Tira do edital atual: cargos, escolaridade, salário e vagas de cada cargo.
 // Regra de ouro (igual ao Panorama): cada dado traz o trecho copiado do
 // edital; se o trecho não estiver no texto lido, o dado é descartado.
-import { trechoNoTexto, normalizar } from './panorama.js?v=1.20';
+import { trechoNoTexto, normalizar } from './panorama.js?v=1.20.1';
 
 export const NIVEIS = ['fundamental', 'medio', 'tecnico', 'superior'];
 

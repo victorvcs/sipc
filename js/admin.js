@@ -111,7 +111,7 @@ function admGeral(){
   us.forEach(u => u.sessoes.forEach(s => Object.entries(s.telas||{}).forEach(([t,seg]) => { const k = String(t).split(' · ')[0]; telas[k] = (telas[k]||0) + numero(seg); })));
   const topTelas = Object.entries(telas).sort((a,b)=>b[1]-a[1]).slice(0,8);
   const recentes = us.flatMap(u => u.sessoes.flatMap(s => (s.eventos||[]).filter(e=>e.tipo!=='tela').map(e => ({...e, u}))))
-    .sort((a,b)=>String(b.t).localeCompare(String(a.t))).slice(0, 15);
+    .sort((a,b)=>String(b.t).localeCompare(String(a.t))).reduce(juntarRepetidos, []).slice(0, 15);
   return `<section class="kpis adm-kpis" aria-label="Indicadores">
       ${tile('Contas', us.length, novos7 ? `${novos7} nova${novos7>1?'s':''} nos últimos 7 dias` : 'nenhuma nova em 7 dias')}
       ${tile('Ativos', `${ativosDesde(hoje)} <small>hoje</small>`, `${ativos7.length} em 7 dias · ${ativosDesde(d30)} em 30 dias`)}
@@ -127,7 +127,7 @@ function admGeral(){
       <section class="bloco"><h3>Onde passam mais tempo</h3><p class="dim adm-sub">Tempo ativo somado por tela.</p>
         ${topTelas.length ? barrasLinhas(topTelas.map(([t,seg])=>({rot:t, valor:seg, texto:duracao(seg)}))) : '<p class="dim">Ainda sem sessões registradas: os dados aparecem conforme os alunos usam o app.</p>'}</section>
       <section class="bloco"><h3>Últimas ações</h3>
-        ${recentes.length ? `<ul class="adm-feed">${recentes.map(e=>`<li><span class="dim num">${quandoTs(e.t)}</span><span><b>${escHtml(e.u.nome||e.u.email||'Aluno')}</b> ${escHtml(rotuloEvento(e))}</span></li>`).join('')}</ul>` : '<p class="dim">Nenhuma ação registrada ainda.</p>'}</section>
+        ${recentes.length ? `<ul class="adm-feed">${recentes.map(e=>`<li><span class="dim num">${quandoTs(e.t)}</span><span><b>${escHtml(e.u.nome||e.u.email||'Aluno')}</b> ${escHtml(rotuloEvento(e))}${e.vezes>1?` <span class="dim">(${e.vezes} vezes)</span>`:''}</span></li>`).join('')}</ul>` : '<p class="dim">Nenhuma ação registrada ainda.</p>'}</section>
       ${blocoFalhasIA(us, d7)}
       <section class="bloco"><h3>Vídeos guardados</h3><p class="dim adm-sub">As regras do YouTube permitem guardar os dados dos vídeos por até 30 dias. O app já refaz a busca depois disso; aqui você apaga os registros vencidos. Faça isso uma vez por mês.</p>
         <button class="btn sec" onclick="limparVideosVencidos()" ${ADM.limpandoVideos?'disabled':''}>${ADM.limpandoVideos?'Apagando…':'Apagar vídeos com mais de 30 dias'}</button></section>
@@ -144,11 +144,13 @@ function blocoFalhasIA(us, desde){
     const n = us.reduce((a,u)=>a+u.sessoes.reduce((b,s)=>b+(s.eventos||[]).filter(vale).length,0),0);
     return {quem, n};
   };
-  const b = conta(e=>e.tipo==='ia-bloqueada'), o = conta(e=>e.tipo==='ia-erro' && !ehCargo(e)), cg = conta(ehCargo);
+  // Bloqueio conta uma vez por sessão: até a v1.20 cada clique depois do 403 virava outro evento.
+  const sessoesBloq = us.reduce((a,u)=>a+u.sessoes.filter(s=>(s.eventos||[]).some(e=>e.tipo==='ia-bloqueada' && diaLocal(e.t) >= desde)).length,0);
+  const b = {...conta(e=>e.tipo==='ia-bloqueada'), n: sessoesBloq}, o = conta(e=>e.tipo==='ia-erro' && !ehCargo(e)), cg = conta(ehCargo);
   const nomes = l => l.slice(0,6).map(u=>escHtml(u.nome||u.email||'Aluno')).join(', ') + (l.length>6 ? ` e mais ${l.length-6}` : '');
-  return `<section class="bloco"><h3>Falhas da IA</h3><p class="dim adm-sub">Últimos 7 dias. Bloqueio do App Check: o navegador não passou na verificação do reCAPTCHA e a IA parou de responder para o aluno. Se for frequente, reveja o limite de risco do reCAPTCHA no App Check e a cota do reCAPTCHA Enterprise.</p>
+  return `<section class="bloco"><h3>Falhas da IA</h3><p class="dim adm-sub">Últimos 7 dias. Bloqueio do App Check: o navegador não passou na verificação do reCAPTCHA e a IA parou de responder para o aluno. Desde a v1.20.1 o app para de chamar a IA na página bloqueada e pede para recarregar. Se for frequente, reveja o limite de risco do reCAPTCHA no App Check e a cota do reCAPTCHA Enterprise.</p>
     <ul class="ev-lista">
-      <li><span>Bloqueio do App Check</span><b class="num">${b.n} ${b.n===1?'vez':'vezes'} · ${b.quem.length} ${b.quem.length===1?'aluno':'alunos'}</b></li>
+      <li><span>Bloqueio do App Check <span class="dim">(sessões com bloqueio)</span></span><b class="num">${b.n} ${b.n===1?'sessão':'sessões'} · ${b.quem.length} ${b.quem.length===1?'aluno':'alunos'}</b></li>
       ${b.quem.length ? `<li><span class="dim">${nomes(b.quem)}</span></li>` : ''}
       <li><span>Outros erros (cota, rede, resposta)</span><b class="num">${o.n} ${o.n===1?'vez':'vezes'} · ${o.quem.length} ${o.quem.length===1?'aluno':'alunos'}</b></li>
       ${o.quem.length ? `<li><span class="dim">${nomes(o.quem)}</span></li>` : ''}
@@ -165,8 +167,17 @@ async function limparVideosVencidos(){
 
 const ROT_EVENTO = {login:'entrou', 'trilha-criada':'criou a trilha', 'trilha-editada':'editou a trilha', 'trilha-aberta':'abriu a trilha', 'topico-aberto':'abriu o tópico', 'topico-concluido':'concluiu o tópico',
   revisao:'revisou', 'questoes-dia':'fez as questões do dia', 'edital-lido':'leu o edital', 'edital-erro':'teve erro ao ler o edital', 'edital-cargo':'não teve o cargo encontrado no edital', 'edital-cargo-escolhido':'escolheu o cargo da lista do edital', 'reporte-falhou':'não conseguiu enviar um reporte', reporte:'mandou um reporte',
-  'modo-teste':'ligou o modo teste', tour:'viu o tour', sair:'saiu da conta', 'foco-sessao':'registrou foco', 'discursiva-corrigida':'corrigiu discursiva', 'logico-corrigido':'corrigiu raciocínio lógico', tela:'abriu', 'ia-erro':'teve erro da IA', 'ia-bloqueada':'teve a IA bloqueada pela verificação de segurança (App Check)', ouvir:'ouviu o conteúdo', 'ouvir-fim':'ouviu até o fim'};
-const rotuloEvento = e => (ROT_EVENTO[e.tipo] || e.tipo) + (e.d ? ': ' + e.d : '');
+  'modo-teste':'ligou o modo teste', tour:'viu o tour', sair:'saiu da conta', 'foco-sessao':'registrou foco', 'discursiva-corrigida':'corrigiu discursiva', 'logico-corrigido':'corrigiu raciocínio lógico', tela:'abriu', 'ia-erro':'teve erro da IA', 'ia-bloqueada':'teve a IA bloqueada pela verificação de segurança (App Check)', 'apoio-apagado':'apagou o perfil da banca', guia:'viu o guia', ouvir:'ouviu o conteúdo', 'ouvir-fim':'ouviu até o fim'};
+const detalheEvento = e => e.tipo==='ia-bloqueada' && SIPC.ia?.resumoBloqueio ? SIPC.ia.resumoBloqueio(e.d) : e.d;
+const rotuloEvento = e => (ROT_EVENTO[e.tipo] || e.tipo) + (e.d ? ': ' + detalheEvento(e) : '');
+// Mesma pessoa, mesma ação e mesmo detalhe em seguida (até a v1.20 o bloqueio do
+// App Check se repetia a cada clique) vira uma linha só, com o número de vezes.
+function juntarRepetidos(lista, e){
+  const ant = lista[lista.length-1];
+  const chave = x => x.u.uid + '|' + x.tipo + '|' + (x.tipo==='ia-bloqueada' ? '' : x.d||'');
+  if(ant && chave(ant)===chave(e)){ ant.vezes = (ant.vezes||1) + 1; return lista; }
+  lista.push({...e}); return lista;
+}
 
 /* ---------- alunos ---------- */
 function admUsuarios(){

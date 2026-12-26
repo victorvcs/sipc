@@ -151,3 +151,38 @@ test('esquema das questões para a saída estruturada', async () => {
   const ce = esquemaQuestoes('certoErrado');
   assert.equal(ce.properties.blocos.items.properties.itens.items.properties.certo.type, 'boolean');
 });
+
+// v1.20.1: depois do 403 do App Check, cada clique virava outro "throttled" no registro.
+test('trava do App Check: chama a IA uma vez só e marca as repetições como já registradas', async () => {
+  const { criarTravaAppCheck, erroAppCheck } = await import('../js/nucleo/iautil.js');
+  let chamadas = 0, avisos = 0;
+  const trava = criarTravaAppCheck({ aoBloquear: () => avisos++ });
+  const bloqueio = () => { chamadas++; throw new Error('AppCheck: Requests throttled due to previous 403 error. Attempts allowed again after 23h:32m:09s (appCheck/throttled)'); };
+  await assert.rejects(trava.rodar(bloqueio), e => !e.jaRegistrado && erroAppCheck(e));
+  for (let i = 0; i < 4; i++) await assert.rejects(trava.rodar(bloqueio), e => e.jaRegistrado && e.travaAppCheck && erroAppCheck(e));
+  assert.equal(chamadas, 1);
+  assert.equal(avisos, 1);
+  assert.equal(trava.travada, true);
+});
+
+test('trava do App Check: outros erros não travam a página', async () => {
+  const { criarTravaAppCheck } = await import('../js/nucleo/iautil.js');
+  const trava = criarTravaAppCheck();
+  await assert.rejects(trava.rodar(async () => { throw new Error('[429] quota'); }));
+  assert.equal(trava.travada, false);
+  assert.equal(await trava.rodar(async () => 'ok'), 'ok');
+});
+
+test('conta os bloqueios da sessão e resume o detalhe para o Admin', async () => {
+  const { contarBloqueio, bloqueiosNaSessao, resumoBloqueio } = await import('../js/nucleo/iautil.js');
+  const mem = new Map(), armazem = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  assert.equal(bloqueiosNaSessao(armazem), 0);
+  assert.equal(contarBloqueio(armazem), 1);
+  assert.equal(contarBloqueio(armazem), 2);
+  assert.equal(bloqueiosNaSessao(armazem), 2);
+  assert.equal(contarBloqueio({ getItem() { throw new Error('bloqueado'); } }), 1);
+  assert.equal(resumoBloqueio('error: AppCheck: Requests throttled due to previous 403 error. Attempts allowed again after 23h:32m:09s (appCheck/throttled). (AI/error)'),
+    'nova tentativa barrada pelo bloqueio anterior · libera em 23h32');
+  assert.equal(resumoBloqueio('AppCheck: 403 error. Attempts allowed again after 1d:00h:00m:00s (appCheck/initial-throttle)'), 'o reCAPTCHA reprovou o navegador (403) · libera em 1d 00h00');
+  assert.equal(resumoBloqueio(''), '');
+});

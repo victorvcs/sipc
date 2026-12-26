@@ -498,6 +498,8 @@ function mensagemIA(e){
   // Cargo não encontrado não é falha da IA: tem evento próprio (edital-cargo).
   if(!e || (!e.jaRegistrado && !e.cargoNaoEncontrado)) ev(bloqueio ? 'ia-bloqueada' : 'ia-erro', SIPC.ia.resumoErro(e));
   if(bloqueio && SIPC.debugToken) return 'A IA recusou o acesso em localhost: cadastre o token de depuração do App Check no console do Firebase (' + SIPC.debugToken + ').';
+  // O bloqueio fica só na memória desta página: na 1ª vez da sessão, recarregar resolve.
+  if(bloqueio && SIPC.ia.bloqueiosNaSessao() <= 1) return 'A verificação de segurança da IA falhou neste acesso. Recarregue a página (no celular, puxe a tela para baixo) e tente de novo.';
   if(bloqueio) return 'Seu navegador não passou na verificação de segurança da IA, e ela não vai responder nesta página. Isso costuma acontecer com VPN, bloqueador de anúncios, aba anônima ou navegador aberto dentro de outro app (Instagram, WhatsApp). Abra o SIPC no Chrome, no Edge ou no Safari, sem VPN. Se continuar, toque em Reportar: o problema é do SIPC, não seu.';
   if(/\b401\b/.test(m)) return 'A IA recusou o acesso deste navegador. Abra o SIPC de novo e tente outra vez.';
   if(/\b(503|429)\b|overload/i.test(m)) return 'O serviço de IA está ocupado. Tente de novo em instantes.';

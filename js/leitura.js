@@ -6,7 +6,7 @@
 // arquivo. Até o limite manda tudo; acima dele, manda o final.
 export const LIMITE_CHARS = 150000;
 
-import { textoDoPdf, textoDaPagina } from './nucleo/textopdf.js?v=1.20';
+import { textoDoPdf, textoDaPagina } from './nucleo/textopdf.js?v=1.20.1';
 
 const carregados = {};
 function carregarScript(src) {
