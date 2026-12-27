@@ -66,6 +66,7 @@ export function resumoBloqueio(d) {
   const s = String(d || '');
   const libera = s.match(/after\s+(?:(\d+)d:)?(\d+)h:(\d+)m/i);
   const quando = libera ? ` · libera em ${libera[1] ? libera[1] + 'd ' : ''}${libera[2]}h${libera[3]}` : '';
+  if (/token is invalid/i.test(s)) return 'a IA recusou o token do App Check (o reCAPTCHA reprovou o navegador ao abrir a página)';
   if (/throttled due to previous|appCheck\/throttled/i.test(s)) return 'nova tentativa barrada pelo bloqueio anterior' + quando;
   if (/initial-throttle|\b403\b|attestation/i.test(s)) return 'o reCAPTCHA reprovou o navegador (403)' + quando;
   return s;

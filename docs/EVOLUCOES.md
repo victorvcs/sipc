@@ -28,7 +28,7 @@ Cada funcionalidade nova entra aqui com o que faz, o objetivo, o racional e as r
 | 1.10 | publicada | tag `v1.10` | Admin › Desenvolvimento: horas, tokens e custo de construir o SIPC |
 | 1.11 | publicada | tag `v1.11` | Editar trilha, Reportar em uma pergunta e sem perda, cargo em edital grande, datas previstas no edital |
 | 1.11.1 | publicada | tag `v1.11.1` | Leitura de PDF sem palavras quebradas e sem cabeçalhos; data da prova pelo cronograma |
-| 1.20.1 | no ramo `fix/v1.20.1`, aguarda ok | — | Correção: trava da IA depois do bloqueio do App Check (um registro por página, pede para recarregar); Admin resume o bloqueio e agrupa repetições |
+| 1.20.1 | publicada | tag `v1.20.1` | Correção: token normal do App Check na IA e trava depois do bloqueio (um registro por página, pede para recarregar); Admin resume o bloqueio e agrupa repetições |
 | 1.20 | publicada | tag `v1.20` | Alerta: cargos, escolaridade, salário e vagas lidos do edital pela IA, com trecho como prova; salário digitado; filtros |
 | 1.19.3 | publicada | tag `v1.19.3` | Correções: abertura no celular (vigia por etapa, aceite sem reler o perfil) e erro do cronômetro ao abrir |
 | 1.19.2 | publicada | tag `v1.19.2` | Questões voltam a carregar: o app aceita as variações de formato da IA e aproveita as questões boas |
@@ -591,7 +591,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 
 **Não feito aqui.** O conteúdo do tópico (teoria) ainda é pedido sem esquema; nos testes ele carregou, mas pode receber o mesmo tratamento.
 
-## v1.20.1 — Correção do bloqueio do App Check · aguarda ok para publicar
+## v1.20.1 — Correção do bloqueio do App Check · publicada em 26/12/2026
 
 **Caso (Admin, 22/12):** o Rodolfo teve 5 "Bloqueio do App Check" em 21 s (11:56), todos "Requests throttled due to previous 403 error. Attempts allowed again after 23h32".
 
@@ -601,7 +601,7 @@ Teste com a IA real no site publicado (29/11/2026), edital de Italva, Fiscal de 
 - `criarTravaAppCheck` (iautil.js): depois do 1º bloqueio, a página não chama mais a IA; as repetições devolvem o mesmo erro marcado como já registrado (um evento por página).
 - Mensagem ao aluno: no 1º bloqueio da sessão, "recarregue a página e tente de novo"; do 2º em diante, a mensagem antiga (VPN, bloqueador, navegador dentro de outro app). Contagem em `sessionStorage`.
 - Admin: "Falhas da IA" conta sessões com bloqueio, não cliques; "Últimas ações" junta repetições seguidas ("5 vezes") e traduz o detalhe ("nova tentativa barrada pelo bloqueio anterior · libera em 23h32"); rótulos para `apoio-apagado` e `guia`.
-- Em aberto (decisão do Victor): tokens de uso único na IA (mais verificações do reCAPTCHA) × token normal com validade de 1 h.
+- **Token normal na IA (decisão do Victor, 26/12):** `useLimitedUseAppCheckTokens: false`. A IA usa o token do App Check que vale ~1 h e o SDK renova sozinho, em vez de uma verificação do reCAPTCHA por chamada: menos chances de 403 e menos avaliações gastas da cota. Perde-se a proteção contra repetição de um token copiado (que o Firebase AI Logic ainda não conferimos se cobra). Com o token normal, o 403 pode vir ao abrir a página: aí a IA responde 401 "App Check token is invalid", que a trava também reconhece.
 
 ## v1.20 — Alerta de concursos com os dados do edital · publicada em 14/12/2026
 

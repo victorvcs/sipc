@@ -132,6 +132,7 @@ test('reconhece o bloqueio do App Check (403 e throttled)', async () => {
   assert.equal(erroAppCheck(new Error('App attestation failed.')), true);
   assert.equal(erroAppCheck(new Error('[429] RESOURCE_EXHAUSTED quota')), false);
   assert.equal(erroAppCheck(new Error('Failed to fetch')), false);
+  assert.equal(erroAppCheck(new Error('[401] fetch-error: Firebase App Check token is invalid. (AI/fetch-error)')), true);
   assert.equal(erroAppCheck(undefined), false);
 });
 
@@ -184,5 +185,6 @@ test('conta os bloqueios da sessão e resume o detalhe para o Admin', async () =
   assert.equal(resumoBloqueio('error: AppCheck: Requests throttled due to previous 403 error. Attempts allowed again after 23h:32m:09s (appCheck/throttled). (AI/error)'),
     'nova tentativa barrada pelo bloqueio anterior · libera em 23h32');
   assert.equal(resumoBloqueio('AppCheck: 403 error. Attempts allowed again after 1d:00h:00m:00s (appCheck/initial-throttle)'), 'o reCAPTCHA reprovou o navegador (403) · libera em 1d 00h00');
+  assert.equal(resumoBloqueio('[401] fetch-error: Firebase App Check token is invalid. (AI/fetch-error)'), 'a IA recusou o token do App Check (o reCAPTCHA reprovou o navegador ao abrir a página)');
   assert.equal(resumoBloqueio(''), '');
 });

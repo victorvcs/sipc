@@ -52,11 +52,13 @@ export const auth = A.initializeAuth(app, {
 });
 export const db = F.getFirestore(app);
 
-// Tokens do App Check de uso único para a IA: um token copiado de uma sessão
-// legítima não serve para repetir chamadas fora do navegador.
+// Token normal do App Check (vale ~1 h e o SDK renova sozinho). Até a v1.20 a IA
+// usava tokens de uso único: cada chamada fazia uma verificação nova do
+// reCAPTCHA, e um único 403 travava a IA da página por 24 h (v1.20.1, decisão
+// do Victor em 26/12/2026). Perde-se a proteção contra repetição de um token copiado.
 let iaPronta = null;
 export const obterIA = () => iaPronta ??= import(V + 'firebase-ai.js').then(({ getAI, getGenerativeModel, GoogleAIBackend }) =>
-  ({ ia: getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true }), getGenerativeModel }));
+  ({ ia: getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: false }), getGenerativeModel }));
 
 export const {
   onAuthStateChanged, signInWithPopup, signInWithRedirect, GoogleAuthProvider, createUserWithEmailAndPassword,
